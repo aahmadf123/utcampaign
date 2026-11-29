@@ -1,6 +1,8 @@
 # utcampaign: Pursuing the Next Frontier
 Toledo Athletics campaign site for the **Rocket Championship Investment Fund (RCIF)** and the **Rocket Student-Athlete Excellence Fund**. Gifts of $25K or more qualify for the 1923 Society.
 
+**Design concept: Mission / Launch.** A deep-space starfield, a gold trajectory spine with numbered "stage" markers, orbit rings, and HUD-style mono labels. This is deliberately distinct from the Champions Complex site. All of it is CSS only, and the animations switch off for visitors with reduced-motion settings.
+
 ## Files
 | File | Purpose |
 |---|---|
@@ -26,8 +28,8 @@ The URL will be `https://<user>.github.io/utcampaign/`. The page carries `noinde
 ### SIDEARM notes
 - Everything is wrapped in `<div id="pnf" class="pnf">`, and every CSS rule is scoped to `#pnf`. Site styles can't break the page, and the page can't affect the site header or footer. This was tested against hostile global styles.
 - There is no JavaScript. The FAQ uses native `<details>`, and the mobile "Give" bar is CSS `position: sticky`.
-- Fonts (Barlow / Barlow Condensed) load via the `@import` at the top of the CSS. If SIDEARM strips `@import`, add this to the page head instead:
-  `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap">`
+- Fonts (Barlow / Barlow Condensed / IBM Plex Mono) load via the `@import` at the top of the CSS. If SIDEARM strips `@import`, add this to the page head instead:
+  `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">`
 - Images must be absolute URLs on SIDEARM. See `images/README.md` and `build.py --img-base`.
 
 ## Open items before launch (search the HTML for these markers)

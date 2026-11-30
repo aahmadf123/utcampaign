@@ -29,7 +29,7 @@
    CSS only: no JavaScript.
    Do NOT edit index.html directly; run `python3 scripts/build.py`.
    ===================================================================== */
-@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
 
 /* ---------- Tokens + local reset ---------- */
 #pnf.pnf {
@@ -45,6 +45,7 @@
   --pnf-line: #CFD7E2;
   --pnf-on-dark: #D5DDE8;
   --pnf-display-font: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --pnf-italic-font: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
   --pnf-body-font: "Public Sans", "Helvetica Neue", Arial, sans-serif;
   --pnf-gutter: clamp(16px, 4vw, 48px);
   --pnf-nav-top: 0px;      /* SIDEARM: set to the height of the site's own sticky header */
@@ -666,6 +667,62 @@
 #pnf .pnf-panel .pnf-display { margin-top: 8px; color: var(--pnf-white); }
 #pnf .pnf-panel__sub { max-width: 60ch; margin: 18px auto 0; font-size: 18px; color: var(--pnf-on-dark); }
 #pnf .pnf-panel .pnf-cols { text-align: left; }
+
+/* ---------- Priority sections: closer to the Baylor "Where your gift goes" look ---------- */
+#pnf .pnf-rcif .pnf-display,
+#pnf .pnf-panel .pnf-display,
+#pnf .pnf-col__title {
+  font-family: var(--pnf-italic-font);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -.005em;
+}
+#pnf .pnf-rcif .pnf-display,
+#pnf .pnf-panel .pnf-display { font-size: clamp(42px, 6vw, 84px); line-height: .92; }
+#pnf .pnf-col__title { font-size: clamp(27px, 2.5vw, 34px); line-height: .95; }
+#pnf .pnf-col__title::before { top: .18em; }
+#pnf .pnf-cols { border-top: 0; }
+#pnf .pnf-col {
+  background: linear-gradient(180deg, rgba(255,255,255,.075) 0%, rgba(255,255,255,.02) 100%);
+}
+#pnf .pnf-col:nth-child(even) {
+  background: linear-gradient(180deg, rgba(0,0,0,.34) 0%, rgba(0,0,0,.16) 100%);
+}
+/* full-bleed panel, content kept on the page grid */
+#pnf .pnf-panel {
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: clamp(56px, 7vw, 96px) max(var(--pnf-gutter), calc(50vw - 640px + var(--pnf-gutter))) clamp(56px, 7vw, 96px);
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse at 30% 0%, rgba(19,50,91,.9) 0%, rgba(19,50,91,0) 60%),
+    linear-gradient(180deg, var(--pnf-navy) 0%, var(--pnf-navy-deep) 100%);
+  text-align: left;
+}
+#pnf .pnf-panel__kicker {
+  position: relative;
+  padding-left: 24px;
+  font-family: var(--pnf-italic-font);
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--pnf-white);
+}
+#pnf .pnf-panel__kicker::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .1em;
+  border-left: 14px solid var(--pnf-gold);
+  border-top: 11px solid transparent;
+  border-bottom: 11px solid transparent;
+}
+#pnf .pnf-panel .pnf-display { margin-top: 18px; }
+#pnf .pnf-panel__sub { margin: 22px auto 0; text-align: center; }
+#pnf .pnf-saef .pnf-statement--light { margin-top: clamp(48px, 6vw, 72px); }
 
 /* =====================================================================
    COMPARE (real table; centered)

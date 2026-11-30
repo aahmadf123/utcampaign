@@ -543,72 +543,110 @@
 }
 #pnf .pnf-statement__text { max-width: 72ch; font-size: 18px; line-height: 1.65; }
 
-/* ---------- RCIF (navy, copy left / sport photos right) ---------- */
-#pnf .pnf-rcif { background: var(--pnf-paper); color: var(--pnf-text); }
-#pnf .pnf-rcif__grid {
+/* ---------- Fund banners: make the hand-off between the two funds unmistakable ---------- */
+#pnf .pnf-fund.pnf-section { padding-top: 0; }
+#pnf .pnf-fundbar { padding: clamp(22px, 3vw, 34px) 0; }
+#pnf .pnf-fundbar + .pnf-wrap { margin-top: clamp(56px, 7vw, 96px); }
+#pnf .pnf-fundbar__row {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(32px, 5vw, 72px);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px clamp(20px, 3vw, 40px);
   align-items: center;
 }
-#pnf .pnf-sports {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  position: sticky;
-  top: calc(var(--pnf-nav-top) + var(--pnf-nav-h) + 28px);
-}
-#pnf .pnf-sports img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-#pnf .pnf-sports li:nth-child(1) img { object-position: 60% center; }
-#pnf .pnf-sports li:nth-child(2) img { object-position: 62% center; }
-#pnf .pnf-sports li:nth-child(3) img { object-position: 52% center; }
-#pnf .pnf-sports li:nth-child(4) img { object-position: 45% center; }
-#pnf .pnf-sports figcaption { margin-top: 8px; }
-#pnf .pnf-sports figcaption strong {
-  display: block;
-  font-family: var(--pnf-display-font);
+#pnf .pnf-fundbar__n {
+  padding: 6px 12px;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  font-size: 15px;
   font-weight: 800;
-  font-size: 22px;
-  line-height: 1.1;
-  color: var(--pnf-navy);
+  white-space: nowrap;
 }
+#pnf .pnf-fundbar__name {
+  font-family: var(--pnf-display-font);
+  font-weight: 900;
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1;
+}
+#pnf .pnf-fundbar__who { max-width: 22ch; font-size: 15px; font-weight: 600; text-align: right; }
+#pnf .pnf-fundbar--rcif { background: var(--pnf-navy); color: var(--pnf-white); }
+#pnf .pnf-fundbar--rcif .pnf-fundbar__name { color: var(--pnf-gold); }
+#pnf .pnf-fundbar--saef { background: var(--pnf-gold); color: var(--pnf-navy); }
+
+/* ---------- RCIF: "Recruit. Retain. Win." editorial rows (no cards) ---------- */
+#pnf .pnf-rcif { background: var(--pnf-paper); color: var(--pnf-text); }
 #pnf .pnf-rcif .pnf-fund-head__name { color: var(--pnf-navy); }
 #pnf .pnf-rcif .pnf-logo-slot { border-color: var(--pnf-gold-dk); color: var(--pnf-muted); }
 #pnf .pnf-rcif .pnf-statement__text { color: var(--pnf-navy); }
-
-/* RCIF priorities: light three-up, divided by navy rules (distinct from the Excellence Fund panel) */
-#pnf .pnf-trio {
+#pnf .pnf-rcif__head {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: clamp(48px, 6vw, 80px);
-  background: var(--pnf-white);
-  border-radius: 12px;
-  box-shadow: 0 1px 0 var(--pnf-line);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 0 clamp(32px, 5vw, 72px);
+  align-items: end;
 }
-#pnf .pnf-trio .pnf-col:nth-child(n) {
-  background: none;
-  color: var(--pnf-text);
-  padding: clamp(28px, 3vw, 40px);
-  border-top: 6px solid var(--pnf-navy);
+#pnf .pnf-rcif__head .pnf-fund-head { grid-column: 1 / -1; }
+#pnf .pnf-rcif__head .pnf-display { max-width: 16ch; }
+#pnf .pnf-rcif__head .pnf-lede { margin-top: 0; }
+
+#pnf .pnf-plays { margin-top: clamp(48px, 6vw, 80px); border-top: 8px solid var(--pnf-navy); }
+#pnf .pnf-play {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px clamp(32px, 5vw, 80px);
+  align-items: center;
+  padding: clamp(40px, 5vw, 64px) 0;
+  border-bottom: 2px solid var(--pnf-navy);
 }
-#pnf .pnf-trio .pnf-col:first-child { border-top-left-radius: 12px; }
-#pnf .pnf-trio .pnf-col:last-child { border-top-right-radius: 12px; }
-#pnf .pnf-trio .pnf-col + .pnf-col { border-left: 1px solid var(--pnf-line); }
-#pnf .pnf-trio .pnf-col:nth-child(2) { border-top-color: var(--pnf-gold); }
-#pnf .pnf-trio .pnf-col__title {
-  padding-left: 0;
+#pnf .pnf-play__verb {
+  margin: 0 0 18px -0.04em;
   font-family: var(--pnf-display-font);
-  font-style: normal;
-  font-weight: 800;
-  font-size: clamp(28px, 2.6vw, 36px);
-  line-height: 1;
-  text-transform: none;
+  font-weight: 900;
+  font-size: clamp(76px, 10vw, 156px);
+  line-height: .8;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
   color: var(--pnf-navy);
 }
-#pnf .pnf-trio .pnf-col__title::before { content: none; }
-#pnf .pnf-trio .pnf-col > .pnf-col__lead { color: var(--pnf-navy); }
-#pnf .pnf-trio .pnf-col > .pnf-col__label { color: var(--pnf-gold-dk); }
-#pnf .pnf-trio .pnf-col > .pnf-col__funds { color: var(--pnf-text); }
+#pnf .pnf-play__title {
+  font-family: var(--pnf-display-font);
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1.05;
+  color: var(--pnf-navy);
+}
+#pnf .pnf-play__text > p + p { margin-top: 10px; }
+#pnf .pnf-play__text > .pnf-play__lead { margin-top: 8px; font-weight: 700; color: var(--pnf-navy); }
+#pnf .pnf-play__text { max-width: 48ch; }
+#pnf .pnf-play__funds { padding-top: 12px; margin-top: 16px !important; border-top: 1px solid var(--pnf-line); font-size: 15.5px; }
+#pnf .pnf-play__funds strong { color: var(--pnf-navy); }
+#pnf .pnf-play__media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+#pnf .pnf-play__media figcaption { margin-top: 8px; }
+
+/* row 2 mirrors: photo left, verb + text pushed right */
+#pnf .pnf-play--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+#pnf .pnf-play--flip .pnf-play__media { grid-column: 1; grid-row: 1; }
+#pnf .pnf-play--flip .pnf-play__text { grid-column: 2; grid-row: 1; justify-self: end; }
+#pnf .pnf-play--flip .pnf-play__verb { text-align: right; margin-right: -0.02em; }
+
+/* row 3: the one gold moment + the four programs */
+#pnf .pnf-play--win .pnf-play__verb {
+  display: inline-block;
+  padding-bottom: 6px;
+  border-bottom: 14px solid var(--pnf-gold);
+}
+#pnf .pnf-play__sports { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+#pnf .pnf-play__sports img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+#pnf .pnf-play__sports li:nth-child(1) img { object-position: 60% center; }
+#pnf .pnf-play__sports li:nth-child(2) img { object-position: 62% center; }
+#pnf .pnf-play__sports li:nth-child(3) img { object-position: 55% center; }
+#pnf .pnf-play__sports figcaption { margin-top: 6px; }
+#pnf .pnf-play__sports figcaption strong {
+  display: block;
+  font-family: var(--pnf-display-font);
+  font-weight: 800;
+  font-size: 21px;
+  line-height: 1.1;
+  color: var(--pnf-navy);
+}
 
 /* ---------- SAEF (light; photo left, heading right-aligned) ---------- */
 #pnf .pnf-saef { background: var(--pnf-white); }
@@ -621,7 +659,6 @@
 #pnf .pnf-saef__photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 #pnf .pnf-saef__photo figcaption { margin-top: 10px; font-size: 15px; line-height: 1.45; }
 #pnf .pnf-saef__head { text-align: right; }
-#pnf .pnf-saef__head .pnf-fund-head__name { margin-bottom: 16px; color: var(--pnf-gold-dk); }
 #pnf .pnf-saef__title {
   margin-left: auto;
   max-width: 16ch;
@@ -1044,13 +1081,21 @@
   #pnf .pnf-season__side--a { grid-column: 1 / 7; grid-row: auto; }
   #pnf .pnf-season__side--b { grid-column: 7 / -1; grid-row: auto; }
   #pnf .pnf-why__grid,
-  #pnf .pnf-rcif__grid,
+  #pnf .pnf-rcif__head,
   #pnf .pnf-saef__grid,
   #pnf .pnf-society__grid,
   #pnf .pnf-ways__grid,
   #pnf .pnf-final__grid { grid-template-columns: 1fr; }
   #pnf .pnf-why__grid > .pnf-display { position: static; }
-  #pnf .pnf-sports { position: static; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #pnf .pnf-rcif__head .pnf-lede { margin-top: 20px; }
+  #pnf .pnf-fundbar__row { grid-template-columns: auto minmax(0, 1fr); }
+  #pnf .pnf-fundbar__who { grid-column: 1 / -1; max-width: none; text-align: left; }
+  #pnf .pnf-play,
+  #pnf .pnf-play--flip { grid-template-columns: 1fr; }
+  #pnf .pnf-play--flip .pnf-play__media { grid-row: 2; }
+  #pnf .pnf-play--flip .pnf-play__text { grid-column: 1; justify-self: start; }
+  #pnf .pnf-play--flip .pnf-play__verb { text-align: left; }
+  #pnf .pnf-play__text { max-width: 62ch; }
   #pnf .pnf-saef__head { order: -1; }
   #pnf .pnf-society__pledge { text-align: left; }
   #pnf .pnf-funds__split { grid-template-columns: 1fr; }
@@ -1059,10 +1104,6 @@
   #pnf .pnf-foot__brandrow { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   #pnf .pnf-foot__cols { grid-template-columns: 1fr 1fr; }
   #pnf .pnf-foot__legalrow { grid-template-columns: 1fr; }
-  #pnf .pnf-trio { grid-template-columns: 1fr; }
-  #pnf .pnf-trio .pnf-col + .pnf-col { border-left: 0; }
-  #pnf .pnf-trio .pnf-col { border-radius: 0 !important; }
-  #pnf .pnf-trio .pnf-col:first-child { border-radius: 12px 12px 0 0 !important; }
 }
 @media (max-width: 720px) {
   #pnf.pnf { --pnf-nav-h: 64px; font-size: 16px; }
@@ -1080,7 +1121,6 @@
   #pnf .pnf-season__facts { grid-template-columns: 1fr; gap: 20px; }
   #pnf .pnf-season__side--a,
   #pnf .pnf-season__side--b { grid-column: 1 / -1; }
-  #pnf .pnf-sports { grid-template-columns: 1fr 1fr; }
     #pnf .pnf-statement { grid-template-columns: 1fr; padding-left: 20px; }
   #pnf .pnf-statement--light { padding: 24px 20px; }
   #pnf .pnf-promise__grid { grid-template-columns: 1fr; }
@@ -1102,7 +1142,7 @@
   #pnf .pnf-table thead { display: none; }
   #pnf .pnf-table tbody th { width: 100%; padding: 16px 20px 4px; border-bottom: 0; background: var(--pnf-navy); color: var(--pnf-white); }
   #pnf .pnf-table td { padding: 12px 20px; }
-  #pnf .pnf-table td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 13px; font-weight: 700; color: var(--pnf-gold-dk); }
+  #pnf .pnf-table td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 13px; font-weight: 700; color: var(--pnf-muted); }
   #pnf .pnf-table__actions th { display: none; }
   #pnf .pnf-table__actions td::before { content: none; }
   #pnf .pnf-table__actions .pnf-btn { width: 100%; }
@@ -1279,71 +1319,88 @@ html, body { overflow-x: clip; }
   </section>
 
   <!-- ============ RCIF ============ -->
-  <section id="pnf-rcif" class="pnf-rcif pnf-section" aria-labelledby="pnf-rcif-title">
+  <section id="pnf-rcif" class="pnf-rcif pnf-section pnf-fund" aria-labelledby="pnf-rcif-title">
+    <div class="pnf-fundbar pnf-fundbar--rcif">
+      <div class="pnf-wrap pnf-fundbar__row">
+        <p class="pnf-fundbar__n">Fund 1 of 2</p>
+        <p class="pnf-fundbar__name">Rocket Championship Investment Fund</p>
+        <p class="pnf-fundbar__who">For Football, Men's Basketball, Women's Basketball and Volleyball</p>
+      </div>
+    </div>
     <div class="pnf-wrap">
-      <div class="pnf-rcif__grid">
-        <div class="pnf-rcif__copy">
-          <div class="pnf-fund-head">
-            <!-- RCIF LOGO (pending): replace this div with <img class="pnf-fund-head__logo" src="images/logos/rcif.png" alt="Rocket Championship Investment Fund"> -->
-            <div class="pnf-logo-slot" aria-hidden="true">RCIF logo<br>coming soon</div>
-            <p class="pnf-fund-head__name">Rocket Championship Investment Fund</p>
-          </div>
-          <h2 id="pnf-rcif-title" class="pnf-display">Three priorities, one championship standard.</h2>
-          <p class="pnf-lede">The RCIF provides dedicated, restricted resources for the recruitment, retention and continued success of student-athletes in Toledo's highest-profile programs&nbsp;&mdash; positioning the Rockets to compete for championships in an increasingly dynamic collegiate athletics environment.</p>
-
+      <div class="pnf-rcif__head">
+        <div class="pnf-fund-head">
+          <!-- RCIF LOGO (pending): replace this div with <img class="pnf-fund-head__logo" src="images/logos/rcif.png" alt="Rocket Championship Investment Fund"> -->
+          <div class="pnf-logo-slot" aria-hidden="true">RCIF logo<br>coming soon</div>
         </div>
-
-        <ul class="pnf-sports" aria-label="Programs supported by the RCIF">
-          <li>
-            <figure>
-              <img src="images/photos/football-battle-of-i75.webp" width="1600" height="900" alt="Toledo football defenders make a tackle against Bowling Green" loading="lazy">
-              <figcaption><strong>Football</strong> <span class="pnf-credit">Photo: Daniel Miller/University of Toledo</span></figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <img src="images/photos/mens-basketball-strong.webp" width="1200" height="675" alt="Mynor Strong of Toledo men's basketball goes up for a layup at Valparaiso" loading="lazy">
-              <figcaption><strong>Men's Basketball</strong> <span class="pnf-credit">Photo: Mark Ridley</span></figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <img src="images/photos/womens-basketball-carruthers.webp" width="1200" height="675" alt="Kendall Carruthers of Toledo women's basketball drives the ball up the court at Milwaukee" loading="lazy">
-              <figcaption><strong>Women's Basketball</strong> <span class="pnf-credit">Photo: Will Turner</span></figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <img src="images/photos/volleyball-huddle.webp" width="1200" height="675" alt="Toledo volleyball players celebrate a point together" loading="lazy">
-              <figcaption><strong>Volleyball</strong> <span class="pnf-credit">Photo: Will Turner</span></figcaption>
-            </figure>
-          </li>
-        </ul>
+        <h2 id="pnf-rcif-title" class="pnf-display">Three priorities, one championship standard.</h2>
+        <p class="pnf-lede">The RCIF provides dedicated, restricted resources for the recruitment, retention and continued success of student-athletes in Toledo's highest-profile programs&nbsp;&mdash; positioning the Rockets to compete for championships in an increasingly dynamic collegiate athletics environment.</p>
       </div>
 
-      <div class="pnf-trio">
-          <article class="pnf-col">
-            <h3 class="pnf-col__title">Recruitment &amp; Talent Acquisition</h3>
-            <p class="pnf-col__lead">Championship rosters start with championship talent.</p>
+      <!-- COPY: review — "Recruit. Retain. Win." are display words added for the design -->
+      <ol class="pnf-plays">
+        <li class="pnf-play">
+          <div class="pnf-play__text">
+            <p class="pnf-play__verb" aria-hidden="true">Recruit.</p>
+            <h3 class="pnf-play__title">Recruitment &amp; Talent Acquisition</h3>
+            <p class="pnf-play__lead">Championship rosters start with championship talent.</p>
             <p>Providing the resources necessary to attract talented student-athletes who can make an immediate impact.</p>
-            <p class="pnf-col__label">What it funds</p>
-            <p class="pnf-col__funds">Strategic recruiting initiatives, talent acquisition opportunities, competitive enrollment support, and program enhancement resources.</p>
-          </article>
-          <article class="pnf-col">
-            <h3 class="pnf-col__title">Student-Athlete Retention</h3>
-            <p class="pnf-col__lead">Keep the Rockets who build winners.</p>
+            <p class="pnf-play__funds"><strong>What it funds:</strong> strategic recruiting initiatives, talent acquisition opportunities, competitive enrollment support, and program enhancement resources.</p>
+          </div>
+          <figure class="pnf-play__media">
+            <img src="images/photos/womens-basketball-carruthers.webp" width="1200" height="675" alt="Kendall Carruthers of Toledo women's basketball drives the ball up the court at Milwaukee" loading="lazy">
+            <figcaption class="pnf-credit">Photo: Will Turner</figcaption>
+          </figure>
+        </li>
+        <li class="pnf-play pnf-play--flip">
+          <div class="pnf-play__text">
+            <p class="pnf-play__verb" aria-hidden="true">Retain.</p>
+            <h3 class="pnf-play__title">Student-Athlete Retention</h3>
+            <p class="pnf-play__lead">Keep the Rockets who build winners.</p>
             <p>Helping Toledo retain the student-athletes who contribute to championship-caliber programs.</p>
-            <p class="pnf-col__label">What it funds</p>
-            <p class="pnf-col__funds">Roster retention initiatives, student-athlete investment opportunities, competitive program support, and annual recruiting and retention priorities.</p>
-          </article>
-          <article class="pnf-col">
-            <h3 class="pnf-col__title">Program Excellence</h3>
-            <p class="pnf-col__lead">Targeted investment where it moves the needle most.</p>
+            <p class="pnf-play__funds"><strong>What it funds:</strong> roster retention initiatives, student-athlete investment opportunities, competitive program support, and annual recruiting and retention priorities.</p>
+          </div>
+          <figure class="pnf-play__media">
+            <img src="images/photos/volleyball-huddle.webp" width="1200" height="675" alt="Toledo volleyball players celebrate a point together" loading="lazy">
+            <figcaption class="pnf-credit">Photo: Will Turner</figcaption>
+          </figure>
+        </li>
+        <li class="pnf-play pnf-play--win">
+          <div class="pnf-play__text">
+            <p class="pnf-play__verb" aria-hidden="true">Win.</p>
+            <h3 class="pnf-play__title">Program Excellence</h3>
+            <p class="pnf-play__lead">Targeted investment where it moves the needle most.</p>
             <p>Providing targeted resources that strengthen the competitive advantage of Toledo's flagship programs.</p>
-            <p class="pnf-col__label">Programs supported</p>
-            <p class="pnf-col__funds">Football, Men's Basketball, Women's Basketball and Volleyball.</p>
-          </article>
-        </div>
+            <p class="pnf-play__funds"><strong>Programs supported:</strong> Football, Men's Basketball, Women's Basketball and Volleyball.</p>
+          </div>
+          <ul class="pnf-play__sports" aria-label="Programs supported by the RCIF">
+            <li>
+              <figure>
+                <img src="images/photos/football-battle-of-i75.webp" width="1600" height="900" alt="Toledo football defenders make a tackle against Bowling Green" loading="lazy">
+                <figcaption><strong>Football</strong> <span class="pnf-credit">Photo: Daniel Miller/University of Toledo</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="images/photos/mens-basketball-strong.webp" width="1200" height="675" alt="Mynor Strong of Toledo men's basketball goes up for a layup at Valparaiso" loading="lazy">
+                <figcaption><strong>Men's Basketball</strong> <span class="pnf-credit">Photo: Mark Ridley</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="images/photos/womens-basketball-cole.webp" width="1200" height="674" alt="Evalyse Cole of Toledo women's basketball rises for a shot against Navy" loading="lazy">
+                <figcaption><strong>Women's Basketball</strong> <span class="pnf-credit">Photo: Will Turner</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="images/photos/volleyball-mac-champions.webp" width="1600" height="900" alt="Toledo volleyball celebrates its MAC regular-season championship with the trophy" loading="lazy">
+                <figcaption><strong>Volleyball</strong> <span class="pnf-credit">Photo: Addison Glasscock/Central Michigan Athletics</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+        </li>
+      </ol>
 
       <div class="pnf-statement">
         <p class="pnf-statement__text">Championship programs are built by investing in people. Every gift to the Rocket Championship Investment Fund provides restricted resources that help Toledo attract, develop, and retain outstanding student-athletes. Donors who invest in this fund are helping ensure that Football, Men's Basketball, Women's Basketball, and Volleyball have the resources necessary to compete at the highest level, pursue championships, and elevate Rocket Athletics to new heights.</p>
@@ -1354,7 +1411,14 @@ html, body { overflow-x: clip; }
   </section>
 
   <!-- ============ SAEF ============ -->
-  <section id="pnf-saef" class="pnf-saef pnf-section" aria-labelledby="pnf-saef-title">
+  <section id="pnf-saef" class="pnf-saef pnf-section pnf-fund" aria-labelledby="pnf-saef-title">
+    <div class="pnf-fundbar pnf-fundbar--saef">
+      <div class="pnf-wrap pnf-fundbar__row">
+        <p class="pnf-fundbar__n">Fund 2 of 2</p>
+        <p class="pnf-fundbar__name">Rocket Student-Athlete Excellence Fund</p>
+        <p class="pnf-fundbar__who">For every Rocket student-athlete</p>
+      </div>
+    </div>
     <div class="pnf-wrap pnf-saef__grid">
       <figure class="pnf-saef__photo">
         <img src="images/photos/rockets-ascend-mentoring.webp" width="1600" height="1066" alt="Toledo student-athletes and professional mentors gather outdoors at the Rockets Ascend event along the Maumee River" loading="lazy">
@@ -1362,7 +1426,6 @@ html, body { overflow-x: clip; }
         <figcaption>Rockets Ascend pairs student-athletes with professional mentors, Oct. 20. <span class="pnf-credit">Photo: Ellen Holton</span></figcaption>
       </figure>
       <div class="pnf-saef__head">
-        <p class="pnf-fund-head__name">Rocket Student-Athlete Excellence Fund</p>
         <!-- COPY: review -->
         <p class="pnf-saef__title">Every Rocket, in competition, in the classroom and in life.</p>
         <p class="pnf-lede">Critical resources that enhance the student-athlete experience and strengthen Toledo Athletics' competitive position&nbsp;&mdash; allowing the Rockets to respond to emerging opportunities, address evolving needs, and make transformational investments in student-athlete success.</p>

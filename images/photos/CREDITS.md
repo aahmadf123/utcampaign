@@ -16,11 +16,11 @@ Files here are WebP re-encodes of the pack's `web-ready/` copies: 2000px for the
 | `mens-basketball-strong.webp` | Men's basketball: Mynor Strong at Valparaiso | 2026-11-28 | Mark Ridley | https://utrockets.com/news/2026/11/28/mens-basketball-toledo-closes-out-november-with-74-64-loss-at-valparaiso |
 | `womens-basketball-carruthers.webp` | Women's basketball: Kendall Carruthers at Milwaukee | 2026-11-29 | Will Turner | https://utrockets.com/news/2026/11/29/womens-basketball-rockets-slide-by-milwaukee-to-close-road-trip-67-53 |
 | `volleyball-huddle.webp` | Volleyball celebration vs Bowling Green | 2026-11-03 | Will Turner | https://utrockets.com/news/2026/11/3/womens-volleyball-toledo-clinches-mac-tournament-berth-with-reverse-sweep-over-bowling-green |
+| `womens-basketball-cole.webp` | Women's basketball: Evalyse Cole vs Navy | 2026-11-23 | Will Turner | https://utrockets.com/news/2026/11/23/womens-basketball-rockets-start-strong-in-baha-mar-with-72-51-triumph-over-navy |
 | `volleyball-record-crowd.webp` | Volleyball home win before a record crowd (quote background) | 2026-11-14 | Bree Bee | https://utrockets.com/news/2026/11/15/womens-volleyball-toledo-closes-out-regular-season-with-3-1-win-over-bowling-green-in-front-of-record-crowd-of-4-294 |
 | `rockets-ascend-mentoring.webp` | Rockets Ascend mentoring event | 2026-10-20 | Ellen Holton | https://utrockets.com/news/2026/10/22/athletics-rockets-ascend-program-connects-toledo-student-athletes-with-professional-mentors |
 
 ## Pack photos not used, and why
 - **07 Football vs UMass:** the official credit line reads "©2025", which conflicts with the 2026 date. It was left out to avoid confusion.
 - **09 Men's basketball vs Robert Morris:** the opposing players dominate the frame.
-- **11 Women's basketball vs Navy:** it repeats the women's basketball slot already filled by Carruthers.
 - **13 Women's basketball vs Michigan:** a Michigan player is prominent in the frame.

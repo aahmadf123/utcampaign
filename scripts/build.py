@@ -32,6 +32,17 @@ PAGE = """<!doctype html>
 <title>Pursuing the Next Frontier | Toledo Athletics</title>
 <meta name="description" content="Pursuing the Next Frontier: invest in Toledo Rockets student-athletes through the Rocket Championship Investment Fund and the Rocket Student-Athlete Excellence Fund.">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B223F">
+<link rel="icon" href="images/icons/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="images/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="images/icons/icon-512.png">
+<link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png">
+<!-- TODO: link - make og:image / og:url absolute once the final page URL is known -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pursuing the Next Frontier | Toledo Athletics">
+<meta property="og:description" content="Invest in Toledo Rockets student-athletes through the Rocket Championship Investment Fund and the Rocket Student-Athlete Excellence Fund.">
+<meta property="og:image" content="images/icons/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -39,6 +50,7 @@ PAGE = """<!doctype html>
 /* page-only rules (GitHub Pages UAT; SIDEARM supplies its own page shell) */
 html {{ scroll-behavior: smooth; }}
 body {{ margin: 0; background: #ffffff; }}
+html, body {{ overflow-x: clip; }}
 </style>
 </head>
 <body>

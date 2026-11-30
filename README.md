@@ -42,7 +42,7 @@ The URL will be `https://<user>.github.io/utcampaign/`. The page carries `noinde
 
 ## Open items before launch (search the HTML for these markers)
 - [ ] `TODO: link`: giving form URLs for the RCIF, the Excellence Fund, and online/pledge/monthly giving. Until they exist, these buttons scroll to the contact card. (The 1923 Society button links to utfoundation.org/give/1923society.)
-- [x] Contact details: Athletic Development Office, 419.530.2510, rocketsathleticdevelopment@utoledo.edu, 2801 W. Bancroft St. MS 302 (optional: add a named staff contact)
+- [x] Contact details: Athletic Development Office, 419.530.2510 / 419.530.4183, rocketsathleticdevelopment@utoledo.edu, 2801 W. Bancroft St. MS 302 (optional: add a named staff contact)
 - [x] Social links verified Nov 30, 2026: X @ToledoRockets, Facebook /UTRockets, Instagram/TikTok/YouTube @utrockets
 - [ ] **RCIF logo**: replace the dashed "RCIF logo coming soon" slot
 - [ ] **Photo permission:** Toledo Athletics to confirm campaign use of the 9 photos (`images/photos/CREDITS.md`)

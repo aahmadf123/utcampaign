@@ -585,7 +585,7 @@
 }
 #pnf .pnf-trio .pnf-col__title::before { content: none; }
 #pnf .pnf-trio .pnf-col > .pnf-col__lead { color: var(--pnf-navy); }
-#pnf .pnf-trio .pnf-col > .pnf-col__label { color: var(--pnf-gold-dk); }
+#pnf .pnf-trio .pnf-col > .pnf-col__label { color: var(--pnf-muted); }
 #pnf .pnf-trio .pnf-col > .pnf-col__funds { color: var(--pnf-text); }
 
 /* ---------- SAEF (light; photo left, heading right-aligned) ---------- */

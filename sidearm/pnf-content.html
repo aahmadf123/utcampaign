@@ -7,154 +7,218 @@
   Search this file for:
     TODO: link   -> giving URLs still needed
     COPY: review -> copy written for review by Athletic Development
-    PHOTO:       -> image slots still needing a real photo (see images/README.md)
+    PHOTO:       -> photo notes (credits + permission; see images/photos/CREDITS.md)
 -->
 <div id="pnf" class="pnf">
 
-  <!-- ============ HERO / LAUNCH ============ -->
+  <!-- ============ NAVIGATION (CSS only; mobile menu is a native <details>) ============ -->
+  <nav class="pnf-nav" aria-label="Pursuing the Next Frontier">
+    <div class="pnf-nav__bar">
+      <a class="pnf-nav__brand" href="#pnf-top">
+        <img class="pnf-nav__logo" src="images/logos/toledo-wordmark.webp" width="2000" height="1168" alt="Toledo Rockets">
+        <span class="pnf-nav__name">Pursuing the<br>Next Frontier</span>
+      </a>
+      <ul class="pnf-nav__links">
+        <li><a href="#pnf-season">This season</a></li>
+        <li><a href="#pnf-why">Why now</a></li>
+        <li><a href="#pnf-rcif">Championship Fund</a></li>
+        <li><a href="#pnf-saef">Excellence Fund</a></li>
+        <li><a href="#pnf-society">1923 Society</a></li>
+        <li><a href="#pnf-faq">FAQ</a></li>
+      </ul>
+      <a class="pnf-btn pnf-btn--gold pnf-nav__give" href="#pnf-give">Give</a>
+      <details class="pnf-nav__menu">
+        <summary>Menu</summary>
+        <ul>
+          <li><a href="#pnf-season">This season</a></li>
+          <li><a href="#pnf-why">Why now</a></li>
+          <li><a href="#pnf-funds">The two funds</a></li>
+          <li><a href="#pnf-rcif">Championship Fund</a></li>
+          <li><a href="#pnf-saef">Excellence Fund</a></li>
+          <li><a href="#pnf-society">1923 Society</a></li>
+          <li><a href="#pnf-give">Ways to give</a></li>
+          <li><a href="#pnf-faq">FAQ</a></li>
+          <li><a href="#give-contact">Contact</a></li>
+        </ul>
+      </details>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
   <!-- COPY: review -->
-  <header class="pnf-hero pnf-space pnf-curve-bottom" aria-labelledby="pnf-hero-title">
-    <div class="pnf-hero__bg" role="img" aria-label="PHOTO: Glass Bowl at night, Rockets taking the field">
-      <!-- PHOTO: hero.jpg 2400x1350 — add style="background-image:url('images/photos/hero.jpg')" to .pnf-hero__bg -->
-    </div>
+  <header id="pnf-top" class="pnf-hero" aria-labelledby="pnf-hero-title">
+    <img class="pnf-hero__img" src="images/photos/hero-football-ohio.webp" width="2000" height="1125" alt="Toledo football players celebrate together on the field after a play at Ohio" fetchpriority="high">
     <div class="pnf-hero__inner pnf-wrap">
-      <div class="pnf-hero__copy">
-        <p class="pnf-hud"><span class="pnf-hud__live" aria-hidden="true"></span>Mission: Pursuing the Next Frontier <span class="pnf-hud__sep" aria-hidden="true">/</span> Toledo, OH <span class="pnf-hud__sep" aria-hidden="true">/</span> 41.66&deg;N 83.61&deg;W</p>
-        <h1 id="pnf-hero-title" class="pnf-hero__title">Pursuing <span>the Next</span> <em>Frontier.</em></h1>
-        <p class="pnf-hero__lede">College athletics has changed more in the last two years than in the last fifty. Toledo is not waiting to see what comes next&nbsp;&mdash; we are building it. Your investment puts Rocket student-athletes in position to compete, win and lead.</p>
-        <div class="pnf-btns">
-          <a class="pnf-btn pnf-btn--gold" href="#pnf-give">Make Your Gift</a>
-          <a class="pnf-btn pnf-btn--ghost" href="#pnf-funds">Explore the Funds</a>
-        </div>
-        <dl class="pnf-telemetry">
-          <div><dt>Funds</dt><dd>02</dd></div>
-          <div><dt>Priorities</dt><dd>08</dd></div>
-          <div><dt>Frontier</dt><dd>01</dd></div>
-        </dl>
-      </div>
-      <div class="pnf-orbit">
-        <span class="pnf-orbit__ring pnf-orbit__ring--1" aria-hidden="true"></span>
-        <span class="pnf-orbit__ring pnf-orbit__ring--2" aria-hidden="true"></span>
-        <span class="pnf-orbit__ring pnf-orbit__ring--3" aria-hidden="true"></span>
-        <span class="pnf-orbit__sat" aria-hidden="true"><span></span></span>
-        <img class="pnf-orbit__logo" src="images/logos/for-toledo-shield.webp" width="1536" height="1024" alt="For Toledo" loading="eager">
+      <img class="pnf-hero__shield" src="images/logos/for-toledo-shield.webp" width="1536" height="1024" alt="For Toledo">
+      <p class="pnf-hero__kicker">A Toledo Athletics campaign</p>
+      <h1 id="pnf-hero-title" class="pnf-hero__title">Pursuing the Next Frontier</h1>
+      <p class="pnf-hero__lede">College athletics has changed more in the last two years than in the last fifty. Toledo is not waiting to see what comes next&nbsp;&mdash; we are building it. Your investment puts Rocket student-athletes in position to compete, win and lead.</p>
+      <div class="pnf-btns">
+        <a class="pnf-btn pnf-btn--gold" href="#pnf-give">Make a gift</a>
+        <a class="pnf-btn pnf-btn--ghost" href="#pnf-funds">Compare the two funds</a>
       </div>
     </div>
+    <p class="pnf-credit pnf-hero__credit">Photo: Bree Bee</p>
   </header>
 
-  <!-- ============ STAGE 01 — IGNITION (WHY NOW) ============ -->
-  <!-- COPY: review -->
-  <section class="pnf-ignition pnf-section pnf-light" aria-labelledby="pnf-moment-title">
-    <div class="pnf-wrap">
-      <p class="pnf-stage"><span class="pnf-stage__n">Stage 01</span><span class="pnf-stage__name">Ignition &mdash; why now</span></p>
-      <h2 id="pnf-moment-title" class="pnf-display">A new era. <span class="pnf-hl">A Rocket response.</span></h2>
-      <ol class="pnf-flight">
-        <li class="pnf-flight__pt">
-          <p class="pnf-flight__t">T&minus;3</p>
-          <h3 class="pnf-flight__title">The landscape changed</h3>
-          <p>Revenue sharing, roster limits and an open transfer market have rewritten the rules of college athletics. Programs now compete for talent every single year&nbsp;&mdash; not just on signing day.</p>
-        </li>
-        <li class="pnf-flight__pt">
-          <p class="pnf-flight__t">T&minus;2</p>
-          <h3 class="pnf-flight__title">Standing still is falling behind</h3>
-          <p>The schools that invest now will define the next decade. Operating budgets alone cannot keep pace; donor investment is what separates programs that react from programs that lead.</p>
-        </li>
-        <li class="pnf-flight__pt">
-          <p class="pnf-flight__t">T&minus;1</p>
-          <h3 class="pnf-flight__title">Toledo intends to lead</h3>
-          <p>Two new restricted funds give Rocket Nation a direct, transparent way to invest in the people who win championships&nbsp;&mdash; and in the experience that makes them champions for life.</p>
-        </li>
-      </ol>
-      <figure class="pnf-transmission">
-        <p class="pnf-transmission__head"><span class="pnf-hud__live" aria-hidden="true"></span>Incoming transmission &mdash; Toledo Athletics</p>
-        <blockquote>
-          <p>&ldquo;Championship programs are built by investing in people. This is our moment to make sure every Rocket has what they need to compete at the highest level.&rdquo;</p>
-        </blockquote>
-        <!-- COPY: review — confirm quote and attribution -->
-        <figcaption><strong>[Name]</strong>, Vice President &amp; Director of Athletics</figcaption>
+  <!-- ============ THIS SEASON ============ -->
+  <!-- COPY: review — facts taken from official utrockets.com story headlines (Nov 2026); confirm before launch -->
+  <section id="pnf-season" class="pnf-season pnf-section" aria-labelledby="pnf-season-title">
+    <div class="pnf-wrap pnf-season__grid">
+      <figure class="pnf-season__main">
+        <img src="images/photos/volleyball-mac-champions.webp" width="1600" height="900" alt="Toledo volleyball team and staff pose with the MAC regular-season championship trophy" loading="lazy">
+        <figcaption>Volleyball clinches its first-ever MAC regular-season title at Central Michigan, Nov. 13. <span class="pnf-credit">Photo: Addison Glasscock/Central Michigan Athletics</span></figcaption>
+      </figure>
+      <div class="pnf-season__head">
+        <h2 id="pnf-season-title" class="pnf-display">The next frontier isn&rsquo;t a slogan. It&rsquo;s this season.</h2>
+        <ul class="pnf-season__facts">
+          <li><strong>First</strong> MAC regular-season championship in program history for Rocket volleyball</li>
+          <li><strong>4,294</strong> fans, a record crowd, for the regular-season finale against Bowling Green</li>
+          <li><strong>34&ndash;31</strong> comeback at Ohio sends Rocket football to the MAC Championship Game</li>
+        </ul>
+      </div>
+      <figure class="pnf-season__side pnf-season__side--a">
+        <img src="images/photos/volleyball-ncaa-selection.webp" width="1400" height="788" alt="Toledo volleyball players and fans cheer as the team is selected for the NCAA tournament" loading="lazy">
+        <figcaption>NCAA selection night, Nov. 29. <span class="pnf-credit">Photo: Haley Boehm</span></figcaption>
+      </figure>
+      <figure class="pnf-season__side pnf-season__side--b">
+        <img src="images/photos/football-battle-of-i75.webp" width="1600" height="900" alt="Toledo defenders bring down a Bowling Green ball carrier in the Battle of I-75" loading="lazy">
+        <figcaption>A 19&ndash;0 shutout in the Battle of I-75, Nov. 20. <span class="pnf-credit">Photo: Daniel Miller/University of Toledo</span></figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- ============ STAGE 02 — TRAJECTORY (FUND CHOOSER) ============ -->
-  <section id="pnf-funds" class="pnf-chooser pnf-section pnf-space pnf-curve-top" aria-labelledby="pnf-chooser-title">
-    <div class="pnf-wrap">
-      <p class="pnf-stage pnf-stage--dark"><span class="pnf-stage__n">Stage 02</span><span class="pnf-stage__name">Trajectory &mdash; where your gift goes</span></p>
-      <h2 id="pnf-chooser-title" class="pnf-display pnf-display--light">Two funds. <span class="pnf-hl">One frontier.</span></h2>
-      <p class="pnf-sub">Every gift to Pursuing the Next Frontier is directed to one of two restricted funds&nbsp;&mdash; resources above and beyond Toledo Athletics' annual operating budget.</p>
-      <div class="pnf-chooser__grid">
-        <a class="pnf-pad" href="#pnf-rcif">
-          <span class="pnf-pad__num" aria-hidden="true">3</span>
-          <span class="pnf-pad__tag">Flight path A &mdash; RCIF</span>
-          <span class="pnf-pad__name">Rocket Championship Investment Fund</span>
-          <span class="pnf-pad__desc">Recruit, retain and win in Toledo's flagship programs: Football, Men's Basketball, Women's Basketball and Volleyball.</span>
-          <span class="pnf-pad__cta">See the three priorities <span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="pnf-pad" href="#pnf-saef">
-          <span class="pnf-pad__num" aria-hidden="true">5</span>
-          <span class="pnf-pad__tag">Flight path B &mdash; Every Rocket</span>
-          <span class="pnf-pad__name">Rocket Student-Athlete Excellence Fund</span>
-          <span class="pnf-pad__desc">Scholarships, academics, wellness and performance resources that strengthen the experience of every Rocket student-athlete.</span>
-          <span class="pnf-pad__cta">See the five priorities <span aria-hidden="true">&rarr;</span></span>
-        </a>
+  <!-- ============ WHY NOW ============ -->
+  <!-- COPY: review -->
+  <section id="pnf-why" class="pnf-why pnf-section" aria-labelledby="pnf-why-title">
+    <div class="pnf-wrap pnf-why__grid">
+      <h2 id="pnf-why-title" class="pnf-display">A new era calls for a Rocket response.</h2>
+      <div class="pnf-why__points">
+        <div>
+          <h3>The landscape changed</h3>
+          <p>Revenue sharing, roster limits and an open transfer market have rewritten the rules of college athletics. Programs now compete for talent every single year&nbsp;&mdash; not just on signing day.</p>
+        </div>
+        <div>
+          <h3>Standing still is falling behind</h3>
+          <p>The schools that invest now will define the next decade. Operating budgets alone cannot keep pace; donor investment is what separates programs that react from programs that lead.</p>
+        </div>
+        <div>
+          <h3>Toledo intends to lead</h3>
+          <p>Two new restricted funds give Rocket Nation a direct, transparent way to invest in the people who win championships&nbsp;&mdash; and in the experience that makes them champions for life.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ STAGE 03 — RCIF ============ -->
-  <section id="pnf-rcif" class="pnf-panel pnf-space" aria-labelledby="pnf-rcif-title">
+  <!-- AD quote, centered over a photo -->
+  <figure class="pnf-quote">
+    <img class="pnf-quote__img" src="images/photos/volleyball-record-crowd.webp" width="1319" height="742" alt="" loading="lazy">
+    <div class="pnf-quote__inner">
+      <blockquote>
+        <p>&ldquo;Championship programs are built by investing in people. This is our moment to make sure every Rocket has what they need to compete at the highest level.&rdquo;</p>
+      </blockquote>
+      <!-- COPY: review — confirm quote and attribution -->
+      <figcaption><strong>[Name]</strong>, Vice President &amp; Director of Athletics</figcaption>
+    </div>
+    <p class="pnf-credit pnf-quote__credit">Photo: Bree Bee</p>
+  </figure>
+
+  <!-- ============ TWO FUNDS ============ -->
+  <section id="pnf-funds" class="pnf-funds" aria-labelledby="pnf-funds-title">
+    <div class="pnf-wrap pnf-funds__intro">
+      <h2 id="pnf-funds-title" class="pnf-display">Two funds. One frontier.</h2>
+      <p>Every gift to Pursuing the Next Frontier is directed to one of two restricted funds&nbsp;&mdash; resources above and beyond Toledo Athletics' annual operating budget.</p>
+    </div>
+    <div class="pnf-funds__split">
+      <a class="pnf-door" href="#pnf-rcif">
+        <img src="images/photos/football-battle-of-i75.webp" width="1600" height="900" alt="" loading="lazy">
+        <span class="pnf-door__body">
+          <span class="pnf-door__tag">Four flagship programs</span>
+          <span class="pnf-door__name">Rocket Championship Investment Fund</span>
+          <span class="pnf-door__desc">Recruit, retain and win in Toledo's flagship programs: Football, Men's Basketball, Women's Basketball and Volleyball.</span>
+          <span class="pnf-door__cta">See the three priorities</span>
+        </span>
+      </a>
+      <a class="pnf-door" href="#pnf-saef">
+        <img src="images/photos/rockets-ascend-mentoring.webp" width="1600" height="1066" alt="" loading="lazy">
+        <span class="pnf-door__body">
+          <span class="pnf-door__tag">Every Rocket student-athlete</span>
+          <span class="pnf-door__name">Rocket Student-Athlete Excellence Fund</span>
+          <span class="pnf-door__desc">Scholarships, academics, wellness and performance resources that strengthen the experience of every Rocket student-athlete.</span>
+          <span class="pnf-door__cta">See the five priorities</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ RCIF ============ -->
+  <section id="pnf-rcif" class="pnf-rcif pnf-section" aria-labelledby="pnf-rcif-title">
     <div class="pnf-wrap">
-      <div class="pnf-panel__head">
-        <div>
-          <p class="pnf-stage pnf-stage--dark"><span class="pnf-stage__n">Stage 03</span><span class="pnf-stage__name">Thrust &mdash; Rocket Championship Investment Fund</span></p>
-          <h2 id="pnf-rcif-title" class="pnf-display pnf-display--light">Three priorities. <span class="pnf-hl">One championship standard.</span></h2>
-          <p class="pnf-sub">The RCIF provides dedicated, restricted resources for the recruitment, retention and continued success of student-athletes in Toledo's highest-profile programs&nbsp;&mdash; positioning the Rockets to compete for championships in an increasingly dynamic collegiate athletics environment.</p>
+      <div class="pnf-rcif__grid">
+        <div class="pnf-rcif__copy">
+          <div class="pnf-fund-head">
+            <!-- RCIF LOGO (pending): replace this div with <img class="pnf-fund-head__logo" src="images/logos/rcif.png" alt="Rocket Championship Investment Fund"> -->
+            <div class="pnf-logo-slot" aria-hidden="true">RCIF logo<br>coming soon</div>
+            <p class="pnf-fund-head__name">Rocket Championship Investment Fund</p>
+          </div>
+          <h2 id="pnf-rcif-title" class="pnf-display">Three priorities. <span class="pnf-hl">One championship standard.</span></h2>
+          <p class="pnf-lede">The RCIF provides dedicated, restricted resources for the recruitment, retention and continued success of student-athletes in Toledo's highest-profile programs&nbsp;&mdash; positioning the Rockets to compete for championships in an increasingly dynamic collegiate athletics environment.</p>
+
         </div>
-        <!-- RCIF LOGO (pending): replace this div with <img class="pnf-panel__logo" src="images/logos/rcif.png" alt="Rocket Championship Investment Fund"> -->
-        <div class="pnf-logo-slot" aria-hidden="true">RCIF logo<br>coming soon</div>
+
+        <ul class="pnf-sports" aria-label="Programs supported by the RCIF">
+          <li>
+            <figure>
+              <img src="images/photos/football-battle-of-i75.webp" width="1600" height="900" alt="Toledo football defenders make a tackle against Bowling Green" loading="lazy">
+              <figcaption><strong>Football</strong> <span class="pnf-credit">Photo: Daniel Miller/University of Toledo</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="images/photos/mens-basketball-strong.webp" width="1200" height="675" alt="Mynor Strong of Toledo men's basketball goes up for a layup at Valparaiso" loading="lazy">
+              <figcaption><strong>Men's Basketball</strong> <span class="pnf-credit">Photo: Mark Ridley</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="images/photos/womens-basketball-carruthers.webp" width="1200" height="675" alt="Kendall Carruthers of Toledo women's basketball drives the ball up the court at Milwaukee" loading="lazy">
+              <figcaption><strong>Women's Basketball</strong> <span class="pnf-credit">Photo: Will Turner</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="images/photos/volleyball-huddle.webp" width="1200" height="675" alt="Toledo volleyball players celebrate a point together" loading="lazy">
+              <figcaption><strong>Volleyball</strong> <span class="pnf-credit">Photo: Will Turner</span></figcaption>
+            </figure>
+          </li>
+        </ul>
       </div>
 
       <div class="pnf-cols pnf-cols--3">
-        <article class="pnf-col">
-          <p class="pnf-readout">Priority 01/03</p>
-          <h3 class="pnf-col__title">Recruitment <span>&amp; Talent Acquisition</span></h3>
-          <p class="pnf-col__lead">Championship rosters start with championship talent.</p>
-          <p>Providing the resources necessary to attract talented student-athletes who can make an immediate impact.</p>
-          <p class="pnf-funds-label">What it funds</p>
-          <p class="pnf-funds-list">Strategic recruiting initiatives, talent acquisition opportunities, competitive enrollment support, and program enhancement resources.</p>
-        </article>
-        <article class="pnf-col">
-          <p class="pnf-readout">Priority 02/03</p>
-          <h3 class="pnf-col__title">Student-Athlete <span>Retention</span></h3>
-          <p class="pnf-col__lead">Keep the Rockets who build winners.</p>
-          <p>Helping Toledo retain the student-athletes who contribute to championship-caliber programs.</p>
-          <p class="pnf-funds-label">What it funds</p>
-          <p class="pnf-funds-list">Roster retention initiatives, student-athlete investment opportunities, competitive program support, and annual recruiting and retention priorities.</p>
-        </article>
-        <article class="pnf-col">
-          <p class="pnf-readout">Priority 03/03</p>
-          <h3 class="pnf-col__title">Program <span>Excellence</span></h3>
-          <p class="pnf-col__lead">Targeted investment where it moves the needle most.</p>
-          <p>Providing targeted resources that strengthen the competitive advantage of Toledo's flagship programs.</p>
-          <p class="pnf-funds-label">Programs supported</p>
-          <ul class="pnf-sports">
-            <li>Football</li>
-            <li>Men's Basketball</li>
-            <li>Women's Basketball</li>
-            <li>Volleyball</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="pnf-photos pnf-photos--4">
-        <div class="pnf-ph" role="img" aria-label="PHOTO: Toledo Football"><span>PHOTO: Football<br>rcif-football.jpg</span></div>
-        <div class="pnf-ph" role="img" aria-label="PHOTO: Toledo Men's Basketball"><span>PHOTO: Men's Basketball<br>rcif-mbb.jpg</span></div>
-        <div class="pnf-ph" role="img" aria-label="PHOTO: Toledo Women's Basketball"><span>PHOTO: Women's Basketball<br>rcif-wbb.jpg</span></div>
-        <div class="pnf-ph" role="img" aria-label="PHOTO: Toledo Volleyball"><span>PHOTO: Volleyball<br>rcif-vb.jpg</span></div>
-      </div>
+          <article class="pnf-col">
+            <h3 class="pnf-col__title">Recruitment &amp; Talent Acquisition</h3>
+            <p class="pnf-col__lead">Championship rosters start with championship talent.</p>
+            <p>Providing the resources necessary to attract talented student-athletes who can make an immediate impact.</p>
+            <p class="pnf-col__label">What it funds</p>
+            <p class="pnf-col__funds">Strategic recruiting initiatives, talent acquisition opportunities, competitive enrollment support, and program enhancement resources.</p>
+          </article>
+          <article class="pnf-col">
+            <h3 class="pnf-col__title">Student-Athlete Retention</h3>
+            <p class="pnf-col__lead">Keep the Rockets who build winners.</p>
+            <p>Helping Toledo retain the student-athletes who contribute to championship-caliber programs.</p>
+            <p class="pnf-col__label">What it funds</p>
+            <p class="pnf-col__funds">Roster retention initiatives, student-athlete investment opportunities, competitive program support, and annual recruiting and retention priorities.</p>
+          </article>
+          <article class="pnf-col">
+            <h3 class="pnf-col__title">Program Excellence</h3>
+            <p class="pnf-col__lead">Targeted investment where it moves the needle most.</p>
+            <p>Providing targeted resources that strengthen the competitive advantage of Toledo's flagship programs.</p>
+            <p class="pnf-col__label">Programs supported</p>
+            <p class="pnf-col__funds">Football, Men's Basketball, Women's Basketball and Volleyball.</p>
+          </article>
+        </div>
 
       <div class="pnf-statement">
-        <p class="pnf-statement__label">Mission statement &mdash; RCIF</p>
         <p class="pnf-statement__text">Championship programs are built by investing in people. Every gift to the Rocket Championship Investment Fund provides restricted resources that help Toledo attract, develop, and retain outstanding student-athletes. Donors who invest in this fund are helping ensure that Football, Men's Basketball, Women's Basketball, and Volleyball have the resources necessary to compete at the highest level, pursue championships, and elevate Rocket Athletics to new heights.</p>
         <!-- TODO: link — RCIF giving form -->
         <a class="pnf-btn pnf-btn--gold" href="#give-rcif">Invest in the RCIF</a>
@@ -162,254 +226,233 @@
     </div>
   </section>
 
-  <!-- ============ STAGE 04 — SAEF ============ -->
-  <section id="pnf-saef" class="pnf-panel pnf-panel--alt pnf-curve-bottom" aria-labelledby="pnf-saef-title">
+  <!-- ============ SAEF ============ -->
+  <section id="pnf-saef" class="pnf-saef pnf-section" aria-labelledby="pnf-saef-title">
+    <div class="pnf-wrap pnf-saef__grid">
+      <figure class="pnf-saef__photo">
+        <img src="images/photos/rockets-ascend-mentoring.webp" width="1600" height="1066" alt="Toledo student-athletes and professional mentors gather outdoors at the Rockets Ascend event along the Maumee River" loading="lazy">
+        <!-- PHOTO: Rockets Ascend mentoring event, Oct. 20, 2026. Still wanted: academic advising/tutoring, training table, and strength/recovery photos (see images/README.md). -->
+        <figcaption>Rockets Ascend pairs student-athletes with professional mentors, Oct. 20. <span class="pnf-credit">Photo: Ellen Holton</span></figcaption>
+      </figure>
+      <div class="pnf-saef__head">
+        <p class="pnf-fund-head__name">Rocket Student-Athlete Excellence Fund</p>
+        <!-- COPY: review -->
+        <p class="pnf-saef__title">Every Rocket, in competition, in the classroom and in life.</p>
+        <p class="pnf-lede">Critical resources that enhance the student-athlete experience and strengthen Toledo Athletics' competitive position&nbsp;&mdash; allowing the Rockets to respond to emerging opportunities, address evolving needs, and make transformational investments in student-athlete success.</p>
+      </div>
+    </div>
     <div class="pnf-wrap">
-      <div class="pnf-panel__head">
-        <div>
-          <p class="pnf-stage pnf-stage--dark"><span class="pnf-stage__n">Stage 04</span><span class="pnf-stage__name">Orbit &mdash; Rocket Student-Athlete Excellence Fund</span></p>
-          <h2 id="pnf-saef-title" class="pnf-display pnf-display--light">Five priorities. <span class="pnf-hl">Every Rocket.</span></h2>
-          <p class="pnf-sub">Critical resources that enhance the student-athlete experience and strengthen Toledo Athletics' competitive position&nbsp;&mdash; allowing the Rockets to respond to emerging opportunities, address evolving needs, and make transformational investments in student-athlete success.</p>
+      <div class="pnf-panel">
+        <p class="pnf-panel__kicker">Where your gift goes</p>
+        <h2 id="pnf-saef-title" class="pnf-display">Five priorities. <span class="pnf-hl">Every Rocket.</span></h2>
+        <p class="pnf-panel__sub">Every gift to the Excellence Fund supports one of five priorities that reach Rocket student-athletes across Toledo Athletics.</p>
+        <div class="pnf-cols pnf-cols--5">
+          <article class="pnf-col">
+            <h3 class="pnf-col__title">Scholarships</h3>
+            <p class="pnf-col__lead">Opportunity that changes lives.</p>
+            <p>Helping offset the rising cost of providing competitive scholarship opportunities for Toledo student-athletes.</p>
+            <p class="pnf-col__label">What it funds</p>
+            <p class="pnf-col__funds">Traditional scholarships, cost of attendance support, and academic support resources.</p>
+          </article>
+          <article class="pnf-col">
+            <h3 class="pnf-col__title">Investment &amp; Competitive Excellence</h3>
+            <p class="pnf-col__lead">Compete in the new landscape.</p>
+            <p>Resources that allow Toledo Athletics to remain competitive in the evolving landscape of college athletics.</p>
+            <p class="pnf-col__label">What it funds</p>
+            <p class="pnf-col__funds">Roster retention initiatives, talent acquisition strategies, direct student-athlete investment opportunities, and competitive enhancement priorities.</p>
+          </article>
+          <article class="pnf-col">
+            <h3 class="pnf-col__title">Academic Success</h3>
+            <p class="pnf-col__lead">Beyond competition. For life.</p>
+            <p>Supporting student-athletes beyond competition and positioning them for lifelong success.</p>
+            <p class="pnf-col__label">What it funds</p>
+            <p class="pnf-col__funds">Academic advising, learning specialists, tutoring services, degree-completion initiatives, and fifth-year aid support.</p>
+          </article>
+          <article class="pnf-col">
+            <h3 class="pnf-col__title">Mental Health &amp; Wellness</h3>
+            <p class="pnf-col__lead">Strong minds. Whole people.</p>
+            <p>Providing comprehensive resources that support the overall well-being of Rocket student-athletes.</p>
+            <p class="pnf-col__label">What it funds</p>
+            <p class="pnf-col__funds">Counseling services, mental performance coaching, wellness programming, and student-athlete care initiatives.</p>
+          </article>
+          <article class="pnf-col">
+            <h3 class="pnf-col__title">Nutrition &amp; Performance</h3>
+            <p class="pnf-col__lead">Fuel for the classroom and the competition.</p>
+            <p>Fueling athletic and academic excellence through enhanced performance resources.</p>
+            <p class="pnf-col__label">What it funds</p>
+            <p class="pnf-col__funds">Training table enhancements, sports nutrition services, recovery and rehabilitation resources, sports science initiatives, and performance technology.</p>
+          </article>
         </div>
       </div>
 
-      <div class="pnf-cols pnf-cols--5">
-        <article class="pnf-col">
-          <p class="pnf-readout">Priority 01/05</p>
-          <h3 class="pnf-col__title">Scholarships</h3>
-          <p class="pnf-col__lead">Opportunity that changes lives.</p>
-          <p>Helping offset the rising cost of providing competitive scholarship opportunities for Toledo student-athletes.</p>
-          <p class="pnf-funds-label">What it funds</p>
-          <p class="pnf-funds-list">Traditional scholarships, cost of attendance support, and academic support resources.</p>
-        </article>
-        <article class="pnf-col">
-          <p class="pnf-readout">Priority 02/05</p>
-          <h3 class="pnf-col__title">Investment <span>&amp; Competitive Excellence</span></h3>
-          <p class="pnf-col__lead">Compete in the new landscape.</p>
-          <p>Resources that allow Toledo Athletics to remain competitive in the evolving landscape of college athletics.</p>
-          <p class="pnf-funds-label">What it funds</p>
-          <p class="pnf-funds-list">Roster retention initiatives, talent acquisition strategies, direct student-athlete investment opportunities, and competitive enhancement priorities.</p>
-        </article>
-        <article class="pnf-col">
-          <p class="pnf-readout">Priority 03/05</p>
-          <h3 class="pnf-col__title">Academic <span>Success</span></h3>
-          <p class="pnf-col__lead">Beyond competition. For life.</p>
-          <p>Supporting student-athletes beyond competition and positioning them for lifelong success.</p>
-          <p class="pnf-funds-label">What it funds</p>
-          <p class="pnf-funds-list">Academic advising, learning specialists, tutoring services, degree-completion initiatives, and fifth-year aid support.</p>
-        </article>
-        <article class="pnf-col">
-          <p class="pnf-readout">Priority 04/05</p>
-          <h3 class="pnf-col__title">Mental Health <span>&amp; Wellness</span></h3>
-          <p class="pnf-col__lead">Strong minds. Whole people.</p>
-          <p>Providing comprehensive resources that support the overall well-being of Rocket student-athletes.</p>
-          <p class="pnf-funds-label">What it funds</p>
-          <p class="pnf-funds-list">Counseling services, mental performance coaching, wellness programming, and student-athlete care initiatives.</p>
-        </article>
-        <article class="pnf-col">
-          <p class="pnf-readout">Priority 05/05</p>
-          <h3 class="pnf-col__title">Nutrition <span>&amp; Performance</span></h3>
-          <p class="pnf-col__lead">Fuel for the classroom and the competition.</p>
-          <p>Fueling athletic and academic excellence through enhanced performance resources.</p>
-          <p class="pnf-funds-label">What it funds</p>
-          <p class="pnf-funds-list">Training table enhancements, sports nutrition services, recovery and rehabilitation resources, sports science initiatives, and performance technology.</p>
-        </article>
-      </div>
-
-      <div class="pnf-photos pnf-photos--3">
-        <div class="pnf-ph" role="img" aria-label="PHOTO: Student-athlete studying with academic advisor"><span>PHOTO: Academic success<br>saef-academics.jpg</span></div>
-        <div class="pnf-ph" role="img" aria-label="PHOTO: Training table meal"><span>PHOTO: Nutrition &amp; training table<br>saef-nutrition.jpg</span></div>
-        <div class="pnf-ph" role="img" aria-label="PHOTO: Strength and performance training"><span>PHOTO: Wellness &amp; performance<br>saef-performance.jpg</span></div>
-      </div>
-
-      <div class="pnf-statement">
-        <p class="pnf-statement__label">Mission statement &mdash; Every Rocket</p>
+      <div class="pnf-statement pnf-statement--light">
         <p class="pnf-statement__text">Every gift to the Rocket Student-Athlete Excellence Fund directly supports restricted priorities that strengthen the student-athlete experience and advance competitive excellence. These investments are intended to supplement&mdash;not replace&mdash;annual operating budget resources, providing Toledo Athletics with the flexibility to address its highest-impact opportunities.</p>
         <!-- TODO: link — SAEF giving form -->
-        <a class="pnf-btn pnf-btn--gold" href="#give-saef">Invest in Every Rocket</a>
+        <a class="pnf-btn pnf-btn--navy" href="#give-saef">Invest in every Rocket</a>
       </div>
     </div>
   </section>
 
-  <!-- ============ STAGE 05 — CHOOSE YOUR FLIGHT PATH ============ -->
+  <!-- ============ COMPARE ============ -->
   <!-- COPY: review -->
-  <section class="pnf-compare pnf-section pnf-light" aria-labelledby="pnf-compare-title">
-    <div class="pnf-wrap">
-      <p class="pnf-stage"><span class="pnf-stage__n">Stage 05</span><span class="pnf-stage__name">Course plot &mdash; find your fit</span></p>
-      <h2 id="pnf-compare-title" class="pnf-display">Choose <span class="pnf-hl">your flight path.</span></h2>
-      <div class="pnf-compare__grid">
-        <div class="pnf-compare__card">
-          <p class="pnf-compare__tag">Flight path A</p>
-          <h3>Rocket Championship Investment Fund</h3>
-          <dl>
-            <dt>Who it serves</dt><dd>Football, Men's Basketball, Women's Basketball and Volleyball</dd>
-            <dt>Focus</dt><dd>Recruiting, retaining and winning at the highest level</dd>
-            <dt>Choose it if</dt><dd>You want to directly power Toledo's flagship programs in the pursuit of championships.</dd>
-          </dl>
-          <!-- TODO: link -->
-          <a class="pnf-btn pnf-btn--navy" href="#give-rcif">Give to the RCIF</a>
-        </div>
-        <p class="pnf-compare__or" aria-hidden="true">or</p>
-        <div class="pnf-compare__card">
-          <p class="pnf-compare__tag">Flight path B</p>
-          <h3>Rocket Student-Athlete Excellence Fund</h3>
-          <dl>
-            <dt>Who it serves</dt><dd>Rocket student-athletes across Toledo Athletics</dd>
-            <dt>Focus</dt><dd>Scholarships, academics, wellness, nutrition and competitive excellence</dd>
-            <dt>Choose it if</dt><dd>You want to shape the complete student-athlete experience&nbsp;&mdash; in competition, in the classroom and in life.</dd>
-          </dl>
-          <!-- TODO: link -->
-          <a class="pnf-btn pnf-btn--navy" href="#give-saef">Give to Every Rocket</a>
-        </div>
-      </div>
+  <section class="pnf-compare pnf-section" aria-labelledby="pnf-compare-title">
+    <div class="pnf-wrap pnf-wrap--mid">
+      <h2 id="pnf-compare-title" class="pnf-display">Which fund fits you?</h2>
+      <table class="pnf-table">
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">Rocket Championship Investment Fund</th>
+            <th scope="col">Rocket Student-Athlete Excellence Fund</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Who it serves</th>
+            <td data-label="Championship Fund">Football, Men's Basketball, Women's Basketball and Volleyball</td>
+            <td data-label="Excellence Fund">Rocket student-athletes across Toledo Athletics</td>
+          </tr>
+          <tr>
+            <th scope="row">Focus</th>
+            <td data-label="Championship Fund">Recruiting, retaining and winning at the highest level</td>
+            <td data-label="Excellence Fund">Scholarships, academics, wellness, nutrition and competitive excellence</td>
+          </tr>
+          <tr>
+            <th scope="row">Choose it if</th>
+            <td data-label="Championship Fund">You want to directly power Toledo's flagship programs in the pursuit of championships.</td>
+            <td data-label="Excellence Fund">You want to shape the complete student-athlete experience&nbsp;&mdash; in competition, in the classroom and in life.</td>
+          </tr>
+          <tr class="pnf-table__actions">
+            <th scope="row"><span class="pnf-sr">Give</span></th>
+            <!-- TODO: link (both) -->
+            <td><a class="pnf-btn pnf-btn--navy" href="#give-rcif">Give to the RCIF</a></td>
+            <td><a class="pnf-btn pnf-btn--navy" href="#give-saef">Give to every Rocket</a></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
-  <!-- ============ MISSION GUARANTEES ============ -->
-  <section class="pnf-guarantee pnf-space pnf-curve-top" aria-labelledby="pnf-guarantee-title">
-    <div class="pnf-wrap">
-      <p id="pnf-guarantee-title" class="pnf-guarantee__head">Mission guarantees</p>
-      <div class="pnf-guarantee__grid">
-        <div class="pnf-guarantee__item">
-          <span class="pnf-badge pnf-badge--lock" aria-hidden="true"><span></span></span>
-          <p class="pnf-guarantee__big">Restricted</p>
-          <p>Your gift goes only to the fund and priorities you choose.</p>
-        </div>
-        <div class="pnf-guarantee__item">
-          <span class="pnf-badge pnf-badge--up" aria-hidden="true"><span></span></span>
-          <p class="pnf-guarantee__big">Above &amp; beyond</p>
-          <p>Resources beyond Toledo Athletics' annual operating budget.</p>
-        </div>
-        <div class="pnf-guarantee__item">
-          <span class="pnf-badge pnf-badge--plus" aria-hidden="true"><span></span></span>
-          <p class="pnf-guarantee__big">Supplement, not replace</p>
-          <p>Philanthropy that adds to institutional support&nbsp;&mdash; never substitutes for it.</p>
-        </div>
-      </div>
+  <!-- ============ GUARANTEES ============ -->
+  <section class="pnf-promise" aria-label="How your gift is used">
+    <div class="pnf-wrap pnf-promise__grid">
+      <p><strong>Restricted.</strong> Your gift goes only to the fund and priorities you choose.</p>
+      <p><strong>Above and beyond.</strong> Resources beyond Toledo Athletics' annual operating budget.</p>
+      <p><strong>Supplement, not replace.</strong> Philanthropy that adds to institutional support&nbsp;&mdash; never substitutes for it.</p>
     </div>
   </section>
 
-  <!-- ============ STAGE 06 — MISSION COMMAND (1923 SOCIETY) ============ -->
+  <!-- ============ 1923 SOCIETY ============ -->
   <!-- COPY: review — verify stats before launch -->
-  <section class="pnf-society pnf-section pnf-curve-bottom" aria-labelledby="pnf-society-title">
+  <section id="pnf-society" class="pnf-society pnf-section" aria-labelledby="pnf-society-title">
     <div class="pnf-wrap pnf-society__grid">
       <div class="pnf-society__copy">
-        <p class="pnf-stage pnf-stage--dark"><span class="pnf-stage__n">Stage 06</span><span class="pnf-stage__name">Mission command &mdash; leadership giving</span></p>
-        <h2 id="pnf-society-title" class="pnf-display pnf-display--light">Join the <span class="pnf-hl">1923 Society.</span></h2>
+        <h2 id="pnf-society-title" class="pnf-display">Join the 1923 Society.</h2>
         <p>Gifts of <strong>$25,000 or more</strong> to Pursuing the Next Frontier&nbsp;&mdash; including the Rocket Championship Investment Fund and the Rocket Student-Athlete Excellence Fund&nbsp;&mdash; qualify you for membership in the 1923 Society, Toledo Athletics' leadership giving society, named for the year the Rockets name was born.</p>
         <p>Members enjoy exclusive engagement and stewardship opportunities throughout the year alongside fellow Rockets who are shaping the future of Toledo Athletics.</p>
-        <div class="pnf-track">
-          <p class="pnf-track__head"><span>$25,000 over five years</span> <span class="pnf-track__eq">= $5,000 a year</span></p>
-          <ol class="pnf-track__bar">
-            <li><span>Yr 1</span>$5K</li>
-            <li><span>Yr 2</span>$5K</li>
-            <li><span>Yr 3</span>$5K</li>
-            <li><span>Yr 4</span>$5K</li>
-            <li><span>Yr 5</span>$5K</li>
-          </ol>
-          <p class="pnf-track__note">A multi-year pledge makes leadership giving achievable.</p>
-        </div>
+        <dl class="pnf-society__stats">
+          <div><dt>Members</dt><dd>200+</dd></div>
+          <div><dt>Current commitments</dt><dd>$15M+</dd></div>
+        </dl>
+      </div>
+      <div class="pnf-society__pledge">
+        <p class="pnf-society__amount">$25,000</p>
+        <p class="pnf-society__eq">is $5,000 a year over five years.</p>
+        <ol class="pnf-pledge" aria-label="Five yearly payments of $5,000">
+          <li><span>Year 1</span>$5K</li>
+          <li><span>Year 2</span>$5K</li>
+          <li><span>Year 3</span>$5K</li>
+          <li><span>Year 4</span>$5K</li>
+          <li><span>Year 5</span>$5K</li>
+        </ol>
+        <p class="pnf-society__note">A multi-year pledge makes leadership giving achievable.</p>
         <!-- TODO: link — 1923 Society inquiry -->
-        <a class="pnf-btn pnf-btn--gold" href="#give-1923">Become a 1923 Society Member</a>
-      </div>
-      <div class="pnf-society__stats">
-        <div class="pnf-stat"><p class="pnf-stat__num">200+</p><p class="pnf-stat__label">1923 Society members</p></div>
-        <div class="pnf-stat"><p class="pnf-stat__num">$15M+</p><p class="pnf-stat__label">in current commitments</p></div>
-        <div class="pnf-stat"><p class="pnf-stat__num">$25K</p><p class="pnf-stat__label">to join the Society</p></div>
+        <a class="pnf-btn pnf-btn--gold" href="#give-1923">Become a member</a>
       </div>
     </div>
   </section>
 
-  <!-- ============ STAGE 07 — LAUNCH OPTIONS (WAYS TO GIVE) ============ -->
-  <section id="pnf-give" class="pnf-ways pnf-section pnf-light" aria-labelledby="pnf-ways-title">
-    <div class="pnf-wrap">
-      <p class="pnf-stage"><span class="pnf-stage__n">Stage 07</span><span class="pnf-stage__name">Launch options &mdash; make your gift</span></p>
-      <h2 id="pnf-ways-title" class="pnf-display">Every gift <span class="pnf-hl">moves us forward.</span></h2>
-      <div class="pnf-ways__grid">
+  <!-- ============ WAYS TO GIVE ============ -->
+  <section id="pnf-give" class="pnf-ways pnf-section" aria-labelledby="pnf-ways-title">
+    <div class="pnf-wrap pnf-ways__grid">
+      <h2 id="pnf-ways-title" class="pnf-display">Every gift moves us forward.</h2>
+      <ul class="pnf-ways__list">
         <!-- TODO: link (all four) -->
-        <a class="pnf-way" href="#give-online">
-          <span class="pnf-way__tag">Option A</span>
-          <span class="pnf-way__title">Give online</span>
-          <span class="pnf-way__desc">Make a one-time gift to the RCIF or the Student-Athlete Excellence Fund in minutes.</span>
-          <span class="pnf-way__cta">Give now <span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="pnf-way" href="#give-pledge">
-          <span class="pnf-way__tag">Option B</span>
-          <span class="pnf-way__title">Multi-year pledge</span>
-          <span class="pnf-way__desc">Spread your commitment over up to five years and multiply your impact.</span>
-          <span class="pnf-way__cta">Start a pledge <span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="pnf-way" href="#give-monthly">
-          <span class="pnf-way__tag">Option C</span>
-          <span class="pnf-way__title">Monthly giving</span>
-          <span class="pnf-way__desc">A recurring gift that fuels the Rockets all year long.</span>
-          <span class="pnf-way__cta">Give monthly <span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="pnf-way" href="#give-contact">
-          <span class="pnf-way__tag">Option D</span>
-          <span class="pnf-way__title">Stock &amp; planned gifts</span>
-          <span class="pnf-way__desc">Gifts of securities, IRA distributions and estate gifts. Our team will help.</span>
-          <span class="pnf-way__cta">Talk with our team <span aria-hidden="true">&rarr;</span></span>
-        </a>
-      </div>
+        <li>
+          <h3>Give online</h3>
+          <p>Make a one-time gift to the RCIF or the Student-Athlete Excellence Fund in minutes.</p>
+          <a href="#give-online">Give now</a>
+        </li>
+        <li>
+          <h3>Multi-year pledge</h3>
+          <p>Spread your commitment over up to five years and multiply your impact.</p>
+          <a href="#give-pledge">Start a pledge</a>
+        </li>
+        <li>
+          <h3>Monthly giving</h3>
+          <p>A recurring gift that fuels the Rockets all year long.</p>
+          <a href="#give-monthly">Give monthly</a>
+        </li>
+        <li>
+          <h3>Stock &amp; planned gifts</h3>
+          <p>Gifts of securities, IRA distributions and estate gifts. Our team will help.</p>
+          <a href="#give-contact">Talk with our team</a>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- ============ STAGE 08 — MISSION BRIEFING (FAQ) ============ -->
+  <!-- ============ FAQ ============ -->
   <!-- COPY: review — confirm every answer with Athletic Development / compliance -->
-  <section class="pnf-faq pnf-section pnf-light" aria-labelledby="pnf-faq-title">
+  <section id="pnf-faq" class="pnf-faq pnf-section" aria-labelledby="pnf-faq-title">
     <div class="pnf-wrap pnf-wrap--narrow">
-      <p class="pnf-stage"><span class="pnf-stage__n">Stage 08</span><span class="pnf-stage__name">Mission briefing &mdash; questions</span></p>
-      <h2 id="pnf-faq-title" class="pnf-display">Frequently <span class="pnf-hl">asked.</span></h2>
+      <h2 id="pnf-faq-title" class="pnf-display">Questions donors ask</h2>
       <details class="pnf-q">
-        <summary><span class="pnf-q__n">Q.01</span>What is Pursuing the Next Frontier?</summary>
+        <summary>What is Pursuing the Next Frontier?</summary>
         <div class="pnf-q__a"><p>Pursuing the Next Frontier is Toledo Athletics' campaign to invest in the people at the heart of Rocket Athletics. Gifts are directed to two restricted funds: the Rocket Championship Investment Fund and the Rocket Student-Athlete Excellence Fund.</p></div>
       </details>
       <details class="pnf-q">
-        <summary><span class="pnf-q__n">Q.02</span>What is the difference between the two funds?</summary>
+        <summary>What is the difference between the two funds?</summary>
         <div class="pnf-q__a"><p>The Rocket Championship Investment Fund (RCIF) focuses on recruitment, retention and program excellence in Football, Men's Basketball, Women's Basketball and Volleyball. The Rocket Student-Athlete Excellence Fund supports scholarships, academic success, mental health and wellness, nutrition and performance, and competitive excellence for Rocket student-athletes.</p></div>
       </details>
       <details class="pnf-q">
-        <summary><span class="pnf-q__n">Q.03</span>Will my gift replace money the university already provides?</summary>
+        <summary>Will my gift replace money the university already provides?</summary>
         <div class="pnf-q__a"><p>No. Both funds are restricted and provide resources above and beyond Toledo Athletics' annual operating budget. They are intended to supplement&mdash;not replace&mdash;existing institutional support.</p></div>
       </details>
       <details class="pnf-q">
-        <summary><span class="pnf-q__n">Q.04</span>Does my gift count toward the 1923 Society?</summary>
+        <summary>Does my gift count toward the 1923 Society?</summary>
         <div class="pnf-q__a"><p>Yes. Gifts of $25,000 or more to this campaign and its funds qualify donors for membership in the 1923 Society.</p></div>
       </details>
       <details class="pnf-q">
-        <summary><span class="pnf-q__n">Q.05</span>Is this the same as giving to an NIL collective?</summary>
+        <summary>Is this the same as giving to an NIL collective?</summary>
         <div class="pnf-q__a"><p>No. These are University of Toledo funds administered by Toledo Athletics in accordance with university policy and NCAA rules. Gifts are made through the University of Toledo Foundation.</p></div>
       </details>
       <details class="pnf-q">
-        <summary><span class="pnf-q__n">Q.06</span>Is my gift tax-deductible?</summary>
+        <summary>Is my gift tax-deductible?</summary>
         <div class="pnf-q__a"><p>Gifts made through the University of Toledo Foundation are generally tax-deductible to the extent allowed by law. Please consult your tax advisor regarding your specific situation.</p></div>
       </details>
       <details class="pnf-q">
-        <summary><span class="pnf-q__n">Q.07</span>How is this different from the Champions Complex campaign?</summary>
+        <summary>How is this different from the Champions Complex campaign?</summary>
         <div class="pnf-q__a"><p>The Champions Complex campaign builds the places where Rockets train and compete. Pursuing the Next Frontier invests in the people&nbsp;&mdash; the student-athletes who compete in them.</p></div>
       </details>
     </div>
   </section>
 
-  <!-- ============ LIFTOFF (FINAL CTA) ============ -->
+  <!-- ============ FINAL CTA + CONTACT ============ -->
   <!-- COPY: review -->
-  <section id="give-contact" class="pnf-final pnf-space pnf-curve-top" aria-labelledby="pnf-final-title">
-    <span class="pnf-final__arc" aria-hidden="true"></span>
+  <section id="give-contact" class="pnf-final pnf-section" aria-labelledby="pnf-final-title">
     <div class="pnf-wrap pnf-final__grid">
       <div class="pnf-final__copy">
-        <p class="pnf-stage pnf-stage--dark"><span class="pnf-stage__n">Liftoff</span><span class="pnf-stage__name">Join the pursuit</span></p>
-        <h2 id="pnf-final-title" class="pnf-display pnf-display--light">The next frontier <span class="pnf-hl">starts with you.</span></h2>
-        <p class="pnf-sub">Every great Rocket moment began with someone who believed. Be part of what comes next.</p>
+        <h2 id="pnf-final-title" class="pnf-display">The next frontier starts with you.</h2>
+        <p class="pnf-lede">Every great Rocket moment began with someone who believed. Be part of what comes next.</p>
         <div class="pnf-btns">
           <!-- TODO: link -->
-          <a class="pnf-btn pnf-btn--gold" href="#give-online">Make Your Gift</a>
-          <a class="pnf-btn pnf-btn--ghost" href="#pnf-funds">Compare the Funds</a>
+          <a class="pnf-btn pnf-btn--gold" href="#give-online">Make a gift</a>
+          <a class="pnf-btn pnf-btn--ghost" href="#pnf-funds">Compare the funds</a>
         </div>
       </div>
       <div class="pnf-contact">
-        <p class="pnf-contact__label"><span class="pnf-hud__live" aria-hidden="true"></span>Mission control</p>
-        <img class="pnf-contact__logo" src="images/logos/toledo-wordmark.webp" width="2000" height="1168" alt="Toledo Rockets" loading="eager">
+        <img class="pnf-contact__logo" src="images/logos/toledo-wordmark.webp" width="2000" height="1168" alt="Toledo Rockets" loading="lazy">
         <p class="pnf-contact__intro">Questions? Talk with our team.</p>
         <!-- TODO: contact details -->
         <p class="pnf-contact__name">[Contact Name]</p>
@@ -420,10 +463,18 @@
     </div>
   </section>
 
-  <!-- Sticky give bar (mobile only, CSS-driven) -->
-  <div class="pnf-sticky">
-    <p class="pnf-sticky__label">Ready for launch</p>
-    <a class="pnf-btn pnf-btn--gold pnf-btn--block" href="#pnf-give">Give to the Next Frontier</a>
-  </div>
+  <!-- ============ FOOTER ============ -->
+  <footer class="pnf-foot">
+    <div class="pnf-wrap pnf-foot__grid">
+      <div class="pnf-foot__logos">
+        <img src="images/logos/toledo-wordmark.webp" width="2000" height="1168" alt="Toledo Rockets" loading="lazy">
+        <span class="pnf-foot__rule" aria-hidden="true"></span>
+        <span class="pnf-foot__shield"><img src="images/logos/for-toledo-shield.webp" width="1536" height="1024" alt="For Toledo" loading="lazy"></span>
+      </div>
+      <p class="pnf-foot__text">Gifts are made through the University of Toledo Foundation. Photos courtesy of Toledo Athletics and the photographers credited with each image.</p>
+      <a class="pnf-foot__top" href="#pnf-top">Back to top</a>
+    </div>
+  </footer>
+
 
 </div>

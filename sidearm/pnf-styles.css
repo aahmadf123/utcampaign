@@ -509,20 +509,6 @@
   text-align: center;
   color: var(--pnf-on-dark);
 }
-#pnf .pnf-priorities { margin-top: 44px; }
-#pnf .pnf-priority { padding: 24px 0; border-top: 1px solid rgba(255,255,255,.18); }
-#pnf .pnf-priority dt {
-  font-family: var(--pnf-display-font);
-  font-weight: 800;
-  font-size: 32px;
-  line-height: 1.02;
-  color: var(--pnf-white);
-}
-#pnf .pnf-priority dd { margin-top: 10px; }
-#pnf .pnf-priority dd p + p { margin-top: 8px; }
-#pnf .pnf-priority__lead { font-weight: 700; color: var(--pnf-gold); }
-#pnf .pnf-priority__funds { font-size: 15.5px; }
-#pnf .pnf-priority__funds span { font-weight: 700; }
 #pnf .pnf-statement {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -541,7 +527,7 @@
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: clamp(32px, 5vw, 72px);
-  align-items: start;
+  align-items: center;
 }
 #pnf .pnf-sports {
   display: grid;
@@ -579,21 +565,85 @@
 #pnf .pnf-saef__photo figcaption { margin-top: 10px; font-size: 15px; line-height: 1.45; }
 #pnf .pnf-saef__head { text-align: right; }
 #pnf .pnf-saef__head .pnf-fund-head__name { margin-bottom: 16px; color: var(--pnf-gold-dk); }
-#pnf .pnf-saef__head .pnf-display { margin-left: auto; max-width: 12ch; }
-#pnf .pnf-saef__head .pnf-lede { margin-left: auto; text-align: left; max-width: 46ch; }
-#pnf .pnf-priorities--two {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 clamp(32px, 5vw, 72px);
-  margin-top: clamp(40px, 6vw, 72px);
+#pnf .pnf-saef__title {
+  margin-left: auto;
+  max-width: 16ch;
+  font-family: var(--pnf-display-font);
+  font-weight: 800;
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1;
+  color: var(--pnf-navy);
+  text-wrap: balance;
 }
-#pnf .pnf-saef .pnf-priority { border-top: 2px solid var(--pnf-navy); padding: 26px 0 30px; }
-#pnf .pnf-saef .pnf-priority dt { color: var(--pnf-navy); }
-#pnf .pnf-saef .pnf-priority__lead { color: var(--pnf-navy); }
-#pnf .pnf-saef .pnf-priority__funds { color: var(--pnf-muted); }
-#pnf .pnf-priorities--two .pnf-priority:last-child { grid-column: 1 / -1; }
-#pnf .pnf-priorities--two .pnf-priority:last-child dd { max-width: 70ch; }
+#pnf .pnf-saef__head .pnf-lede { margin-left: auto; text-align: left; max-width: 46ch; }
 #pnf .pnf-statement--light { background: var(--pnf-paper); padding: 28px 32px; border-radius: 0 10px 10px 0; }
+
+/* =====================================================================
+   PRIORITY COLUMNS (shaded side-by-side columns; RCIF 3-up, SAEF 3 + 2)
+   ===================================================================== */
+#pnf .pnf-display .pnf-hl { color: var(--pnf-gold); }
+#pnf .pnf-cols {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: clamp(40px, 5vw, 64px);
+  border-top: 4px solid var(--pnf-gold);
+}
+#pnf .pnf-cols--3 .pnf-col { grid-column: span 2; }
+#pnf .pnf-cols--5 .pnf-col:nth-child(-n+3) { grid-column: span 2; }
+#pnf .pnf-cols--5 .pnf-col:nth-child(n+4) { grid-column: span 3; }
+#pnf .pnf-col {
+  padding: clamp(28px, 3vw, 40px) clamp(22px, 2.4vw, 34px) clamp(32px, 3.4vw, 44px);
+  background: rgba(255,255,255,.045);
+  color: var(--pnf-on-dark);
+  font-size: 16px;
+  line-height: 1.55;
+}
+#pnf .pnf-col:nth-child(even) { background: rgba(0,0,0,.24); }
+#pnf .pnf-col__title {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 18px;
+  font-family: var(--pnf-display-font);
+  font-weight: 900;
+  font-size: clamp(26px, 2.4vw, 32px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--pnf-gold);
+  text-wrap: balance;
+}
+#pnf .pnf-col__title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .12em;
+  border-left: 11px solid var(--pnf-white);
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+}
+#pnf .pnf-col > p + p { margin-top: 12px; }
+#pnf .pnf-col > .pnf-col__lead { font-weight: 700; color: var(--pnf-white); }
+#pnf .pnf-col > .pnf-col__label {
+  margin-top: 22px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--pnf-gold);
+}
+#pnf .pnf-col > .pnf-col__funds { margin-top: 4px; color: var(--pnf-white); }
+
+/* SAEF: contained navy panel on the white section */
+#pnf .pnf-panel {
+  margin-top: clamp(48px, 6vw, 80px);
+  padding: clamp(40px, 5vw, 72px) clamp(16px, 3vw, 40px) clamp(16px, 3vw, 40px);
+  background: var(--pnf-navy);
+  border-radius: 12px;
+  text-align: center;
+}
+#pnf .pnf-panel__kicker { font-size: 16px; font-weight: 700; color: var(--pnf-gold); }
+#pnf .pnf-panel .pnf-display { margin-top: 8px; color: var(--pnf-white); }
+#pnf .pnf-panel__sub { max-width: 60ch; margin: 18px auto 0; font-size: 18px; color: var(--pnf-on-dark); }
+#pnf .pnf-panel .pnf-cols { text-align: left; }
 
 /* =====================================================================
    COMPARE (real table; centered)
@@ -835,6 +885,10 @@
   #pnf .pnf-saef__head { order: -1; }
   #pnf .pnf-society__pledge { text-align: left; }
   #pnf .pnf-funds__split { grid-template-columns: 1fr; }
+  #pnf .pnf-cols--5 .pnf-col:nth-child(n) { grid-column: span 3; }
+  #pnf .pnf-cols--5 .pnf-col:last-child { grid-column: 1 / -1; }
+  #pnf .pnf-cols--3 { grid-template-columns: 1fr; }
+  #pnf .pnf-cols--3 .pnf-col:nth-child(n) { grid-column: auto; }
   #pnf .pnf-foot__grid { grid-template-columns: 1fr; justify-items: center; }
 }
 @media (max-width: 720px) {
@@ -854,10 +908,11 @@
   #pnf .pnf-season__side--a,
   #pnf .pnf-season__side--b { grid-column: 1 / -1; }
   #pnf .pnf-sports { grid-template-columns: 1fr 1fr; }
-  #pnf .pnf-priorities--two { grid-template-columns: 1fr; }
-  #pnf .pnf-statement { grid-template-columns: 1fr; padding-left: 20px; }
+    #pnf .pnf-statement { grid-template-columns: 1fr; padding-left: 20px; }
   #pnf .pnf-statement--light { padding: 24px 20px; }
   #pnf .pnf-promise__grid { grid-template-columns: 1fr; }
+  #pnf .pnf-cols { grid-template-columns: 1fr; }
+  #pnf .pnf-cols .pnf-col:nth-child(n) { grid-column: auto; }
   #pnf .pnf-society__stats { gap: 32px; }
   #pnf .pnf-pledge li { padding: 8px 6px 10px; font-size: 20px; }
   #pnf .pnf-pledge li span { font-size: 11.5px; }

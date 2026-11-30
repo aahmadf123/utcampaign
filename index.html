@@ -531,20 +531,6 @@
   text-align: center;
   color: var(--pnf-on-dark);
 }
-#pnf .pnf-priorities { margin-top: 44px; }
-#pnf .pnf-priority { padding: 24px 0; border-top: 1px solid rgba(255,255,255,.18); }
-#pnf .pnf-priority dt {
-  font-family: var(--pnf-display-font);
-  font-weight: 800;
-  font-size: 32px;
-  line-height: 1.02;
-  color: var(--pnf-white);
-}
-#pnf .pnf-priority dd { margin-top: 10px; }
-#pnf .pnf-priority dd p + p { margin-top: 8px; }
-#pnf .pnf-priority__lead { font-weight: 700; color: var(--pnf-gold); }
-#pnf .pnf-priority__funds { font-size: 15.5px; }
-#pnf .pnf-priority__funds span { font-weight: 700; }
 #pnf .pnf-statement {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -563,7 +549,7 @@
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: clamp(32px, 5vw, 72px);
-  align-items: start;
+  align-items: center;
 }
 #pnf .pnf-sports {
   display: grid;
@@ -601,21 +587,85 @@
 #pnf .pnf-saef__photo figcaption { margin-top: 10px; font-size: 15px; line-height: 1.45; }
 #pnf .pnf-saef__head { text-align: right; }
 #pnf .pnf-saef__head .pnf-fund-head__name { margin-bottom: 16px; color: var(--pnf-gold-dk); }
-#pnf .pnf-saef__head .pnf-display { margin-left: auto; max-width: 12ch; }
-#pnf .pnf-saef__head .pnf-lede { margin-left: auto; text-align: left; max-width: 46ch; }
-#pnf .pnf-priorities--two {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 clamp(32px, 5vw, 72px);
-  margin-top: clamp(40px, 6vw, 72px);
+#pnf .pnf-saef__title {
+  margin-left: auto;
+  max-width: 16ch;
+  font-family: var(--pnf-display-font);
+  font-weight: 800;
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1;
+  color: var(--pnf-navy);
+  text-wrap: balance;
 }
-#pnf .pnf-saef .pnf-priority { border-top: 2px solid var(--pnf-navy); padding: 26px 0 30px; }
-#pnf .pnf-saef .pnf-priority dt { color: var(--pnf-navy); }
-#pnf .pnf-saef .pnf-priority__lead { color: var(--pnf-navy); }
-#pnf .pnf-saef .pnf-priority__funds { color: var(--pnf-muted); }
-#pnf .pnf-priorities--two .pnf-priority:last-child { grid-column: 1 / -1; }
-#pnf .pnf-priorities--two .pnf-priority:last-child dd { max-width: 70ch; }
+#pnf .pnf-saef__head .pnf-lede { margin-left: auto; text-align: left; max-width: 46ch; }
 #pnf .pnf-statement--light { background: var(--pnf-paper); padding: 28px 32px; border-radius: 0 10px 10px 0; }
+
+/* =====================================================================
+   PRIORITY COLUMNS (shaded side-by-side columns; RCIF 3-up, SAEF 3 + 2)
+   ===================================================================== */
+#pnf .pnf-display .pnf-hl { color: var(--pnf-gold); }
+#pnf .pnf-cols {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: clamp(40px, 5vw, 64px);
+  border-top: 4px solid var(--pnf-gold);
+}
+#pnf .pnf-cols--3 .pnf-col { grid-column: span 2; }
+#pnf .pnf-cols--5 .pnf-col:nth-child(-n+3) { grid-column: span 2; }
+#pnf .pnf-cols--5 .pnf-col:nth-child(n+4) { grid-column: span 3; }
+#pnf .pnf-col {
+  padding: clamp(28px, 3vw, 40px) clamp(22px, 2.4vw, 34px) clamp(32px, 3.4vw, 44px);
+  background: rgba(255,255,255,.045);
+  color: var(--pnf-on-dark);
+  font-size: 16px;
+  line-height: 1.55;
+}
+#pnf .pnf-col:nth-child(even) { background: rgba(0,0,0,.24); }
+#pnf .pnf-col__title {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 18px;
+  font-family: var(--pnf-display-font);
+  font-weight: 900;
+  font-size: clamp(26px, 2.4vw, 32px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--pnf-gold);
+  text-wrap: balance;
+}
+#pnf .pnf-col__title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .12em;
+  border-left: 11px solid var(--pnf-white);
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+}
+#pnf .pnf-col > p + p { margin-top: 12px; }
+#pnf .pnf-col > .pnf-col__lead { font-weight: 700; color: var(--pnf-white); }
+#pnf .pnf-col > .pnf-col__label {
+  margin-top: 22px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--pnf-gold);
+}
+#pnf .pnf-col > .pnf-col__funds { margin-top: 4px; color: var(--pnf-white); }
+
+/* SAEF: contained navy panel on the white section */
+#pnf .pnf-panel {
+  margin-top: clamp(48px, 6vw, 80px);
+  padding: clamp(40px, 5vw, 72px) clamp(16px, 3vw, 40px) clamp(16px, 3vw, 40px);
+  background: var(--pnf-navy);
+  border-radius: 12px;
+  text-align: center;
+}
+#pnf .pnf-panel__kicker { font-size: 16px; font-weight: 700; color: var(--pnf-gold); }
+#pnf .pnf-panel .pnf-display { margin-top: 8px; color: var(--pnf-white); }
+#pnf .pnf-panel__sub { max-width: 60ch; margin: 18px auto 0; font-size: 18px; color: var(--pnf-on-dark); }
+#pnf .pnf-panel .pnf-cols { text-align: left; }
 
 /* =====================================================================
    COMPARE (real table; centered)
@@ -857,6 +907,10 @@
   #pnf .pnf-saef__head { order: -1; }
   #pnf .pnf-society__pledge { text-align: left; }
   #pnf .pnf-funds__split { grid-template-columns: 1fr; }
+  #pnf .pnf-cols--5 .pnf-col:nth-child(n) { grid-column: span 3; }
+  #pnf .pnf-cols--5 .pnf-col:last-child { grid-column: 1 / -1; }
+  #pnf .pnf-cols--3 { grid-template-columns: 1fr; }
+  #pnf .pnf-cols--3 .pnf-col:nth-child(n) { grid-column: auto; }
   #pnf .pnf-foot__grid { grid-template-columns: 1fr; justify-items: center; }
 }
 @media (max-width: 720px) {
@@ -876,10 +930,11 @@
   #pnf .pnf-season__side--a,
   #pnf .pnf-season__side--b { grid-column: 1 / -1; }
   #pnf .pnf-sports { grid-template-columns: 1fr 1fr; }
-  #pnf .pnf-priorities--two { grid-template-columns: 1fr; }
-  #pnf .pnf-statement { grid-template-columns: 1fr; padding-left: 20px; }
+    #pnf .pnf-statement { grid-template-columns: 1fr; padding-left: 20px; }
   #pnf .pnf-statement--light { padding: 24px 20px; }
   #pnf .pnf-promise__grid { grid-template-columns: 1fr; }
+  #pnf .pnf-cols { grid-template-columns: 1fr; }
+  #pnf .pnf-cols .pnf-col:nth-child(n) { grid-column: auto; }
   #pnf .pnf-society__stats { gap: 32px; }
   #pnf .pnf-pledge li { padding: 8px 6px 10px; font-size: 20px; }
   #pnf .pnf-pledge li span { font-size: 11.5px; }
@@ -1078,34 +1133,9 @@ html, body { overflow-x: clip; }
             <div class="pnf-logo-slot" aria-hidden="true">RCIF logo<br>coming soon</div>
             <p class="pnf-fund-head__name">Rocket Championship Investment Fund</p>
           </div>
-          <h2 id="pnf-rcif-title" class="pnf-display">Three priorities, one championship standard.</h2>
+          <h2 id="pnf-rcif-title" class="pnf-display">Three priorities. <span class="pnf-hl">One championship standard.</span></h2>
           <p class="pnf-lede">The RCIF provides dedicated, restricted resources for the recruitment, retention and continued success of student-athletes in Toledo's highest-profile programs&nbsp;&mdash; positioning the Rockets to compete for championships in an increasingly dynamic collegiate athletics environment.</p>
 
-          <dl class="pnf-priorities">
-            <div class="pnf-priority">
-              <dt>Recruitment &amp; Talent Acquisition</dt>
-              <dd>
-                <p class="pnf-priority__lead">Championship rosters start with championship talent.</p>
-                <p>Providing the resources necessary to attract talented student-athletes who can make an immediate impact.</p>
-                <p class="pnf-priority__funds"><span>Funds:</span> strategic recruiting initiatives, talent acquisition opportunities, competitive enrollment support, and program enhancement resources.</p>
-              </dd>
-            </div>
-            <div class="pnf-priority">
-              <dt>Student-Athlete Retention</dt>
-              <dd>
-                <p class="pnf-priority__lead">Keep the Rockets who build winners.</p>
-                <p>Helping Toledo retain the student-athletes who contribute to championship-caliber programs.</p>
-                <p class="pnf-priority__funds"><span>Funds:</span> roster retention initiatives, student-athlete investment opportunities, competitive program support, and annual recruiting and retention priorities.</p>
-              </dd>
-            </div>
-            <div class="pnf-priority">
-              <dt>Program Excellence</dt>
-              <dd>
-                <p class="pnf-priority__lead">Targeted investment where it moves the needle most.</p>
-                <p>Providing targeted resources that strengthen the competitive advantage of Toledo's flagship programs: Football, Men's Basketball, Women's Basketball and Volleyball.</p>
-              </dd>
-            </div>
-          </dl>
         </div>
 
         <ul class="pnf-sports" aria-label="Programs supported by the RCIF">
@@ -1136,6 +1166,30 @@ html, body { overflow-x: clip; }
         </ul>
       </div>
 
+      <div class="pnf-cols pnf-cols--3">
+          <article class="pnf-col">
+            <h3 class="pnf-col__title">Recruitment &amp; Talent Acquisition</h3>
+            <p class="pnf-col__lead">Championship rosters start with championship talent.</p>
+            <p>Providing the resources necessary to attract talented student-athletes who can make an immediate impact.</p>
+            <p class="pnf-col__label">What it funds</p>
+            <p class="pnf-col__funds">Strategic recruiting initiatives, talent acquisition opportunities, competitive enrollment support, and program enhancement resources.</p>
+          </article>
+          <article class="pnf-col">
+            <h3 class="pnf-col__title">Student-Athlete Retention</h3>
+            <p class="pnf-col__lead">Keep the Rockets who build winners.</p>
+            <p>Helping Toledo retain the student-athletes who contribute to championship-caliber programs.</p>
+            <p class="pnf-col__label">What it funds</p>
+            <p class="pnf-col__funds">Roster retention initiatives, student-athlete investment opportunities, competitive program support, and annual recruiting and retention priorities.</p>
+          </article>
+          <article class="pnf-col">
+            <h3 class="pnf-col__title">Program Excellence</h3>
+            <p class="pnf-col__lead">Targeted investment where it moves the needle most.</p>
+            <p>Providing targeted resources that strengthen the competitive advantage of Toledo's flagship programs.</p>
+            <p class="pnf-col__label">Programs supported</p>
+            <p class="pnf-col__funds">Football, Men's Basketball, Women's Basketball and Volleyball.</p>
+          </article>
+        </div>
+
       <div class="pnf-statement">
         <p class="pnf-statement__text">Championship programs are built by investing in people. Every gift to the Rocket Championship Investment Fund provides restricted resources that help Toledo attract, develop, and retain outstanding student-athletes. Donors who invest in this fund are helping ensure that Football, Men's Basketball, Women's Basketball, and Volleyball have the resources necessary to compete at the highest level, pursue championships, and elevate Rocket Athletics to new heights.</p>
         <!-- TODO: link — RCIF giving form -->
@@ -1154,53 +1208,54 @@ html, body { overflow-x: clip; }
       </figure>
       <div class="pnf-saef__head">
         <p class="pnf-fund-head__name">Rocket Student-Athlete Excellence Fund</p>
-        <h2 id="pnf-saef-title" class="pnf-display">Five priorities for every Rocket.</h2>
+        <!-- COPY: review -->
+        <p class="pnf-saef__title">Every Rocket, in competition, in the classroom and in life.</p>
         <p class="pnf-lede">Critical resources that enhance the student-athlete experience and strengthen Toledo Athletics' competitive position&nbsp;&mdash; allowing the Rockets to respond to emerging opportunities, address evolving needs, and make transformational investments in student-athlete success.</p>
       </div>
     </div>
     <div class="pnf-wrap">
-      <dl class="pnf-priorities pnf-priorities--two">
-        <div class="pnf-priority">
-          <dt>Scholarships</dt>
-          <dd>
-            <p class="pnf-priority__lead">Opportunity that changes lives.</p>
+      <div class="pnf-panel">
+        <p class="pnf-panel__kicker">Where your gift goes</p>
+        <h2 id="pnf-saef-title" class="pnf-display">Five priorities. <span class="pnf-hl">Every Rocket.</span></h2>
+        <p class="pnf-panel__sub">Every gift to the Excellence Fund supports one of five priorities that reach Rocket student-athletes across Toledo Athletics.</p>
+        <div class="pnf-cols pnf-cols--5">
+          <article class="pnf-col">
+            <h3 class="pnf-col__title">Scholarships</h3>
+            <p class="pnf-col__lead">Opportunity that changes lives.</p>
             <p>Helping offset the rising cost of providing competitive scholarship opportunities for Toledo student-athletes.</p>
-            <p class="pnf-priority__funds"><span>Funds:</span> traditional scholarships, cost of attendance support, and academic support resources.</p>
-          </dd>
-        </div>
-        <div class="pnf-priority">
-          <dt>Investment &amp; Competitive Excellence</dt>
-          <dd>
-            <p class="pnf-priority__lead">Compete in the new landscape.</p>
+            <p class="pnf-col__label">What it funds</p>
+            <p class="pnf-col__funds">Traditional scholarships, cost of attendance support, and academic support resources.</p>
+          </article>
+          <article class="pnf-col">
+            <h3 class="pnf-col__title">Investment &amp; Competitive Excellence</h3>
+            <p class="pnf-col__lead">Compete in the new landscape.</p>
             <p>Resources that allow Toledo Athletics to remain competitive in the evolving landscape of college athletics.</p>
-            <p class="pnf-priority__funds"><span>Funds:</span> roster retention initiatives, talent acquisition strategies, direct student-athlete investment opportunities, and competitive enhancement priorities.</p>
-          </dd>
-        </div>
-        <div class="pnf-priority">
-          <dt>Academic Success</dt>
-          <dd>
-            <p class="pnf-priority__lead">Beyond competition. For life.</p>
+            <p class="pnf-col__label">What it funds</p>
+            <p class="pnf-col__funds">Roster retention initiatives, talent acquisition strategies, direct student-athlete investment opportunities, and competitive enhancement priorities.</p>
+          </article>
+          <article class="pnf-col">
+            <h3 class="pnf-col__title">Academic Success</h3>
+            <p class="pnf-col__lead">Beyond competition. For life.</p>
             <p>Supporting student-athletes beyond competition and positioning them for lifelong success.</p>
-            <p class="pnf-priority__funds"><span>Funds:</span> academic advising, learning specialists, tutoring services, degree-completion initiatives, and fifth-year aid support.</p>
-          </dd>
-        </div>
-        <div class="pnf-priority">
-          <dt>Mental Health &amp; Wellness</dt>
-          <dd>
-            <p class="pnf-priority__lead">Strong minds. Whole people.</p>
+            <p class="pnf-col__label">What it funds</p>
+            <p class="pnf-col__funds">Academic advising, learning specialists, tutoring services, degree-completion initiatives, and fifth-year aid support.</p>
+          </article>
+          <article class="pnf-col">
+            <h3 class="pnf-col__title">Mental Health &amp; Wellness</h3>
+            <p class="pnf-col__lead">Strong minds. Whole people.</p>
             <p>Providing comprehensive resources that support the overall well-being of Rocket student-athletes.</p>
-            <p class="pnf-priority__funds"><span>Funds:</span> counseling services, mental performance coaching, wellness programming, and student-athlete care initiatives.</p>
-          </dd>
-        </div>
-        <div class="pnf-priority">
-          <dt>Nutrition &amp; Performance</dt>
-          <dd>
-            <p class="pnf-priority__lead">Fuel for the classroom and the competition.</p>
+            <p class="pnf-col__label">What it funds</p>
+            <p class="pnf-col__funds">Counseling services, mental performance coaching, wellness programming, and student-athlete care initiatives.</p>
+          </article>
+          <article class="pnf-col">
+            <h3 class="pnf-col__title">Nutrition &amp; Performance</h3>
+            <p class="pnf-col__lead">Fuel for the classroom and the competition.</p>
             <p>Fueling athletic and academic excellence through enhanced performance resources.</p>
-            <p class="pnf-priority__funds"><span>Funds:</span> training table enhancements, sports nutrition services, recovery and rehabilitation resources, sports science initiatives, and performance technology.</p>
-          </dd>
+            <p class="pnf-col__label">What it funds</p>
+            <p class="pnf-col__funds">Training table enhancements, sports nutrition services, recovery and rehabilitation resources, sports science initiatives, and performance technology.</p>
+          </article>
         </div>
-      </dl>
+      </div>
 
       <div class="pnf-statement pnf-statement--light">
         <p class="pnf-statement__text">Every gift to the Rocket Student-Athlete Excellence Fund directly supports restricted priorities that strengthen the student-athlete experience and advance competitive excellence. These investments are intended to supplement&mdash;not replace&mdash;annual operating budget resources, providing Toledo Athletics with the flexibility to address its highest-impact opportunities.</p>

@@ -544,8 +544,7 @@
 #pnf .pnf-statement__text { max-width: 72ch; font-size: 18px; line-height: 1.65; }
 
 /* ---------- RCIF (navy, copy left / sport photos right) ---------- */
-#pnf .pnf-rcif { background: var(--pnf-navy); color: var(--pnf-on-dark); }
-#pnf .pnf-rcif .pnf-display { color: var(--pnf-white); }
+#pnf .pnf-rcif { background: var(--pnf-paper); color: var(--pnf-text); }
 #pnf .pnf-rcif__grid {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -571,10 +570,45 @@
   font-weight: 800;
   font-size: 22px;
   line-height: 1.1;
-  color: var(--pnf-white);
+  color: var(--pnf-navy);
 }
-#pnf .pnf-rcif .pnf-credit { color: #9FB0C6; }
-#pnf .pnf-rcif .pnf-statement__text { color: var(--pnf-white); }
+#pnf .pnf-rcif .pnf-fund-head__name { color: var(--pnf-navy); }
+#pnf .pnf-rcif .pnf-logo-slot { border-color: var(--pnf-gold-dk); color: var(--pnf-muted); }
+#pnf .pnf-rcif .pnf-statement__text { color: var(--pnf-navy); }
+
+/* RCIF priorities: light three-up, divided by navy rules (distinct from the Excellence Fund panel) */
+#pnf .pnf-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(48px, 6vw, 80px);
+  background: var(--pnf-white);
+  border-radius: 12px;
+  box-shadow: 0 1px 0 var(--pnf-line);
+}
+#pnf .pnf-trio .pnf-col:nth-child(n) {
+  background: none;
+  color: var(--pnf-text);
+  padding: clamp(28px, 3vw, 40px);
+  border-top: 6px solid var(--pnf-navy);
+}
+#pnf .pnf-trio .pnf-col:first-child { border-top-left-radius: 12px; }
+#pnf .pnf-trio .pnf-col:last-child { border-top-right-radius: 12px; }
+#pnf .pnf-trio .pnf-col + .pnf-col { border-left: 1px solid var(--pnf-line); }
+#pnf .pnf-trio .pnf-col:nth-child(2) { border-top-color: var(--pnf-gold); }
+#pnf .pnf-trio .pnf-col__title {
+  padding-left: 0;
+  font-family: var(--pnf-display-font);
+  font-style: normal;
+  font-weight: 800;
+  font-size: clamp(28px, 2.6vw, 36px);
+  line-height: 1;
+  text-transform: none;
+  color: var(--pnf-navy);
+}
+#pnf .pnf-trio .pnf-col__title::before { content: none; }
+#pnf .pnf-trio .pnf-col > .pnf-col__lead { color: var(--pnf-navy); }
+#pnf .pnf-trio .pnf-col > .pnf-col__label { color: var(--pnf-gold-dk); }
+#pnf .pnf-trio .pnf-col > .pnf-col__funds { color: var(--pnf-text); }
 
 /* ---------- SAEF (light; photo left, heading right-aligned) ---------- */
 #pnf .pnf-saef { background: var(--pnf-white); }
@@ -669,7 +703,6 @@
 #pnf .pnf-panel .pnf-cols { text-align: left; }
 
 /* ---------- Priority sections: closer to the Baylor "Where your gift goes" look ---------- */
-#pnf .pnf-rcif .pnf-display,
 #pnf .pnf-panel .pnf-display,
 #pnf .pnf-col__title {
   font-family: var(--pnf-italic-font);
@@ -678,7 +711,6 @@
   text-transform: uppercase;
   letter-spacing: -.005em;
 }
-#pnf .pnf-rcif .pnf-display,
 #pnf .pnf-panel .pnf-display { font-size: clamp(42px, 6vw, 84px); line-height: .92; }
 #pnf .pnf-col__title { font-size: clamp(27px, 2.5vw, 34px); line-height: .95; }
 #pnf .pnf-col__title::before { top: .18em; }
@@ -922,22 +954,77 @@
 #pnf .pnf-contact__line a { font-weight: 700; color: var(--pnf-navy); text-decoration: underline; text-decoration-color: var(--pnf-gold); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
 /* =====================================================================
-   FOOTER
+   FOOTER (logo strip, four link columns with socials, legal bar)
    ===================================================================== */
-#pnf .pnf-foot { padding: 36px 0; background: var(--pnf-white); border-top: 6px solid var(--pnf-gold); }
-#pnf .pnf-foot__grid {
+#pnf .pnf-foot { background: var(--pnf-navy-deep); color: var(--pnf-on-dark); font-size: 15.5px; }
+#pnf .pnf-foot a:hover { color: var(--pnf-gold); }
+#pnf .pnf-foot__brand { background: var(--pnf-white); border-top: 6px solid var(--pnf-gold); }
+#pnf .pnf-foot__brandrow {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 24px 48px;
+  gap: 20px 40px;
   align-items: center;
+  padding-top: 28px;
+  padding-bottom: 28px;
 }
 #pnf .pnf-foot__logos { display: flex; align-items: center; gap: 22px; }
-#pnf .pnf-foot__logos > img { width: 120px; }
-#pnf .pnf-foot__rule { width: 1px; height: 52px; background: var(--pnf-line); }
-#pnf .pnf-foot__shield { display: grid; place-items: center; padding: 8px 12px; background: var(--pnf-navy); border-radius: 8px; }
-#pnf .pnf-foot__shield img { width: 84px; }
-#pnf .pnf-foot__text { max-width: 60ch; margin: 0 auto; font-size: 14px; color: var(--pnf-muted); text-align: center; }
-#pnf .pnf-foot__top { font-weight: 700; color: var(--pnf-navy); border-bottom: 3px solid var(--pnf-gold); }
+#pnf .pnf-foot__logos > img { width: 150px; }
+#pnf .pnf-foot__rule { width: 2px; height: 60px; background: var(--pnf-gold); }
+#pnf .pnf-foot__shield { display: grid; place-items: center; padding: 10px 14px; background: var(--pnf-navy); border-radius: 8px; }
+#pnf .pnf-foot__shield img { width: 96px; }
+#pnf .pnf-foot__tag {
+  justify-self: center;
+  font-family: var(--pnf-display-font);
+  font-weight: 800;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1;
+  color: var(--pnf-navy);
+}
+#pnf .pnf-foot__brand .pnf-btn--gold:hover { background: var(--pnf-navy); color: var(--pnf-white); }
+#pnf .pnf-foot__main { padding: clamp(44px, 5vw, 64px) 0; }
+#pnf .pnf-foot__cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr);
+  gap: 36px clamp(24px, 4vw, 56px);
+}
+#pnf .pnf-foot__head {
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid rgba(255,207,2,.5);
+  font-family: var(--pnf-display-font);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--pnf-white);
+}
+#pnf .pnf-foot__col li + li { margin-top: 8px; }
+#pnf .pnf-foot__col p + p { margin-top: 12px; }
+#pnf .pnf-foot__col a { color: var(--pnf-on-dark); }
+#pnf .pnf-social { display: flex; flex-wrap: wrap; gap: 10px; }
+#pnf .pnf-social li + li { margin-top: 0; }
+#pnf .pnf-social a {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 2px solid rgba(255,255,255,.28);
+  border-radius: 50%;
+  color: var(--pnf-white);
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+#pnf .pnf-social a:hover { background: var(--pnf-gold); border-color: var(--pnf-gold); color: var(--pnf-navy); }
+#pnf .pnf-social svg { width: 20px; height: 20px; fill: currentColor; }
+#pnf .pnf-foot__site { display: inline-block; margin-top: 18px; font-weight: 700; color: var(--pnf-white); border-bottom: 2px solid var(--pnf-gold); }
+#pnf .pnf-foot__legal { border-top: 1px solid rgba(255,255,255,.12); font-size: 13.5px; color: #9FB0C6; }
+#pnf .pnf-foot__legalrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px 32px;
+  align-items: center;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+#pnf .pnf-foot__top { font-weight: 700; color: var(--pnf-white); }
 
 /* =====================================================================
    RESPONSIVE
@@ -966,9 +1053,13 @@
   #pnf .pnf-funds__split { grid-template-columns: 1fr; }
   #pnf .pnf-cols--5 .pnf-col:nth-child(n) { grid-column: span 3; }
   #pnf .pnf-cols--5 .pnf-col:last-child { grid-column: 1 / -1; }
-  #pnf .pnf-cols--3 { grid-template-columns: 1fr; }
-  #pnf .pnf-cols--3 .pnf-col:nth-child(n) { grid-column: auto; }
-  #pnf .pnf-foot__grid { grid-template-columns: 1fr; justify-items: center; }
+  #pnf .pnf-foot__brandrow { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  #pnf .pnf-foot__cols { grid-template-columns: 1fr 1fr; }
+  #pnf .pnf-foot__legalrow { grid-template-columns: 1fr; }
+  #pnf .pnf-trio { grid-template-columns: 1fr; }
+  #pnf .pnf-trio .pnf-col + .pnf-col { border-left: 0; }
+  #pnf .pnf-trio .pnf-col { border-radius: 0 !important; }
+  #pnf .pnf-trio .pnf-col:first-child { border-radius: 12px 12px 0 0 !important; }
 }
 @media (max-width: 720px) {
   #pnf.pnf { --pnf-nav-h: 64px; font-size: 16px; }
@@ -990,6 +1081,10 @@
     #pnf .pnf-statement { grid-template-columns: 1fr; padding-left: 20px; }
   #pnf .pnf-statement--light { padding: 24px 20px; }
   #pnf .pnf-promise__grid { grid-template-columns: 1fr; }
+  #pnf .pnf-foot__cols { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+  #pnf .pnf-foot__col:nth-child(n+3) { grid-column: 1 / -1; }
+  #pnf .pnf-foot__logos > img { width: 120px; }
+  #pnf .pnf-foot__shield img { width: 76px; }
   #pnf .pnf-cols { grid-template-columns: 1fr; }
   #pnf .pnf-cols .pnf-col:nth-child(n) { grid-column: auto; }
   #pnf .pnf-society__stats { gap: 32px; }
@@ -1146,8 +1241,8 @@ html, body { overflow-x: clip; }
       <blockquote>
         <p>&ldquo;Championship programs are built by investing in people. This is our moment to make sure every Rocket has what they need to compete at the highest level.&rdquo;</p>
       </blockquote>
-      <!-- COPY: review — confirm quote and attribution -->
-      <figcaption><strong>[Name]</strong>, Vice President &amp; Director of Athletics</figcaption>
+      <!-- COPY: review — confirm quote wording and title with Tom Moreland -->
+      <figcaption><strong>Tom Moreland</strong>, Vice President &amp; Director of Athletics</figcaption>
     </div>
     <p class="pnf-credit pnf-quote__credit">Photo: Bree Bee</p>
   </figure>
@@ -1190,7 +1285,7 @@ html, body { overflow-x: clip; }
             <div class="pnf-logo-slot" aria-hidden="true">RCIF logo<br>coming soon</div>
             <p class="pnf-fund-head__name">Rocket Championship Investment Fund</p>
           </div>
-          <h2 id="pnf-rcif-title" class="pnf-display">Three priorities. <span class="pnf-hl">One championship standard.</span></h2>
+          <h2 id="pnf-rcif-title" class="pnf-display">Three priorities, one championship standard.</h2>
           <p class="pnf-lede">The RCIF provides dedicated, restricted resources for the recruitment, retention and continued success of student-athletes in Toledo's highest-profile programs&nbsp;&mdash; positioning the Rockets to compete for championships in an increasingly dynamic collegiate athletics environment.</p>
 
         </div>
@@ -1223,7 +1318,7 @@ html, body { overflow-x: clip; }
         </ul>
       </div>
 
-      <div class="pnf-cols pnf-cols--3">
+      <div class="pnf-trio">
           <article class="pnf-col">
             <h3 class="pnf-col__title">Recruitment &amp; Talent Acquisition</h3>
             <p class="pnf-col__lead">Championship rosters start with championship talent.</p>
@@ -1494,14 +1589,66 @@ html, body { overflow-x: clip; }
 
   <!-- ============ FOOTER ============ -->
   <footer class="pnf-foot">
-    <div class="pnf-wrap pnf-foot__grid">
-      <div class="pnf-foot__logos">
-        <img src="images/logos/toledo-wordmark.webp" width="2000" height="1168" alt="Toledo Rockets" loading="lazy">
-        <span class="pnf-foot__rule" aria-hidden="true"></span>
-        <span class="pnf-foot__shield"><img src="images/logos/for-toledo-shield.webp" width="1536" height="1024" alt="For Toledo" loading="lazy"></span>
+    <div class="pnf-foot__brand">
+      <div class="pnf-wrap pnf-foot__brandrow">
+        <a class="pnf-foot__logos" href="#pnf-top">
+          <img src="images/logos/toledo-wordmark.webp" width="2000" height="1168" alt="Toledo Rockets" loading="lazy">
+          <span class="pnf-foot__rule" aria-hidden="true"></span>
+          <span class="pnf-foot__shield"><img src="images/logos/for-toledo-shield.webp" width="1536" height="1024" alt="For Toledo" loading="lazy"></span>
+        </a>
+        <p class="pnf-foot__tag">Pursuing the Next Frontier</p>
+        <a class="pnf-btn pnf-btn--gold" href="#pnf-give">Make a gift</a>
       </div>
-      <p class="pnf-foot__text">Gifts are made through the University of Toledo Foundation. Photos courtesy of Toledo Athletics and the photographers credited with each image.</p>
-      <a class="pnf-foot__top" href="#pnf-top">Back to top</a>
+    </div>
+    <div class="pnf-foot__main">
+      <div class="pnf-wrap pnf-foot__cols">
+        <div class="pnf-foot__col">
+          <p class="pnf-foot__head">The campaign</p>
+          <ul>
+            <li><a href="#pnf-season">This season</a></li>
+            <li><a href="#pnf-why">Why now</a></li>
+            <li><a href="#pnf-rcif">Championship Fund</a></li>
+            <li><a href="#pnf-saef">Excellence Fund</a></li>
+            <li><a href="#pnf-society">1923 Society</a></li>
+            <li><a href="#pnf-faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="pnf-foot__col">
+          <p class="pnf-foot__head">Ways to give</p>
+          <!-- TODO: link (same targets as the Ways to give section) -->
+          <ul>
+            <li><a href="#give-online">Give online</a></li>
+            <li><a href="#give-pledge">Multi-year pledge</a></li>
+            <li><a href="#give-monthly">Monthly giving</a></li>
+            <li><a href="#give-contact">Stock &amp; planned gifts</a></li>
+          </ul>
+        </div>
+        <div class="pnf-foot__col">
+          <p class="pnf-foot__head">Contact</p>
+          <!-- TODO: contact details -->
+          <p>Toledo Athletic Development<br>[Office address]<br>Toledo, OH [ZIP]</p>
+          <p><a href="tel:+14195550000">[419.555.0000]</a><br><a href="mailto:name@utoledo.edu">[name@utoledo.edu]</a></p>
+        </div>
+        <div class="pnf-foot__col pnf-foot__col--social">
+          <p class="pnf-foot__head">Follow the Rockets</p>
+          <!-- TODO: link — confirm these handles against the Champions Complex footer / utrockets.com -->
+          <ul class="pnf-social">
+            <li><a href="https://www.facebook.com/ToledoRockets" target="_blank" rel="noopener" aria-label="Toledo Rockets on Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a></li>
+            <li><a href="https://x.com/ToledoRockets" target="_blank" rel="noopener" aria-label="Toledo Rockets on X (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a></li>
+            <li><a href="https://www.instagram.com/utrockets/" target="_blank" rel="noopener" aria-label="Toledo Rockets on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zM17.1 5.8a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM12 3.6c2.7 0 3.1 0 4.1.1 2.8.1 4.1 1.4 4.2 4.2.1 1.1.1 1.4.1 4.1s0 3.1-.1 4.1c-.1 2.8-1.4 4.1-4.2 4.2-1.1.1-1.4.1-4.1.1s-3.1 0-4.1-.1c-2.8-.1-4.1-1.4-4.2-4.2-.1-1.1-.1-1.4-.1-4.1s0-3.1.1-4.1C3.8 5.1 5.1 3.8 7.9 3.7c1-.1 1.4-.1 4.1-.1zM12 2c-2.7 0-3.1 0-4.2.1C4.2 2.2 2.2 4.2 2.1 7.8 2 8.9 2 9.3 2 12s0 3.1.1 4.2c.2 3.6 2.1 5.6 5.7 5.7 1.1.1 1.5.1 4.2.1s3.1 0 4.2-.1c3.6-.2 5.6-2.1 5.7-5.7.1-1.1.1-1.5.1-4.2s0-3.1-.1-4.2c-.2-3.6-2.1-5.6-5.7-5.7C15.1 2 14.7 2 12 2z"/></svg></a></li>
+            <li><a href="https://www.youtube.com/@ToledoRockets" target="_blank" rel="noopener" aria-label="Toledo Rockets on YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.8 12 4.8 12 4.8s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2C1.1 8.9 1.1 12 1.1 12s0 3.1.4 4.8a2.8 2.8 0 0 0 2 2c1.7.4 8.5.4 8.5.4s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM9.8 15.1V8.9l5.6 3.1-5.6 3.1z"/></svg></a></li>
+            <li><a href="https://www.tiktok.com/@toledorockets" target="_blank" rel="noopener" aria-label="Toledo Rockets on TikTok (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2-2.8V9.2a6.2 6.2 0 1 0 5.3 6.2V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.4z"/></svg></a></li>
+          </ul>
+          <a class="pnf-foot__site" href="https://utrockets.com/" target="_blank" rel="noopener">utrockets.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="pnf-foot__legal">
+      <div class="pnf-wrap pnf-foot__legalrow">
+        <p>&copy; 2026 The University of Toledo Athletics. Gifts are made through the University of Toledo Foundation.</p>
+        <p>Photos courtesy of Toledo Athletics and the photographers credited with each image.</p>
+        <a class="pnf-foot__top" href="#pnf-top">Back to top</a>
+      </div>
     </div>
   </footer>
 

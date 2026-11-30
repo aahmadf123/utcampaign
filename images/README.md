@@ -13,7 +13,7 @@ These are generated from the For Toledo shield, centered on a navy tile so the g
 `scripts/build.py` wires them into the GitHub Pages `<head>`. **On SIDEARM, the favicon is a site-wide setting**, not part of the feature page.
 
 ## Photos (`images/photos/`)
-9 of the 13 photos from the Toledo 2026 Photo Pack are used. See `images/photos/CREDITS.md` for credits, sources, why 4 were left out, and the permission note.
+10 of the 13 photos from the Toledo 2026 Photo Pack are used. See `images/photos/CREDITS.md` for credits, sources, why 4 were left out, and the permission note.
 Every photo shows its photographer credit on the page. Keep those captions.
 
 ### Still wanted (no verified 2026 photo yet, so no placeholder is shown)

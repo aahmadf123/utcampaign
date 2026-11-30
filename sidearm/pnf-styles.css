@@ -637,7 +637,6 @@
 #pnf .pnf-saef__photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 #pnf .pnf-saef__photo figcaption { margin-top: 10px; font-size: 15px; line-height: 1.45; }
 #pnf .pnf-saef__head { text-align: right; }
-#pnf .pnf-saef__head .pnf-fund-head__name { margin-bottom: 16px; color: var(--pnf-gold-dk); }
 #pnf .pnf-saef__title {
   margin-left: auto;
   max-width: 16ch;
@@ -1121,7 +1120,7 @@
   #pnf .pnf-table thead { display: none; }
   #pnf .pnf-table tbody th { width: 100%; padding: 16px 20px 4px; border-bottom: 0; background: var(--pnf-navy); color: var(--pnf-white); }
   #pnf .pnf-table td { padding: 12px 20px; }
-  #pnf .pnf-table td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 13px; font-weight: 700; color: var(--pnf-gold-dk); }
+  #pnf .pnf-table td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 13px; font-weight: 700; color: var(--pnf-muted); }
   #pnf .pnf-table__actions th { display: none; }
   #pnf .pnf-table__actions td::before { content: none; }
   #pnf .pnf-table__actions .pnf-btn { width: 100%; }

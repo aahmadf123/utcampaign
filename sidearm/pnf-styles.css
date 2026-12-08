@@ -1,7 +1,8 @@
 /* =====================================================================
    PURSUING THE NEXT FRONTIER: Toledo Athletics
    Photo-led editorial layout. Navy + gold brand, real 2026 Rocket photos,
-   Big Shoulders Display (headlines) + Public Sans (text).
+   Big Shoulders Display (headlines) + Barlow Condensed Italic (priority
+   headers) + Public Sans (text).
    SIDEARM feature page CSS. Every rule is scoped to #pnf so the page
    cannot leak into, or be broken by, the SIDEARM site styles.
    CSS only: no JavaScript.
@@ -94,7 +95,6 @@
   margin: 0 auto;
   padding: 0 var(--pnf-gutter);
 }
-#pnf .pnf-wrap--mid { max-width: 1080px; }
 #pnf .pnf-wrap--narrow { max-width: 860px; }
 #pnf .pnf-section { padding: clamp(64px, 9vw, 128px) 0; }
 
@@ -147,10 +147,9 @@
 #pnf .pnf-btn--ghost:hover { background: var(--pnf-white); color: var(--pnf-navy); border-color: var(--pnf-white); }
 #pnf .pnf-btn--navy { background: var(--pnf-navy); color: var(--pnf-white); }
 #pnf .pnf-btn--navy:hover { background: var(--pnf-gold); color: var(--pnf-navy); }
-#pnf .pnf-btn--block { display: flex; width: 100%; }
 
 /* =====================================================================
-   NAVIGATION (sticky; native <details> menu below 1100px)
+   NAVIGATION (sticky; native <details> menu below 1180px)
    ===================================================================== */
 #pnf .pnf-nav {
   position: sticky;
@@ -163,7 +162,7 @@
 #pnf .pnf-nav__bar {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
   max-width: 1280px;
   height: var(--pnf-nav-h);
   margin: 0 auto;
@@ -188,14 +187,14 @@
 #pnf .pnf-nav__links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   margin-left: auto;
 }
 #pnf .pnf-nav__links a {
   display: block;
-  padding: 8px 12px;
+  padding: 8px 10px;
   border-radius: 6px;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--pnf-navy);
   white-space: nowrap;
@@ -249,13 +248,13 @@
 #pnf .pnf-nav__menu li a:hover { background: var(--pnf-paper); }
 
 /* =====================================================================
-   HERO: shared cover styles (layout is the sports poster below)
+   HERO: sports poster (vertical title, gold-framed photo, shield tab)
    ===================================================================== */
 #pnf .pnf-cover { background: var(--pnf-navy-deep); color: var(--pnf-white); }
 #pnf .pnf-cover__photo { position: relative; overflow: hidden; }
 #pnf .pnf-cover__photo img {
   width: 100%;
-  height: clamp(320px, 52vw, 640px);
+  height: clamp(340px, 44vw, 580px);
   max-width: none;
   object-fit: cover;
   object-position: 55% 22%;
@@ -267,7 +266,7 @@
 }
 #pnf .pnf-cover__photo figcaption {
   position: absolute;
-  right: var(--pnf-gutter);
+  right: 12px;
   bottom: 12px;
   margin: 0;
   padding: 3px 8px;
@@ -278,28 +277,24 @@
 #pnf .pnf-cover__title {
   font-family: var(--pnf-display-font);
   font-weight: 900;
-  font-size: clamp(52px, 7.2vw, 112px);
-  line-height: .86;
+  font-size: clamp(46px, 5.2vw, 84px);
+  line-height: .88;
   letter-spacing: -.01em;
   text-transform: uppercase;
   text-wrap: balance;
 }
-#pnf .pnf-cover__lede { max-width: 42ch; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; color: var(--pnf-on-dark); }
-#pnf .pnf-cover__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 24px; }
+#pnf .pnf-cover__lede { max-width: 52ch; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; color: var(--pnf-on-dark); }
+#pnf .pnf-cover__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
 #pnf .pnf-cover__link { padding-bottom: 2px; border-bottom: 2px solid var(--pnf-gold); font-weight: 700; color: var(--pnf-white); }
 #pnf .pnf-cover__link:hover { color: var(--pnf-gold); }
 
-/* ---------- HERO layout: sports poster (vertical title, gold-framed photo, shield tab) ----------
-   The inner wrappers (band, grid, mark) are flattened with display:contents
-   so the title, photo, shield and copy can sit on one poster grid. */
 #pnf .pnf-cover--poster {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-rows: auto auto;
   gap: 0 clamp(24px, 3.5vw, 56px);
-  padding: clamp(40px, 5vw, 72px) max(var(--pnf-gutter), calc(50vw - 640px + var(--pnf-gutter))) clamp(48px, 6vw, 88px);
-  background:
-    var(--pnf-navy-deep);
+  padding: clamp(40px, 5vw, 72px) max(var(--pnf-gutter), calc(50% - 640px + var(--pnf-gutter))) clamp(48px, 6vw, 88px);
+  background: var(--pnf-navy-deep);
 }
 #pnf .pnf-cover--poster .pnf-cover__band,
 #pnf .pnf-cover--poster .pnf-cover__grid,
@@ -308,11 +303,9 @@
   grid-column: 1;
   grid-row: 1 / 3;
   align-self: start;
-  height: clamp(320px, 42vw, 580px);
+  height: clamp(340px, 44vw, 580px);
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font-size: clamp(54px, 6.4vw, 94px);
-  line-height: .86;
   text-align: left;
 }
 #pnf .pnf-cover--poster .pnf-cover__photo {
@@ -323,10 +316,8 @@
   margin-right: 18px;
 }
 #pnf .pnf-cover--poster .pnf-cover__photo img {
-  height: clamp(320px, 42vw, 580px);
   box-shadow: 18px 18px 0 var(--pnf-gold);
 }
-#pnf .pnf-cover--poster .pnf-cover__photo figcaption { right: 12px; }
 #pnf .pnf-cover--poster .pnf-cover__shield {
   grid-column: 2;
   grid-row: 1;
@@ -349,7 +340,6 @@
   align-items: center;
   margin-top: clamp(40px, 4vw, 56px);
 }
-#pnf .pnf-cover--poster .pnf-cover__lede { max-width: 52ch; }
 #pnf .pnf-cover--poster .pnf-cover__actions { margin-top: 0; justify-content: flex-end; }
 @media (max-width: 960px) {
   #pnf .pnf-cover--poster { grid-template-columns: 1fr; }
@@ -417,7 +407,7 @@
 #pnf .pnf-season__side--b { grid-column: 9 / -1; grid-row: 3; }
 
 /* =====================================================================
-   WHY NOW (two-column editorial)
+   THE MOMENT (two-column editorial)
    ===================================================================== */
 #pnf .pnf-why { background: var(--pnf-paper); }
 #pnf .pnf-why__grid {
@@ -481,19 +471,19 @@
 #pnf .pnf-quote__credit { position: absolute; right: var(--pnf-gutter); bottom: 12px; color: rgba(255,255,255,.65); }
 
 /* =====================================================================
-   TWO FUNDS (centered intro + split photo doors)
+   THREE PRIORITIES (centered intro + 3-column split photo doors)
    ===================================================================== */
 #pnf .pnf-funds { padding-top: clamp(64px, 9vw, 120px); background: var(--pnf-white); }
 #pnf .pnf-funds__intro { max-width: 860px; margin-bottom: clamp(36px, 5vw, 56px); text-align: center; }
 #pnf .pnf-funds__intro p { max-width: 60ch; margin: 18px auto 0; font-size: 18px; }
-#pnf .pnf-funds__split { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+#pnf .pnf-funds__split { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
 #pnf .pnf-door {
   position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  min-height: clamp(460px, 48vw, 640px);
-  padding: clamp(28px, 4vw, 56px);
+  min-height: clamp(440px, 42vw, 580px);
+  padding: clamp(24px, 3vw, 44px);
   color: var(--pnf-white);
   text-align: center;
   overflow: hidden;
@@ -514,46 +504,46 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(0deg, rgba(7,24,48,.96) 0%, rgba(7,24,48,.78) 42%, rgba(7,24,48,.2) 100%);
+  background: linear-gradient(0deg, rgba(7,24,48,.96) 0%, rgba(7,24,48,.8) 46%, rgba(7,24,48,.22) 100%);
 }
 #pnf .pnf-door:hover img { transform: scale(1.03); }
-#pnf .pnf-door__body { display: flex; flex-direction: column; align-items: center; max-width: 520px; }
-#pnf .pnf-door__tag { font-size: 15px; font-weight: 600; color: var(--pnf-gold); }
+#pnf .pnf-door__body { display: flex; flex-direction: column; align-items: center; max-width: 400px; }
+#pnf .pnf-door__tag { font-size: 14.5px; font-weight: 700; color: var(--pnf-gold); }
 #pnf .pnf-door__name {
   margin-top: 8px;
   font-family: var(--pnf-display-font);
   font-weight: 900;
-  font-size: clamp(34px, 3.6vw, 52px);
+  font-size: clamp(30px, 2.8vw, 44px);
   line-height: .98;
   text-wrap: balance;
 }
-#pnf .pnf-door__desc { margin-top: 14px; font-size: 17px; color: var(--pnf-on-dark); }
+#pnf .pnf-door__desc { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--pnf-on-dark); }
 #pnf .pnf-door__cta {
-  margin-top: 22px;
+  margin-top: 20px;
   padding-bottom: 3px;
   border-bottom: 3px solid var(--pnf-gold);
   font-weight: 700;
 }
 
 /* =====================================================================
-   FUND SECTIONS (shared)
+   PRIORITY SECTIONS (shared)
    ===================================================================== */
-#pnf .pnf-fund-head { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+#pnf .pnf-fund-head { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
 #pnf .pnf-fund-head__logo { width: 120px; flex: none; }
-#pnf .pnf-fund-head__name { font-size: 16px; font-weight: 700; color: var(--pnf-gold); }
-#pnf .pnf-logo-slot {
-  display: grid;
-  place-items: center;
-  width: 92px;
-  height: 92px;
-  flex: none;
-  border: 2px dashed rgba(255,207,2,.6);
-  border-radius: 50%;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.25;
-  text-align: center;
-  color: var(--pnf-on-dark);
+#pnf .pnf-monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  background: var(--pnf-navy);
+  border-bottom: 4px solid var(--pnf-gold);
+  border-radius: 6px;
+  font-family: var(--pnf-display-font);
+  font-weight: 900;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: .04em;
+  color: var(--pnf-gold);
 }
 #pnf .pnf-statement {
   display: grid;
@@ -565,8 +555,9 @@
   border-left: 5px solid var(--pnf-gold);
 }
 #pnf .pnf-statement__text { max-width: 72ch; font-size: 18px; line-height: 1.65; }
+#pnf .pnf-statement--light { background: var(--pnf-paper); padding: 28px 32px; border-radius: 0 10px 10px 0; }
 
-/* ---------- Fund banners: make the hand-off between the two funds unmistakable ---------- */
+/* ---------- Priority banners ---------- */
 #pnf .pnf-fund.pnf-section { padding-top: 0; }
 #pnf .pnf-fundbar { padding: clamp(22px, 3vw, 34px) 0; }
 #pnf .pnf-fundbar + .pnf-wrap { margin-top: clamp(56px, 7vw, 96px); }
@@ -590,15 +581,15 @@
   font-size: clamp(28px, 3.2vw, 44px);
   line-height: 1;
 }
-#pnf .pnf-fundbar__who { max-width: 22ch; font-size: 15px; font-weight: 600; text-align: right; }
+#pnf .pnf-fundbar__who { max-width: 24ch; font-size: 15px; font-weight: 600; text-align: right; }
 #pnf .pnf-fundbar--rcif { background: var(--pnf-navy); color: var(--pnf-white); }
 #pnf .pnf-fundbar--rcif .pnf-fundbar__name { color: var(--pnf-gold); }
 #pnf .pnf-fundbar--saef { background: var(--pnf-gold); color: var(--pnf-navy); }
+#pnf .pnf-fundbar--capital { background: var(--pnf-navy-2); color: var(--pnf-white); border-bottom: 4px solid var(--pnf-gold); }
+#pnf .pnf-fundbar--capital .pnf-fundbar__name { color: var(--pnf-gold); }
 
-/* ---------- RCIF: "Recruit. Retain. Win." editorial rows (no cards) ---------- */
+/* ---------- RCIF: "Recruit. Retain. Win." editorial rows ---------- */
 #pnf .pnf-rcif { background: var(--pnf-paper); color: var(--pnf-text); }
-#pnf .pnf-rcif .pnf-fund-head__name { color: var(--pnf-navy); }
-#pnf .pnf-rcif .pnf-logo-slot { border-color: var(--pnf-gold-dk); color: var(--pnf-muted); }
 #pnf .pnf-rcif .pnf-statement__text { color: var(--pnf-navy); }
 #pnf .pnf-rcif__head {
   display: grid;
@@ -644,13 +635,11 @@
 #pnf .pnf-play__media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 #pnf .pnf-play__media figcaption { margin-top: 8px; }
 
-/* row 2 mirrors: photo left, verb + text pushed right */
 #pnf .pnf-play--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 #pnf .pnf-play--flip .pnf-play__media { grid-column: 1; grid-row: 1; }
 #pnf .pnf-play--flip .pnf-play__text { grid-column: 2; grid-row: 1; justify-self: end; }
 #pnf .pnf-play--flip .pnf-play__verb { text-align: right; margin-right: -0.02em; }
 
-/* row 3: the one gold moment + the four programs */
 #pnf .pnf-play--win .pnf-play__verb {
   display: inline-block;
   padding-bottom: 6px;
@@ -658,7 +647,7 @@
 }
 #pnf .pnf-play__sports { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 #pnf .pnf-play__sports img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-#pnf .pnf-play__sports li:nth-child(1) img { object-position: 60% center; }
+#pnf .pnf-play__sports li:nth-child(1) img { object-position: 50% 25%; }
 #pnf .pnf-play__sports li:nth-child(2) img { object-position: 62% center; }
 #pnf .pnf-play__sports li:nth-child(3) img { object-position: 55% center; }
 #pnf .pnf-play__sports figcaption { margin-top: 6px; }
@@ -671,8 +660,9 @@
   color: var(--pnf-navy);
 }
 
-/* ---------- SAEF (light; photo left, heading right-aligned) ---------- */
+/* ---------- SAEF & CAPITAL ---------- */
 #pnf .pnf-saef { background: var(--pnf-white); }
+#pnf .pnf-capital { background: var(--pnf-white); }
 #pnf .pnf-saef__grid {
   display: grid;
   grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
@@ -693,104 +683,22 @@
   text-wrap: balance;
 }
 #pnf .pnf-saef__head .pnf-lede { margin-left: auto; text-align: left; max-width: 46ch; }
-#pnf .pnf-statement--light { background: var(--pnf-paper); padding: 28px 32px; border-radius: 0 10px 10px 0; }
 
 /* =====================================================================
-   PRIORITY COLUMNS (shaded side-by-side columns; RCIF 3-up, SAEF 3 + 2)
+   PRIORITY PANELS (full-width safe inside SIDEARM)
    ===================================================================== */
 #pnf .pnf-display .pnf-hl { color: var(--pnf-gold); }
-#pnf .pnf-cols {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  margin-top: clamp(40px, 5vw, 64px);
-  border-top: 4px solid var(--pnf-gold);
-}
-#pnf .pnf-cols--3 .pnf-col { grid-column: span 2; }
-#pnf .pnf-cols--5 .pnf-col:nth-child(-n+3) { grid-column: span 2; }
-#pnf .pnf-cols--5 .pnf-col:nth-child(n+4) { grid-column: span 3; }
-#pnf .pnf-col {
-  padding: clamp(28px, 3vw, 40px) clamp(22px, 2.4vw, 34px) clamp(32px, 3.4vw, 44px);
-  background: rgba(255,255,255,.045);
-  color: var(--pnf-on-dark);
-  font-size: 16px;
-  line-height: 1.55;
-}
-#pnf .pnf-col:nth-child(even) { background: rgba(0,0,0,.24); }
-#pnf .pnf-col__title {
-  position: relative;
-  padding-left: 22px;
-  margin-bottom: 18px;
-  font-family: var(--pnf-display-font);
-  font-weight: 900;
-  font-size: clamp(26px, 2.4vw, 32px);
-  line-height: 1;
-  text-transform: uppercase;
-  color: var(--pnf-gold);
-  text-wrap: balance;
-}
-#pnf .pnf-col__title::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: .12em;
-  border-left: 11px solid var(--pnf-white);
-  border-top: 9px solid transparent;
-  border-bottom: 9px solid transparent;
-}
-#pnf .pnf-col > p + p { margin-top: 12px; }
-#pnf .pnf-col > .pnf-col__lead { font-weight: 700; color: var(--pnf-white); }
-#pnf .pnf-col > .pnf-col__label {
-  margin-top: 22px;
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--pnf-gold);
-}
-#pnf .pnf-col > .pnf-col__funds { margin-top: 4px; color: var(--pnf-white); }
-
-/* SAEF: contained navy panel on the white section */
 #pnf .pnf-panel {
+  width: 100%;
   margin-top: clamp(48px, 6vw, 80px);
-  padding: clamp(40px, 5vw, 72px) clamp(16px, 3vw, 40px) clamp(16px, 3vw, 40px);
-  background: var(--pnf-navy);
-  border-radius: 12px;
-  text-align: center;
-}
-#pnf .pnf-panel__kicker { font-size: 16px; font-weight: 700; color: var(--pnf-gold); }
-#pnf .pnf-panel .pnf-display { margin-top: 8px; color: var(--pnf-white); }
-#pnf .pnf-panel__sub { max-width: 60ch; margin: 18px auto 0; font-size: 18px; color: var(--pnf-on-dark); }
-#pnf .pnf-panel .pnf-cols { text-align: left; }
-
-/* ---------- Priority sections: closer to the Baylor "Where your gift goes" look ---------- */
-#pnf .pnf-panel .pnf-display,
-#pnf .pnf-col__title {
-  font-family: var(--pnf-italic-font);
-  font-style: italic;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: -.005em;
-}
-#pnf .pnf-panel .pnf-display { font-size: clamp(42px, 6vw, 84px); line-height: .92; }
-#pnf .pnf-col__title { font-size: clamp(27px, 2.5vw, 34px); line-height: .95; }
-#pnf .pnf-col__title::before { top: .18em; }
-#pnf .pnf-cols { border-top: 0; }
-#pnf .pnf-col {
-  background: linear-gradient(180deg, rgba(255,255,255,.075) 0%, rgba(255,255,255,.02) 100%);
-}
-#pnf .pnf-col:nth-child(even) {
-  background: linear-gradient(180deg, rgba(0,0,0,.34) 0%, rgba(0,0,0,.16) 100%);
-}
-/* full-bleed panel, content kept on the page grid */
-#pnf .pnf-panel {
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  padding: clamp(56px, 7vw, 96px) max(var(--pnf-gutter), calc(50vw - 640px + var(--pnf-gutter))) clamp(56px, 7vw, 96px);
-  border-radius: 0;
+  padding: clamp(56px, 7vw, 96px) 0;
   background:
     radial-gradient(ellipse at 30% 0%, rgba(19,50,91,.9) 0%, rgba(19,50,91,0) 60%),
     linear-gradient(180deg, var(--pnf-navy) 0%, var(--pnf-navy-deep) 100%);
   text-align: left;
+}
+#pnf .pnf-panel--capital {
+  margin-top: 0;
 }
 #pnf .pnf-panel__kicker {
   position: relative;
@@ -812,12 +720,86 @@
   border-top: 11px solid transparent;
   border-bottom: 11px solid transparent;
 }
-#pnf .pnf-panel .pnf-display { margin-top: 18px; }
-#pnf .pnf-panel__sub { margin: 22px auto 0; text-align: center; }
-#pnf .pnf-saef .pnf-statement--light { margin-top: clamp(48px, 6vw, 72px); }
+#pnf .pnf-panel .pnf-display {
+  margin-top: 18px;
+  font-family: var(--pnf-italic-font);
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(42px, 6vw, 84px);
+  line-height: .92;
+  letter-spacing: -.005em;
+  text-transform: uppercase;
+  color: var(--pnf-white);
+}
+#pnf .pnf-panel__sub {
+  max-width: 66ch;
+  margin: 20px 0 0;
+  font-size: 18px;
+  color: var(--pnf-on-dark);
+}
+#pnf .pnf-cols {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+  margin-top: clamp(36px, 4.5vw, 56px);
+  text-align: left;
+}
+#pnf .pnf-cols--3 .pnf-col { grid-column: span 2; }
+#pnf .pnf-cols--5 .pnf-col:nth-child(-n+3) { grid-column: span 2; }
+#pnf .pnf-cols--5 .pnf-col:nth-child(n+4) { grid-column: span 3; }
+
+#pnf .pnf-col {
+  padding: clamp(28px, 3vw, 40px) clamp(22px, 2.4vw, 34px) clamp(32px, 3.4vw, 44px);
+  background: linear-gradient(180deg, rgba(255,255,255,.075) 0%, rgba(255,255,255,.02) 100%);
+  color: var(--pnf-on-dark);
+  font-size: 16px;
+  line-height: 1.55;
+}
+/* Consistent shading across rows (avoid row-mismatch on 3+2) */
+#pnf .pnf-cols--3 .pnf-col:nth-child(2),
+#pnf .pnf-cols--5 .pnf-col:nth-child(2),
+#pnf .pnf-cols--5 .pnf-col:nth-child(5) {
+  background: linear-gradient(180deg, rgba(0,0,0,.32) 0%, rgba(0,0,0,.14) 100%);
+}
+#pnf .pnf-col__title {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 16px;
+  font-family: var(--pnf-italic-font);
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(27px, 2.5vw, 34px);
+  line-height: .95;
+  letter-spacing: -.005em;
+  text-transform: uppercase;
+  color: var(--pnf-gold);
+  text-wrap: balance;
+}
+#pnf .pnf-col__title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .18em;
+  border-left: 11px solid var(--pnf-white);
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+}
+#pnf .pnf-col > p + p { margin-top: 12px; }
+#pnf .pnf-col > .pnf-col__lead { font-weight: 700; color: var(--pnf-white); }
+#pnf .pnf-col > .pnf-col__label {
+  margin-top: 22px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--pnf-gold);
+}
+#pnf .pnf-col > .pnf-col__funds { margin-top: 4px; color: var(--pnf-white); }
+#pnf .pnf-saef .pnf-statement--light,
+#pnf .pnf-capital .pnf-statement--light { margin-top: clamp(44px, 5vw, 68px); }
 
 /* =====================================================================
-   COMPARE (real table; centered)
+   COMPARE (3-column table; centered)
    ===================================================================== */
 #pnf .pnf-compare { background: var(--pnf-paper); }
 #pnf .pnf-compare .pnf-display { text-align: center; margin-bottom: clamp(32px, 4vw, 52px); }
@@ -831,19 +813,20 @@
   box-shadow: 0 1px 0 var(--pnf-line);
 }
 #pnf .pnf-table th,
-#pnf .pnf-table td { padding: 20px 24px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--pnf-line); }
+#pnf .pnf-table td { padding: 20px 22px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--pnf-line); }
 #pnf .pnf-table thead th {
+  width: 28%;
   background: var(--pnf-navy);
   color: var(--pnf-white);
   font-family: var(--pnf-display-font);
   font-weight: 800;
-  font-size: 26px;
+  font-size: 24px;
   line-height: 1.05;
 }
-#pnf .pnf-table thead td { background: var(--pnf-navy); }
-#pnf .pnf-table tbody th { width: 18%; font-weight: 700; color: var(--pnf-navy); }
+#pnf .pnf-table thead td { width: 16%; background: var(--pnf-navy); }
+#pnf .pnf-table tbody th { width: 16%; font-weight: 700; color: var(--pnf-navy); }
 #pnf .pnf-table tr:last-child > * { border-bottom: 0; }
-#pnf .pnf-table__actions td { padding-top: 24px; padding-bottom: 26px; }
+#pnf .pnf-table__actions td { padding-top: 22px; padding-bottom: 24px; }
 
 /* =====================================================================
    PROMISE STRIP
@@ -886,10 +869,18 @@
 }
 #pnf .pnf-society__stats dt { margin-top: 4px; font-size: 15px; }
 #pnf .pnf-society__pledge { text-align: right; }
+#pnf .pnf-society__kicker {
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--pnf-on-dark);
+}
 #pnf .pnf-society__amount {
   font-family: var(--pnf-display-font);
   font-weight: 900;
-  font-size: clamp(84px, 11vw, 160px);
+  font-size: clamp(84px, 11vw, 156px);
   line-height: .85;
   color: var(--pnf-gold);
 }
@@ -898,7 +889,7 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
-  margin-top: 26px;
+  margin-top: 24px;
   text-align: left;
 }
 #pnf .pnf-pledge li {
@@ -1122,6 +1113,7 @@
   #pnf .pnf-saef__head { order: -1; }
   #pnf .pnf-society__pledge { text-align: left; }
   #pnf .pnf-funds__split { grid-template-columns: 1fr; }
+  #pnf .pnf-cols--3 .pnf-col { grid-column: 1 / -1; }
   #pnf .pnf-cols--5 .pnf-col:nth-child(n) { grid-column: span 3; }
   #pnf .pnf-cols--5 .pnf-col:last-child { grid-column: 1 / -1; }
   #pnf .pnf-foot__brandrow { grid-template-columns: 1fr; justify-items: center; text-align: center; }
@@ -1138,7 +1130,7 @@
   #pnf .pnf-season__facts { grid-template-columns: 1fr; gap: 20px; }
   #pnf .pnf-season__side--a,
   #pnf .pnf-season__side--b { grid-column: 1 / -1; }
-    #pnf .pnf-statement { grid-template-columns: 1fr; padding-left: 20px; }
+  #pnf .pnf-statement { grid-template-columns: 1fr; padding-left: 20px; }
   #pnf .pnf-statement--light { padding: 24px 20px; }
   #pnf .pnf-promise__grid { grid-template-columns: 1fr; }
   #pnf .pnf-foot__cols { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
@@ -1154,7 +1146,7 @@
   #pnf .pnf-ways__list a { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; }
   #pnf .pnf-btns .pnf-btn { flex: 1 1 100%; }
   #pnf .pnf-quote { min-height: 0; }
-  /* compare table stacks into two cards */
+  /* compare table stacks into cards */
   #pnf .pnf-table, #pnf .pnf-table tbody, #pnf .pnf-table tr, #pnf .pnf-table th, #pnf .pnf-table td { display: block; width: 100%; }
   #pnf .pnf-table thead { display: none; }
   #pnf .pnf-table tbody th { width: 100%; padding: 16px 20px 4px; border-bottom: 0; background: var(--pnf-navy); color: var(--pnf-white); }

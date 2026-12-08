@@ -23,7 +23,8 @@
 /* =====================================================================
    PURSUING THE NEXT FRONTIER: Toledo Athletics
    Photo-led editorial layout. Navy + gold brand, real 2026 Rocket photos,
-   Big Shoulders Display (headlines) + Public Sans (text).
+   Big Shoulders Display (headlines) + Barlow Condensed Italic (priority
+   headers) + Public Sans (text).
    SIDEARM feature page CSS. Every rule is scoped to #pnf so the page
    cannot leak into, or be broken by, the SIDEARM site styles.
    CSS only: no JavaScript.
@@ -116,7 +117,6 @@
   margin: 0 auto;
   padding: 0 var(--pnf-gutter);
 }
-#pnf .pnf-wrap--mid { max-width: 1080px; }
 #pnf .pnf-wrap--narrow { max-width: 860px; }
 #pnf .pnf-section { padding: clamp(64px, 9vw, 128px) 0; }
 
@@ -169,10 +169,9 @@
 #pnf .pnf-btn--ghost:hover { background: var(--pnf-white); color: var(--pnf-navy); border-color: var(--pnf-white); }
 #pnf .pnf-btn--navy { background: var(--pnf-navy); color: var(--pnf-white); }
 #pnf .pnf-btn--navy:hover { background: var(--pnf-gold); color: var(--pnf-navy); }
-#pnf .pnf-btn--block { display: flex; width: 100%; }
 
 /* =====================================================================
-   NAVIGATION (sticky; native <details> menu below 1100px)
+   NAVIGATION (sticky; native <details> menu below 1180px)
    ===================================================================== */
 #pnf .pnf-nav {
   position: sticky;
@@ -185,7 +184,7 @@
 #pnf .pnf-nav__bar {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
   max-width: 1280px;
   height: var(--pnf-nav-h);
   margin: 0 auto;
@@ -210,14 +209,14 @@
 #pnf .pnf-nav__links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   margin-left: auto;
 }
 #pnf .pnf-nav__links a {
   display: block;
-  padding: 8px 12px;
+  padding: 8px 10px;
   border-radius: 6px;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--pnf-navy);
   white-space: nowrap;
@@ -271,13 +270,13 @@
 #pnf .pnf-nav__menu li a:hover { background: var(--pnf-paper); }
 
 /* =====================================================================
-   HERO: shared cover styles (layout is the sports poster below)
+   HERO: sports poster (vertical title, gold-framed photo, shield tab)
    ===================================================================== */
 #pnf .pnf-cover { background: var(--pnf-navy-deep); color: var(--pnf-white); }
 #pnf .pnf-cover__photo { position: relative; overflow: hidden; }
 #pnf .pnf-cover__photo img {
   width: 100%;
-  height: clamp(320px, 52vw, 640px);
+  height: clamp(340px, 44vw, 580px);
   max-width: none;
   object-fit: cover;
   object-position: 55% 22%;
@@ -289,7 +288,7 @@
 }
 #pnf .pnf-cover__photo figcaption {
   position: absolute;
-  right: var(--pnf-gutter);
+  right: 12px;
   bottom: 12px;
   margin: 0;
   padding: 3px 8px;
@@ -300,28 +299,24 @@
 #pnf .pnf-cover__title {
   font-family: var(--pnf-display-font);
   font-weight: 900;
-  font-size: clamp(52px, 7.2vw, 112px);
-  line-height: .86;
+  font-size: clamp(46px, 5.2vw, 84px);
+  line-height: .88;
   letter-spacing: -.01em;
   text-transform: uppercase;
   text-wrap: balance;
 }
-#pnf .pnf-cover__lede { max-width: 42ch; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; color: var(--pnf-on-dark); }
-#pnf .pnf-cover__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 24px; }
+#pnf .pnf-cover__lede { max-width: 52ch; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; color: var(--pnf-on-dark); }
+#pnf .pnf-cover__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
 #pnf .pnf-cover__link { padding-bottom: 2px; border-bottom: 2px solid var(--pnf-gold); font-weight: 700; color: var(--pnf-white); }
 #pnf .pnf-cover__link:hover { color: var(--pnf-gold); }
 
-/* ---------- HERO layout: sports poster (vertical title, gold-framed photo, shield tab) ----------
-   The inner wrappers (band, grid, mark) are flattened with display:contents
-   so the title, photo, shield and copy can sit on one poster grid. */
 #pnf .pnf-cover--poster {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-rows: auto auto;
   gap: 0 clamp(24px, 3.5vw, 56px);
-  padding: clamp(40px, 5vw, 72px) max(var(--pnf-gutter), calc(50vw - 640px + var(--pnf-gutter))) clamp(48px, 6vw, 88px);
-  background:
-    var(--pnf-navy-deep);
+  padding: clamp(40px, 5vw, 72px) max(var(--pnf-gutter), calc(50% - 640px + var(--pnf-gutter))) clamp(48px, 6vw, 88px);
+  background: var(--pnf-navy-deep);
 }
 #pnf .pnf-cover--poster .pnf-cover__band,
 #pnf .pnf-cover--poster .pnf-cover__grid,
@@ -330,11 +325,9 @@
   grid-column: 1;
   grid-row: 1 / 3;
   align-self: start;
-  height: clamp(320px, 42vw, 580px);
+  height: clamp(340px, 44vw, 580px);
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font-size: clamp(54px, 6.4vw, 94px);
-  line-height: .86;
   text-align: left;
 }
 #pnf .pnf-cover--poster .pnf-cover__photo {
@@ -345,10 +338,8 @@
   margin-right: 18px;
 }
 #pnf .pnf-cover--poster .pnf-cover__photo img {
-  height: clamp(320px, 42vw, 580px);
   box-shadow: 18px 18px 0 var(--pnf-gold);
 }
-#pnf .pnf-cover--poster .pnf-cover__photo figcaption { right: 12px; }
 #pnf .pnf-cover--poster .pnf-cover__shield {
   grid-column: 2;
   grid-row: 1;
@@ -371,7 +362,6 @@
   align-items: center;
   margin-top: clamp(40px, 4vw, 56px);
 }
-#pnf .pnf-cover--poster .pnf-cover__lede { max-width: 52ch; }
 #pnf .pnf-cover--poster .pnf-cover__actions { margin-top: 0; justify-content: flex-end; }
 @media (max-width: 960px) {
   #pnf .pnf-cover--poster { grid-template-columns: 1fr; }
@@ -439,7 +429,7 @@
 #pnf .pnf-season__side--b { grid-column: 9 / -1; grid-row: 3; }
 
 /* =====================================================================
-   WHY NOW (two-column editorial)
+   THE MOMENT (two-column editorial)
    ===================================================================== */
 #pnf .pnf-why { background: var(--pnf-paper); }
 #pnf .pnf-why__grid {
@@ -503,19 +493,19 @@
 #pnf .pnf-quote__credit { position: absolute; right: var(--pnf-gutter); bottom: 12px; color: rgba(255,255,255,.65); }
 
 /* =====================================================================
-   TWO FUNDS (centered intro + split photo doors)
+   THREE PRIORITIES (centered intro + 3-column split photo doors)
    ===================================================================== */
 #pnf .pnf-funds { padding-top: clamp(64px, 9vw, 120px); background: var(--pnf-white); }
 #pnf .pnf-funds__intro { max-width: 860px; margin-bottom: clamp(36px, 5vw, 56px); text-align: center; }
 #pnf .pnf-funds__intro p { max-width: 60ch; margin: 18px auto 0; font-size: 18px; }
-#pnf .pnf-funds__split { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+#pnf .pnf-funds__split { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
 #pnf .pnf-door {
   position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  min-height: clamp(460px, 48vw, 640px);
-  padding: clamp(28px, 4vw, 56px);
+  min-height: clamp(440px, 42vw, 580px);
+  padding: clamp(24px, 3vw, 44px);
   color: var(--pnf-white);
   text-align: center;
   overflow: hidden;
@@ -536,46 +526,46 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(0deg, rgba(7,24,48,.96) 0%, rgba(7,24,48,.78) 42%, rgba(7,24,48,.2) 100%);
+  background: linear-gradient(0deg, rgba(7,24,48,.96) 0%, rgba(7,24,48,.8) 46%, rgba(7,24,48,.22) 100%);
 }
 #pnf .pnf-door:hover img { transform: scale(1.03); }
-#pnf .pnf-door__body { display: flex; flex-direction: column; align-items: center; max-width: 520px; }
-#pnf .pnf-door__tag { font-size: 15px; font-weight: 600; color: var(--pnf-gold); }
+#pnf .pnf-door__body { display: flex; flex-direction: column; align-items: center; max-width: 400px; }
+#pnf .pnf-door__tag { font-size: 14.5px; font-weight: 700; color: var(--pnf-gold); }
 #pnf .pnf-door__name {
   margin-top: 8px;
   font-family: var(--pnf-display-font);
   font-weight: 900;
-  font-size: clamp(34px, 3.6vw, 52px);
+  font-size: clamp(30px, 2.8vw, 44px);
   line-height: .98;
   text-wrap: balance;
 }
-#pnf .pnf-door__desc { margin-top: 14px; font-size: 17px; color: var(--pnf-on-dark); }
+#pnf .pnf-door__desc { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--pnf-on-dark); }
 #pnf .pnf-door__cta {
-  margin-top: 22px;
+  margin-top: 20px;
   padding-bottom: 3px;
   border-bottom: 3px solid var(--pnf-gold);
   font-weight: 700;
 }
 
 /* =====================================================================
-   FUND SECTIONS (shared)
+   PRIORITY SECTIONS (shared)
    ===================================================================== */
-#pnf .pnf-fund-head { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+#pnf .pnf-fund-head { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
 #pnf .pnf-fund-head__logo { width: 120px; flex: none; }
-#pnf .pnf-fund-head__name { font-size: 16px; font-weight: 700; color: var(--pnf-gold); }
-#pnf .pnf-logo-slot {
-  display: grid;
-  place-items: center;
-  width: 92px;
-  height: 92px;
-  flex: none;
-  border: 2px dashed rgba(255,207,2,.6);
-  border-radius: 50%;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.25;
-  text-align: center;
-  color: var(--pnf-on-dark);
+#pnf .pnf-monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  background: var(--pnf-navy);
+  border-bottom: 4px solid var(--pnf-gold);
+  border-radius: 6px;
+  font-family: var(--pnf-display-font);
+  font-weight: 900;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: .04em;
+  color: var(--pnf-gold);
 }
 #pnf .pnf-statement {
   display: grid;
@@ -587,8 +577,9 @@
   border-left: 5px solid var(--pnf-gold);
 }
 #pnf .pnf-statement__text { max-width: 72ch; font-size: 18px; line-height: 1.65; }
+#pnf .pnf-statement--light { background: var(--pnf-paper); padding: 28px 32px; border-radius: 0 10px 10px 0; }
 
-/* ---------- Fund banners: make the hand-off between the two funds unmistakable ---------- */
+/* ---------- Priority banners ---------- */
 #pnf .pnf-fund.pnf-section { padding-top: 0; }
 #pnf .pnf-fundbar { padding: clamp(22px, 3vw, 34px) 0; }
 #pnf .pnf-fundbar + .pnf-wrap { margin-top: clamp(56px, 7vw, 96px); }
@@ -612,15 +603,15 @@
   font-size: clamp(28px, 3.2vw, 44px);
   line-height: 1;
 }
-#pnf .pnf-fundbar__who { max-width: 22ch; font-size: 15px; font-weight: 600; text-align: right; }
+#pnf .pnf-fundbar__who { max-width: 24ch; font-size: 15px; font-weight: 600; text-align: right; }
 #pnf .pnf-fundbar--rcif { background: var(--pnf-navy); color: var(--pnf-white); }
 #pnf .pnf-fundbar--rcif .pnf-fundbar__name { color: var(--pnf-gold); }
 #pnf .pnf-fundbar--saef { background: var(--pnf-gold); color: var(--pnf-navy); }
+#pnf .pnf-fundbar--capital { background: var(--pnf-navy-2); color: var(--pnf-white); border-bottom: 4px solid var(--pnf-gold); }
+#pnf .pnf-fundbar--capital .pnf-fundbar__name { color: var(--pnf-gold); }
 
-/* ---------- RCIF: "Recruit. Retain. Win." editorial rows (no cards) ---------- */
+/* ---------- RCIF: "Recruit. Retain. Win." editorial rows ---------- */
 #pnf .pnf-rcif { background: var(--pnf-paper); color: var(--pnf-text); }
-#pnf .pnf-rcif .pnf-fund-head__name { color: var(--pnf-navy); }
-#pnf .pnf-rcif .pnf-logo-slot { border-color: var(--pnf-gold-dk); color: var(--pnf-muted); }
 #pnf .pnf-rcif .pnf-statement__text { color: var(--pnf-navy); }
 #pnf .pnf-rcif__head {
   display: grid;
@@ -666,13 +657,11 @@
 #pnf .pnf-play__media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 #pnf .pnf-play__media figcaption { margin-top: 8px; }
 
-/* row 2 mirrors: photo left, verb + text pushed right */
 #pnf .pnf-play--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 #pnf .pnf-play--flip .pnf-play__media { grid-column: 1; grid-row: 1; }
 #pnf .pnf-play--flip .pnf-play__text { grid-column: 2; grid-row: 1; justify-self: end; }
 #pnf .pnf-play--flip .pnf-play__verb { text-align: right; margin-right: -0.02em; }
 
-/* row 3: the one gold moment + the four programs */
 #pnf .pnf-play--win .pnf-play__verb {
   display: inline-block;
   padding-bottom: 6px;
@@ -680,7 +669,7 @@
 }
 #pnf .pnf-play__sports { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 #pnf .pnf-play__sports img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-#pnf .pnf-play__sports li:nth-child(1) img { object-position: 60% center; }
+#pnf .pnf-play__sports li:nth-child(1) img { object-position: 50% 25%; }
 #pnf .pnf-play__sports li:nth-child(2) img { object-position: 62% center; }
 #pnf .pnf-play__sports li:nth-child(3) img { object-position: 55% center; }
 #pnf .pnf-play__sports figcaption { margin-top: 6px; }
@@ -693,8 +682,9 @@
   color: var(--pnf-navy);
 }
 
-/* ---------- SAEF (light; photo left, heading right-aligned) ---------- */
+/* ---------- SAEF & CAPITAL ---------- */
 #pnf .pnf-saef { background: var(--pnf-white); }
+#pnf .pnf-capital { background: var(--pnf-white); }
 #pnf .pnf-saef__grid {
   display: grid;
   grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
@@ -715,104 +705,22 @@
   text-wrap: balance;
 }
 #pnf .pnf-saef__head .pnf-lede { margin-left: auto; text-align: left; max-width: 46ch; }
-#pnf .pnf-statement--light { background: var(--pnf-paper); padding: 28px 32px; border-radius: 0 10px 10px 0; }
 
 /* =====================================================================
-   PRIORITY COLUMNS (shaded side-by-side columns; RCIF 3-up, SAEF 3 + 2)
+   PRIORITY PANELS (full-width safe inside SIDEARM)
    ===================================================================== */
 #pnf .pnf-display .pnf-hl { color: var(--pnf-gold); }
-#pnf .pnf-cols {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  margin-top: clamp(40px, 5vw, 64px);
-  border-top: 4px solid var(--pnf-gold);
-}
-#pnf .pnf-cols--3 .pnf-col { grid-column: span 2; }
-#pnf .pnf-cols--5 .pnf-col:nth-child(-n+3) { grid-column: span 2; }
-#pnf .pnf-cols--5 .pnf-col:nth-child(n+4) { grid-column: span 3; }
-#pnf .pnf-col {
-  padding: clamp(28px, 3vw, 40px) clamp(22px, 2.4vw, 34px) clamp(32px, 3.4vw, 44px);
-  background: rgba(255,255,255,.045);
-  color: var(--pnf-on-dark);
-  font-size: 16px;
-  line-height: 1.55;
-}
-#pnf .pnf-col:nth-child(even) { background: rgba(0,0,0,.24); }
-#pnf .pnf-col__title {
-  position: relative;
-  padding-left: 22px;
-  margin-bottom: 18px;
-  font-family: var(--pnf-display-font);
-  font-weight: 900;
-  font-size: clamp(26px, 2.4vw, 32px);
-  line-height: 1;
-  text-transform: uppercase;
-  color: var(--pnf-gold);
-  text-wrap: balance;
-}
-#pnf .pnf-col__title::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: .12em;
-  border-left: 11px solid var(--pnf-white);
-  border-top: 9px solid transparent;
-  border-bottom: 9px solid transparent;
-}
-#pnf .pnf-col > p + p { margin-top: 12px; }
-#pnf .pnf-col > .pnf-col__lead { font-weight: 700; color: var(--pnf-white); }
-#pnf .pnf-col > .pnf-col__label {
-  margin-top: 22px;
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--pnf-gold);
-}
-#pnf .pnf-col > .pnf-col__funds { margin-top: 4px; color: var(--pnf-white); }
-
-/* SAEF: contained navy panel on the white section */
 #pnf .pnf-panel {
+  width: 100%;
   margin-top: clamp(48px, 6vw, 80px);
-  padding: clamp(40px, 5vw, 72px) clamp(16px, 3vw, 40px) clamp(16px, 3vw, 40px);
-  background: var(--pnf-navy);
-  border-radius: 12px;
-  text-align: center;
-}
-#pnf .pnf-panel__kicker { font-size: 16px; font-weight: 700; color: var(--pnf-gold); }
-#pnf .pnf-panel .pnf-display { margin-top: 8px; color: var(--pnf-white); }
-#pnf .pnf-panel__sub { max-width: 60ch; margin: 18px auto 0; font-size: 18px; color: var(--pnf-on-dark); }
-#pnf .pnf-panel .pnf-cols { text-align: left; }
-
-/* ---------- Priority sections: closer to the Baylor "Where your gift goes" look ---------- */
-#pnf .pnf-panel .pnf-display,
-#pnf .pnf-col__title {
-  font-family: var(--pnf-italic-font);
-  font-style: italic;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: -.005em;
-}
-#pnf .pnf-panel .pnf-display { font-size: clamp(42px, 6vw, 84px); line-height: .92; }
-#pnf .pnf-col__title { font-size: clamp(27px, 2.5vw, 34px); line-height: .95; }
-#pnf .pnf-col__title::before { top: .18em; }
-#pnf .pnf-cols { border-top: 0; }
-#pnf .pnf-col {
-  background: linear-gradient(180deg, rgba(255,255,255,.075) 0%, rgba(255,255,255,.02) 100%);
-}
-#pnf .pnf-col:nth-child(even) {
-  background: linear-gradient(180deg, rgba(0,0,0,.34) 0%, rgba(0,0,0,.16) 100%);
-}
-/* full-bleed panel, content kept on the page grid */
-#pnf .pnf-panel {
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  padding: clamp(56px, 7vw, 96px) max(var(--pnf-gutter), calc(50vw - 640px + var(--pnf-gutter))) clamp(56px, 7vw, 96px);
-  border-radius: 0;
+  padding: clamp(56px, 7vw, 96px) 0;
   background:
     radial-gradient(ellipse at 30% 0%, rgba(19,50,91,.9) 0%, rgba(19,50,91,0) 60%),
     linear-gradient(180deg, var(--pnf-navy) 0%, var(--pnf-navy-deep) 100%);
   text-align: left;
+}
+#pnf .pnf-panel--capital {
+  margin-top: 0;
 }
 #pnf .pnf-panel__kicker {
   position: relative;
@@ -834,12 +742,86 @@
   border-top: 11px solid transparent;
   border-bottom: 11px solid transparent;
 }
-#pnf .pnf-panel .pnf-display { margin-top: 18px; }
-#pnf .pnf-panel__sub { margin: 22px auto 0; text-align: center; }
-#pnf .pnf-saef .pnf-statement--light { margin-top: clamp(48px, 6vw, 72px); }
+#pnf .pnf-panel .pnf-display {
+  margin-top: 18px;
+  font-family: var(--pnf-italic-font);
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(42px, 6vw, 84px);
+  line-height: .92;
+  letter-spacing: -.005em;
+  text-transform: uppercase;
+  color: var(--pnf-white);
+}
+#pnf .pnf-panel__sub {
+  max-width: 66ch;
+  margin: 20px 0 0;
+  font-size: 18px;
+  color: var(--pnf-on-dark);
+}
+#pnf .pnf-cols {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+  margin-top: clamp(36px, 4.5vw, 56px);
+  text-align: left;
+}
+#pnf .pnf-cols--3 .pnf-col { grid-column: span 2; }
+#pnf .pnf-cols--5 .pnf-col:nth-child(-n+3) { grid-column: span 2; }
+#pnf .pnf-cols--5 .pnf-col:nth-child(n+4) { grid-column: span 3; }
+
+#pnf .pnf-col {
+  padding: clamp(28px, 3vw, 40px) clamp(22px, 2.4vw, 34px) clamp(32px, 3.4vw, 44px);
+  background: linear-gradient(180deg, rgba(255,255,255,.075) 0%, rgba(255,255,255,.02) 100%);
+  color: var(--pnf-on-dark);
+  font-size: 16px;
+  line-height: 1.55;
+}
+/* Consistent shading across rows (avoid row-mismatch on 3+2) */
+#pnf .pnf-cols--3 .pnf-col:nth-child(2),
+#pnf .pnf-cols--5 .pnf-col:nth-child(2),
+#pnf .pnf-cols--5 .pnf-col:nth-child(5) {
+  background: linear-gradient(180deg, rgba(0,0,0,.32) 0%, rgba(0,0,0,.14) 100%);
+}
+#pnf .pnf-col__title {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 16px;
+  font-family: var(--pnf-italic-font);
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(27px, 2.5vw, 34px);
+  line-height: .95;
+  letter-spacing: -.005em;
+  text-transform: uppercase;
+  color: var(--pnf-gold);
+  text-wrap: balance;
+}
+#pnf .pnf-col__title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .18em;
+  border-left: 11px solid var(--pnf-white);
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+}
+#pnf .pnf-col > p + p { margin-top: 12px; }
+#pnf .pnf-col > .pnf-col__lead { font-weight: 700; color: var(--pnf-white); }
+#pnf .pnf-col > .pnf-col__label {
+  margin-top: 22px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--pnf-gold);
+}
+#pnf .pnf-col > .pnf-col__funds { margin-top: 4px; color: var(--pnf-white); }
+#pnf .pnf-saef .pnf-statement--light,
+#pnf .pnf-capital .pnf-statement--light { margin-top: clamp(44px, 5vw, 68px); }
 
 /* =====================================================================
-   COMPARE (real table; centered)
+   COMPARE (3-column table; centered)
    ===================================================================== */
 #pnf .pnf-compare { background: var(--pnf-paper); }
 #pnf .pnf-compare .pnf-display { text-align: center; margin-bottom: clamp(32px, 4vw, 52px); }
@@ -853,19 +835,20 @@
   box-shadow: 0 1px 0 var(--pnf-line);
 }
 #pnf .pnf-table th,
-#pnf .pnf-table td { padding: 20px 24px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--pnf-line); }
+#pnf .pnf-table td { padding: 20px 22px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--pnf-line); }
 #pnf .pnf-table thead th {
+  width: 28%;
   background: var(--pnf-navy);
   color: var(--pnf-white);
   font-family: var(--pnf-display-font);
   font-weight: 800;
-  font-size: 26px;
+  font-size: 24px;
   line-height: 1.05;
 }
-#pnf .pnf-table thead td { background: var(--pnf-navy); }
-#pnf .pnf-table tbody th { width: 18%; font-weight: 700; color: var(--pnf-navy); }
+#pnf .pnf-table thead td { width: 16%; background: var(--pnf-navy); }
+#pnf .pnf-table tbody th { width: 16%; font-weight: 700; color: var(--pnf-navy); }
 #pnf .pnf-table tr:last-child > * { border-bottom: 0; }
-#pnf .pnf-table__actions td { padding-top: 24px; padding-bottom: 26px; }
+#pnf .pnf-table__actions td { padding-top: 22px; padding-bottom: 24px; }
 
 /* =====================================================================
    PROMISE STRIP
@@ -908,10 +891,18 @@
 }
 #pnf .pnf-society__stats dt { margin-top: 4px; font-size: 15px; }
 #pnf .pnf-society__pledge { text-align: right; }
+#pnf .pnf-society__kicker {
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--pnf-on-dark);
+}
 #pnf .pnf-society__amount {
   font-family: var(--pnf-display-font);
   font-weight: 900;
-  font-size: clamp(84px, 11vw, 160px);
+  font-size: clamp(84px, 11vw, 156px);
   line-height: .85;
   color: var(--pnf-gold);
 }
@@ -920,7 +911,7 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
-  margin-top: 26px;
+  margin-top: 24px;
   text-align: left;
 }
 #pnf .pnf-pledge li {
@@ -1144,6 +1135,7 @@
   #pnf .pnf-saef__head { order: -1; }
   #pnf .pnf-society__pledge { text-align: left; }
   #pnf .pnf-funds__split { grid-template-columns: 1fr; }
+  #pnf .pnf-cols--3 .pnf-col { grid-column: 1 / -1; }
   #pnf .pnf-cols--5 .pnf-col:nth-child(n) { grid-column: span 3; }
   #pnf .pnf-cols--5 .pnf-col:last-child { grid-column: 1 / -1; }
   #pnf .pnf-foot__brandrow { grid-template-columns: 1fr; justify-items: center; text-align: center; }
@@ -1160,7 +1152,7 @@
   #pnf .pnf-season__facts { grid-template-columns: 1fr; gap: 20px; }
   #pnf .pnf-season__side--a,
   #pnf .pnf-season__side--b { grid-column: 1 / -1; }
-    #pnf .pnf-statement { grid-template-columns: 1fr; padding-left: 20px; }
+  #pnf .pnf-statement { grid-template-columns: 1fr; padding-left: 20px; }
   #pnf .pnf-statement--light { padding: 24px 20px; }
   #pnf .pnf-promise__grid { grid-template-columns: 1fr; }
   #pnf .pnf-foot__cols { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
@@ -1176,7 +1168,7 @@
   #pnf .pnf-ways__list a { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; }
   #pnf .pnf-btns .pnf-btn { flex: 1 1 100%; }
   #pnf .pnf-quote { min-height: 0; }
-  /* compare table stacks into two cards */
+  /* compare table stacks into cards */
   #pnf .pnf-table, #pnf .pnf-table tbody, #pnf .pnf-table tr, #pnf .pnf-table th, #pnf .pnf-table td { display: block; width: 100%; }
   #pnf .pnf-table thead { display: none; }
   #pnf .pnf-table tbody th { width: 100%; padding: 16px 20px 4px; border-bottom: 0; background: var(--pnf-navy); color: var(--pnf-white); }
@@ -1211,7 +1203,7 @@ html, body { overflow-x: clip; }
   Do NOT edit index.html directly; run `python3 scripts/build.py` after changing this file.
 
   Search this file for:
-    TODO: link   -> fund-specific giving URLs still needed (buttons point to the contact card until the forms exist)
+    TODO: link   -> priority-specific giving URLs still needed (buttons point to the contact card until the forms exist)
     COPY: review -> copy written for review by Athletic Development
     PHOTO:       -> photo notes (credits + permission; see images/photos/CREDITS.md)
 -->
@@ -1226,9 +1218,10 @@ html, body { overflow-x: clip; }
       </a>
       <ul class="pnf-nav__links">
         <li><a href="#pnf-season">This season</a></li>
-        <li><a href="#pnf-why">Why now</a></li>
-        <li><a href="#pnf-rcif">Championship Fund</a></li>
-        <li><a href="#pnf-saef">Excellence Fund</a></li>
+        <li><a href="#pnf-why">The moment</a></li>
+        <li><a href="#pnf-rcif">Championship</a></li>
+        <li><a href="#pnf-saef">Excellence</a></li>
+        <li><a href="#pnf-capital">Capital Projects</a></li>
         <li><a href="#pnf-society">1923 Society</a></li>
         <li><a href="#pnf-faq">FAQ</a></li>
       </ul>
@@ -1237,10 +1230,11 @@ html, body { overflow-x: clip; }
         <summary>Menu</summary>
         <ul>
           <li><a href="#pnf-season">This season</a></li>
-          <li><a href="#pnf-why">Why now</a></li>
-          <li><a href="#pnf-funds">The two funds</a></li>
-          <li><a href="#pnf-rcif">Championship Fund</a></li>
-          <li><a href="#pnf-saef">Excellence Fund</a></li>
+          <li><a href="#pnf-why">The moment</a></li>
+          <li><a href="#pnf-funds">Three priorities</a></li>
+          <li><a href="#pnf-rcif">Championship Investment Fund</a></li>
+          <li><a href="#pnf-saef">Student-Athlete Excellence Fund</a></li>
+          <li><a href="#pnf-capital">Capital Projects</a></li>
           <li><a href="#pnf-society">1923 Society</a></li>
           <li><a href="#pnf-give">Ways to give</a></li>
           <li><a href="#pnf-faq">FAQ</a></li>
@@ -1251,7 +1245,6 @@ html, body { overflow-x: clip; }
   </nav>
 
   <!-- ============ HERO: sports poster (vertical title, gold-framed photo, shield tab) ============ -->
-  <!-- COPY: review — hero lede shortened from the previous version -->
   <header id="pnf-top" class="pnf-cover pnf-cover--poster" aria-labelledby="pnf-hero-title">
     <figure class="pnf-cover__photo">
       <img src="images/photos/hero-football-ohio.webp" width="2000" height="1125" alt="Toledo football players celebrate together on the field after a play at Ohio" fetchpriority="high">
@@ -1264,10 +1257,10 @@ html, body { overflow-x: clip; }
           <h1 id="pnf-hero-title" class="pnf-cover__title">Pursuing the Next Frontier</h1>
         </div>
         <div class="pnf-cover__side">
-          <p class="pnf-cover__lede">College athletics has changed more in the last two years than in the last fifty. Toledo is not waiting to see what comes next&nbsp;&mdash; we are building it.</p>
+          <p class="pnf-cover__lede">There&rsquo;s not a better time to be a college student-athlete. Toledo is investing in the people, resources, and facilities to match the moment.</p>
           <div class="pnf-cover__actions">
             <a class="pnf-btn pnf-btn--gold" href="#pnf-give">Make a gift</a>
-            <a class="pnf-cover__link" href="#pnf-funds">Compare the two funds</a>
+            <a class="pnf-cover__link" href="#pnf-funds">Explore giving priorities</a>
           </div>
         </div>
       </div>
@@ -1283,7 +1276,7 @@ html, body { overflow-x: clip; }
         <figcaption>Volleyball clinches its first-ever MAC regular-season title at Central Michigan, Nov. 13. <span class="pnf-credit">Photo: Addison Glasscock/Central Michigan Athletics</span></figcaption>
       </figure>
       <div class="pnf-season__head">
-        <h2 id="pnf-season-title" class="pnf-display">The next frontier isn&rsquo;t a slogan. It&rsquo;s this season.</h2>
+        <h2 id="pnf-season-title" class="pnf-display">Momentum you can see this season.</h2>
         <ul class="pnf-season__facts">
           <li><strong>First</strong> MAC regular-season championship in program history for Rocket volleyball</li>
           <li><strong>4,294</strong> fans, a record crowd, for the regular-season finale against Bowling Green</li>
@@ -1301,54 +1294,52 @@ html, body { overflow-x: clip; }
     </div>
   </section>
 
-  <!-- ============ WHY NOW ============ -->
-  <!-- COPY: review -->
+  <!-- ============ THE MOMENT (WHY NOW) ============ -->
   <section id="pnf-why" class="pnf-why pnf-section" aria-labelledby="pnf-why-title">
     <div class="pnf-wrap pnf-why__grid">
-      <h2 id="pnf-why-title" class="pnf-display">A new era calls for a Rocket response.</h2>
+      <h2 id="pnf-why-title" class="pnf-display">Built for this moment.</h2>
       <div class="pnf-why__points">
         <div>
-          <h3>The landscape changed</h3>
-          <p>Revenue sharing, roster limits and an open transfer market have rewritten the rules of college athletics. Programs now compete for talent every single year&nbsp;&mdash; not just on signing day.</p>
+          <h3>Championship momentum</h3>
+          <p>Toledo student-athletes are raising the bar across the Mid-American Conference with conference titles, record home crowds, and postseason runs. Your support fuels the recruiting, retention, and preparation that keep Rockets competing at the top.</p>
         </div>
         <div>
-          <h3>Standing still is falling behind</h3>
-          <p>The schools that invest now will define the next decade. Operating budgets alone cannot keep pace; donor investment is what separates programs that react from programs that lead.</p>
+          <h3>Investing in every Rocket</h3>
+          <p>Great athletics programs support the whole person. Dedicated donor investment strengthens scholarships, academic advising, nutrition, mental wellness, and modern facilities so every Rocket thrives in competition, in the classroom, and in life.</p>
         </div>
         <div>
-          <h3>Toledo intends to lead</h3>
-          <p>Two new restricted funds give Rocket Nation a direct, transparent way to invest in the people who win championships&nbsp;&mdash; and in the experience that makes them champions for life.</p>
+          <h3>Direct, transparent impact</h3>
+          <p>Three focused giving priorities give Rocket Nation a clear way to invest above and beyond Toledo Athletics' annual operating budget, directing every dollar to the people and places that matter most.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- AD quote, centered over a photo -->
+  <!-- AD quote, centered over a photo (approved by Tom Moreland) -->
   <figure class="pnf-quote">
     <img class="pnf-quote__img" src="images/photos/volleyball-record-crowd.webp" width="1319" height="742" alt="" loading="lazy">
     <div class="pnf-quote__inner">
       <blockquote>
         <p>&ldquo;Championship programs are built by investing in people. This is our moment to make sure every Rocket has what they need to compete at the highest level.&rdquo;</p>
       </blockquote>
-      <!-- COPY: review — confirm quote wording and title with Tom Moreland -->
       <figcaption><strong>Tom Moreland</strong>, Vice President &amp; Director of Athletics</figcaption>
     </div>
     <p class="pnf-credit pnf-quote__credit">Photo: Bree Bee</p>
   </figure>
 
-  <!-- ============ TWO FUNDS ============ -->
+  <!-- ============ THREE PRIORITIES OVERVIEW ============ -->
   <section id="pnf-funds" class="pnf-funds" aria-labelledby="pnf-funds-title">
     <div class="pnf-wrap pnf-funds__intro">
-      <h2 id="pnf-funds-title" class="pnf-display">Two funds. One frontier.</h2>
-      <p>Every gift to Pursuing the Next Frontier is directed to one of two restricted funds&nbsp;&mdash; resources above and beyond Toledo Athletics' annual operating budget.</p>
+      <h2 id="pnf-funds-title" class="pnf-display">Three priorities. One frontier.</h2>
+      <p>Every gift to Pursuing the Next Frontier supports one of three giving priorities, providing resources above and beyond Toledo Athletics' annual operating budget.</p>
     </div>
     <div class="pnf-funds__split">
       <a class="pnf-door" href="#pnf-rcif">
-        <img src="images/photos/football-battle-of-i75.webp" width="1600" height="900" alt="" loading="lazy">
+        <img src="images/photos/football-glass-bowl-td.webp" width="1920" height="1080" alt="" loading="lazy">
         <span class="pnf-door__body">
           <span class="pnf-door__tag">Four flagship programs</span>
           <span class="pnf-door__name">Rocket Championship Investment Fund</span>
-          <span class="pnf-door__desc">Recruit, retain and win in Toledo's flagship programs: Football, Men's Basketball, Women's Basketball and Volleyball.</span>
+          <span class="pnf-door__desc">Recruit, retain, and win in Football, Men's Basketball, Women's Basketball, and Volleyball.</span>
           <span class="pnf-door__cta">See the three priorities</span>
         </span>
       </a>
@@ -1357,8 +1348,18 @@ html, body { overflow-x: clip; }
         <span class="pnf-door__body">
           <span class="pnf-door__tag">Every Rocket student-athlete</span>
           <span class="pnf-door__name">Rocket Student-Athlete Excellence Fund</span>
-          <span class="pnf-door__desc">Scholarships, academics, wellness and performance resources that strengthen the experience of every Rocket student-athlete.</span>
+          <span class="pnf-door__desc">Scholarships, academics, wellness, and performance resources for every Rocket student-athlete.</span>
           <span class="pnf-door__cta">See the five priorities</span>
+        </span>
+      </a>
+      <a class="pnf-door" href="#pnf-capital">
+        <!-- PHOTO: placeholder reuse of the record-crowd photo (also used by the quote and the RCIF volleyball tile). Swap for a facility / Champions Complex photo when Athletics supplies one. -->
+        <img src="images/photos/volleyball-record-crowd.webp" width="1319" height="742" alt="" loading="lazy">
+        <span class="pnf-door__body">
+          <span class="pnf-door__tag">Facilities &amp; gameday spaces</span>
+          <span class="pnf-door__name">Capital Projects</span>
+          <span class="pnf-door__desc">Modern training venues, facility upgrades, and gameday spaces where Rockets compete and Rocket Nation gathers.</span>
+          <span class="pnf-door__cta">See capital priorities</span>
         </span>
       </a>
     </div>
@@ -1368,22 +1369,21 @@ html, body { overflow-x: clip; }
   <section id="pnf-rcif" class="pnf-rcif pnf-section pnf-fund" aria-labelledby="pnf-rcif-title">
     <div class="pnf-fundbar pnf-fundbar--rcif">
       <div class="pnf-wrap pnf-fundbar__row">
-        <p class="pnf-fundbar__n">Fund 1 of 2</p>
+        <p class="pnf-fundbar__n">Priority 1 of 3</p>
         <p class="pnf-fundbar__name">Rocket Championship Investment Fund</p>
-        <p class="pnf-fundbar__who">For Football, Men's Basketball, Women's Basketball and Volleyball</p>
+        <p class="pnf-fundbar__who">For Football, Men's Basketball, Women's Basketball, and Volleyball</p>
       </div>
     </div>
     <div class="pnf-wrap">
       <div class="pnf-rcif__head">
         <div class="pnf-fund-head">
-          <!-- RCIF LOGO (pending): replace this div with <img class="pnf-fund-head__logo" src="images/logos/rcif.png" alt="Rocket Championship Investment Fund"> -->
-          <div class="pnf-logo-slot" aria-hidden="true">RCIF logo<br>coming soon</div>
+          <!-- RCIF LOGO (pending): replace this span with <img class="pnf-fund-head__logo" src="images/logos/rcif.png" alt="Rocket Championship Investment Fund"> -->
+          <span class="pnf-monogram" aria-hidden="true">RCIF</span>
         </div>
         <h2 id="pnf-rcif-title" class="pnf-display">Three priorities, one championship standard.</h2>
-        <p class="pnf-lede">The RCIF provides dedicated, restricted resources for the recruitment, retention and continued success of student-athletes in Toledo's highest-profile programs&nbsp;&mdash; positioning the Rockets to compete for championships in an increasingly dynamic collegiate athletics environment.</p>
+        <p class="pnf-lede">The RCIF provides dedicated, restricted resources for the recruitment, retention, and continued success of student-athletes in Toledo's highest-profile programs, positioning the Rockets to compete for championships at the highest level of collegiate athletics.</p>
       </div>
 
-      <!-- COPY: review — "Recruit. Retain. Win." are display words added for the design -->
       <ol class="pnf-plays">
         <li class="pnf-play">
           <div class="pnf-play__text">
@@ -1391,7 +1391,7 @@ html, body { overflow-x: clip; }
             <h3 class="pnf-play__title">Recruitment &amp; Talent Acquisition</h3>
             <p class="pnf-play__lead">Championship rosters start with championship talent.</p>
             <p>Providing the resources necessary to attract talented student-athletes who can make an immediate impact.</p>
-            <p class="pnf-play__funds"><strong>What it funds:</strong> strategic recruiting initiatives, talent acquisition opportunities, competitive enrollment support, and program enhancement resources.</p>
+            <p class="pnf-play__funds"><strong>What your gift supports:</strong> strategic recruiting initiatives, talent acquisition opportunities, competitive enrollment support, and program enhancement resources.</p>
           </div>
           <figure class="pnf-play__media">
             <img src="images/photos/womens-basketball-carruthers.webp" width="1200" height="675" alt="Kendall Carruthers of Toledo women's basketball drives the ball up the court at Milwaukee" loading="lazy">
@@ -1404,7 +1404,7 @@ html, body { overflow-x: clip; }
             <h3 class="pnf-play__title">Student-Athlete Retention</h3>
             <p class="pnf-play__lead">Keep the Rockets who build winners.</p>
             <p>Helping Toledo retain the student-athletes who contribute to championship-caliber programs.</p>
-            <p class="pnf-play__funds"><strong>What it funds:</strong> roster retention initiatives, student-athlete investment opportunities, competitive program support, and annual recruiting and retention priorities.</p>
+            <p class="pnf-play__funds"><strong>What your gift supports:</strong> roster retention initiatives, student-athlete investment opportunities, competitive program support, and annual recruiting and retention priorities.</p>
           </div>
           <figure class="pnf-play__media">
             <img src="images/photos/volleyball-huddle.webp" width="1200" height="675" alt="Toledo volleyball players celebrate a point together" loading="lazy">
@@ -1417,13 +1417,13 @@ html, body { overflow-x: clip; }
             <h3 class="pnf-play__title">Program Excellence</h3>
             <p class="pnf-play__lead">Targeted investment where it moves the needle most.</p>
             <p>Providing targeted resources that strengthen the competitive advantage of Toledo's flagship programs.</p>
-            <p class="pnf-play__funds"><strong>Programs supported:</strong> Football, Men's Basketball, Women's Basketball and Volleyball.</p>
+            <p class="pnf-play__funds"><strong>Programs supported:</strong> Football, Men's Basketball, Women's Basketball, and Volleyball.</p>
           </div>
           <ul class="pnf-play__sports" aria-label="Programs supported by the RCIF">
             <li>
               <figure>
-                <img src="images/photos/football-battle-of-i75.webp" width="1600" height="900" alt="Toledo football defenders make a tackle against Bowling Green" loading="lazy">
-                <figcaption><strong>Football</strong> <span class="pnf-credit">Photo: Daniel Miller/University of Toledo</span></figcaption>
+                <img src="images/photos/football-glass-bowl-td.webp" width="1920" height="1080" alt="Toledo football player sprints toward the end zone under the lights at the Glass Bowl" loading="lazy">
+                <figcaption><strong>Football</strong> <span class="pnf-credit">Photo: Toledo Athletics</span></figcaption>
               </figure>
             </li>
             <li>
@@ -1440,8 +1440,8 @@ html, body { overflow-x: clip; }
             </li>
             <li>
               <figure>
-                <img src="images/photos/volleyball-mac-champions.webp" width="1600" height="900" alt="Toledo volleyball celebrates its MAC regular-season championship with the trophy" loading="lazy">
-                <figcaption><strong>Volleyball</strong> <span class="pnf-credit">Photo: Addison Glasscock/Central Michigan Athletics</span></figcaption>
+                <img src="images/photos/volleyball-record-crowd.webp" width="1319" height="742" alt="Toledo volleyball celebrates a point before a record home crowd at Savage Arena" loading="lazy">
+                <figcaption><strong>Volleyball</strong> <span class="pnf-credit">Photo: Bree Bee</span></figcaption>
               </figure>
             </li>
           </ul>
@@ -1449,7 +1449,7 @@ html, body { overflow-x: clip; }
       </ol>
 
       <div class="pnf-statement">
-        <p class="pnf-statement__text">Championship programs are built by investing in people. Every gift to the Rocket Championship Investment Fund provides restricted resources that help Toledo attract, develop, and retain outstanding student-athletes. Donors who invest in this fund are helping ensure that Football, Men's Basketball, Women's Basketball, and Volleyball have the resources necessary to compete at the highest level, pursue championships, and elevate Rocket Athletics to new heights.</p>
+        <p class="pnf-statement__text">Championship programs are built by investing in people. Every gift to the Rocket Championship Investment Fund provides restricted resources that help Toledo attract, develop, and retain outstanding student-athletes. Donors who invest here help ensure that Football, Men's Basketball, Women's Basketball, and Volleyball have the resources necessary to compete at the highest level, pursue championships, and elevate Rocket Athletics to new heights.</p>
         <!-- TODO: link — RCIF giving form -->
         <a class="pnf-btn pnf-btn--gold" href="#give-contact">Invest in the RCIF</a>
       </div>
@@ -1460,7 +1460,7 @@ html, body { overflow-x: clip; }
   <section id="pnf-saef" class="pnf-saef pnf-section pnf-fund" aria-labelledby="pnf-saef-title">
     <div class="pnf-fundbar pnf-fundbar--saef">
       <div class="pnf-wrap pnf-fundbar__row">
-        <p class="pnf-fundbar__n">Fund 2 of 2</p>
+        <p class="pnf-fundbar__n">Priority 2 of 3</p>
         <p class="pnf-fundbar__name">Rocket Student-Athlete Excellence Fund</p>
         <p class="pnf-fundbar__who">For every Rocket student-athlete</p>
       </div>
@@ -1468,59 +1468,60 @@ html, body { overflow-x: clip; }
     <div class="pnf-wrap pnf-saef__grid">
       <figure class="pnf-saef__photo">
         <img src="images/photos/rockets-ascend-mentoring.webp" width="1600" height="1066" alt="Toledo student-athletes and professional mentors gather outdoors at the Rockets Ascend event along the Maumee River" loading="lazy">
-        <!-- PHOTO: Rockets Ascend mentoring event, Oct. 20, 2026. Still wanted: academic advising/tutoring, training table, and strength/recovery photos (see images/README.md). -->
         <figcaption>Rockets Ascend pairs student-athletes with professional mentors, Oct. 20. <span class="pnf-credit">Photo: Ellen Holton</span></figcaption>
       </figure>
       <div class="pnf-saef__head">
-        <!-- COPY: review -->
-        <p class="pnf-saef__title">Every Rocket, in competition, in the classroom and in life.</p>
-        <p class="pnf-lede">Critical resources that enhance the student-athlete experience and strengthen Toledo Athletics' competitive position&nbsp;&mdash; allowing the Rockets to respond to emerging opportunities, address evolving needs, and make transformational investments in student-athlete success.</p>
+        <p class="pnf-saef__title">Every Rocket, in competition, in the classroom, and in life.</p>
+        <p class="pnf-lede">Critical resources that enhance the student-athlete experience and strengthen Toledo Athletics' competitive position, giving the Rockets the flexibility to address emerging needs and make transformational investments in student-athlete success.</p>
       </div>
     </div>
-    <div class="pnf-wrap">
-      <div class="pnf-panel">
+
+    <div class="pnf-panel">
+      <div class="pnf-wrap">
         <p class="pnf-panel__kicker">Where your gift goes</p>
         <h2 id="pnf-saef-title" class="pnf-display">Five priorities. <span class="pnf-hl">Every Rocket.</span></h2>
-        <p class="pnf-panel__sub">Every gift to the Excellence Fund supports one of five priorities that reach Rocket student-athletes across Toledo Athletics.</p>
+        <p class="pnf-panel__sub">Every gift to the Student-Athlete Excellence Fund supports five core priorities that reach Rocket student-athletes across Toledo Athletics.</p>
         <div class="pnf-cols pnf-cols--5">
           <article class="pnf-col">
             <h3 class="pnf-col__title">Scholarships</h3>
-            <p class="pnf-col__lead">Opportunity that changes lives.</p>
+            <p class="pnf-col__lead">Expanding access and opportunity.</p>
             <p>Helping offset the rising cost of providing competitive scholarship opportunities for Toledo student-athletes.</p>
-            <p class="pnf-col__label">What it funds</p>
+            <p class="pnf-col__label">What your gift supports</p>
             <p class="pnf-col__funds">Traditional scholarships, cost of attendance support, and academic support resources.</p>
           </article>
           <article class="pnf-col">
             <h3 class="pnf-col__title">Investment &amp; Competitive Excellence</h3>
-            <p class="pnf-col__lead">Compete in the new landscape.</p>
-            <p>Resources that allow Toledo Athletics to remain competitive in the evolving landscape of college athletics.</p>
-            <p class="pnf-col__label">What it funds</p>
+            <p class="pnf-col__lead">Compete at the highest level.</p>
+            <p>Resources that position Toledo Athletics to compete for championships across every sport.</p>
+            <p class="pnf-col__label">What your gift supports</p>
             <p class="pnf-col__funds">Roster retention initiatives, talent acquisition strategies, direct student-athlete investment opportunities, and competitive enhancement priorities.</p>
           </article>
           <article class="pnf-col">
             <h3 class="pnf-col__title">Academic Success</h3>
-            <p class="pnf-col__lead">Beyond competition. For life.</p>
+            <p class="pnf-col__lead">Prepared for life after graduation.</p>
             <p>Supporting student-athletes beyond competition and positioning them for lifelong success.</p>
-            <p class="pnf-col__label">What it funds</p>
+            <p class="pnf-col__label">What your gift supports</p>
             <p class="pnf-col__funds">Academic advising, learning specialists, tutoring services, degree-completion initiatives, and fifth-year aid support.</p>
           </article>
           <article class="pnf-col">
             <h3 class="pnf-col__title">Mental Health &amp; Wellness</h3>
-            <p class="pnf-col__lead">Strong minds. Whole people.</p>
+            <p class="pnf-col__lead">Caring for the whole student-athlete.</p>
             <p>Providing comprehensive resources that support the overall well-being of Rocket student-athletes.</p>
-            <p class="pnf-col__label">What it funds</p>
+            <p class="pnf-col__label">What your gift supports</p>
             <p class="pnf-col__funds">Counseling services, mental performance coaching, wellness programming, and student-athlete care initiatives.</p>
           </article>
           <article class="pnf-col">
             <h3 class="pnf-col__title">Nutrition &amp; Performance</h3>
-            <p class="pnf-col__lead">Fuel for the classroom and the competition.</p>
+            <p class="pnf-col__lead">Fueling daily preparation and recovery.</p>
             <p>Fueling athletic and academic excellence through enhanced performance resources.</p>
-            <p class="pnf-col__label">What it funds</p>
+            <p class="pnf-col__label">What your gift supports</p>
             <p class="pnf-col__funds">Training table enhancements, sports nutrition services, recovery and rehabilitation resources, sports science initiatives, and performance technology.</p>
           </article>
         </div>
       </div>
+    </div>
 
+    <div class="pnf-wrap">
       <div class="pnf-statement pnf-statement--light">
         <p class="pnf-statement__text">Every gift to the Rocket Student-Athlete Excellence Fund directly supports restricted priorities that strengthen the student-athlete experience and advance competitive excellence. These investments are intended to supplement&mdash;not replace&mdash;annual operating budget resources, providing Toledo Athletics with the flexibility to address its highest-impact opportunities.</p>
         <!-- TODO: link — SAEF giving form -->
@@ -1529,40 +1530,94 @@ html, body { overflow-x: clip; }
     </div>
   </section>
 
+  <!-- ============ CAPITAL PROJECTS (PRIORITY 3) ============ -->
+  <section id="pnf-capital" class="pnf-capital pnf-section pnf-fund" aria-labelledby="pnf-capital-title">
+    <div class="pnf-fundbar pnf-fundbar--capital">
+      <div class="pnf-wrap pnf-fundbar__row">
+        <p class="pnf-fundbar__n">Priority 3 of 3</p>
+        <p class="pnf-fundbar__name">Capital Projects</p>
+        <p class="pnf-fundbar__who">Facilities, training, and gameday spaces</p>
+      </div>
+    </div>
+
+    <div class="pnf-panel pnf-panel--capital">
+      <div class="pnf-wrap">
+        <p class="pnf-panel__kicker">Where your gift goes</p>
+        <h2 id="pnf-capital-title" class="pnf-display">Built for Rockets. <span class="pnf-hl">Built for the future.</span></h2>
+        <p class="pnf-panel__sub">Your support sustains the spaces our teams call home and helps build the facilities our future demands, upgrading existing venues while investing in new places to train, compete, and bring Rocket Nation together.</p>
+        <div class="pnf-cols pnf-cols--3">
+          <article class="pnf-col">
+            <h3 class="pnf-col__title">Training &amp; Competition Facilities</h3>
+            <p class="pnf-col__lead">Spaces built for daily preparation and championship performance.</p>
+            <p>Investing in modern facilities where student-athletes train, recover, and prepare to compete at the highest level, anchored by the Champions Complex.</p>
+            <p class="pnf-col__label">What your gift supports</p>
+            <p class="pnf-col__funds">The Champions Complex, new training and competition spaces, locker rooms, and strength and recovery facilities.</p>
+          </article>
+          <article class="pnf-col">
+            <h3 class="pnf-col__title">Facility Upgrades &amp; Maintenance</h3>
+            <p class="pnf-col__lead">Sustaining the venues our teams call home.</p>
+            <p>Modernizing and maintaining Toledo's existing athletic facilities so every Rocket program has championship-caliber spaces year after year.</p>
+            <p class="pnf-col__label">What your gift supports</p>
+            <p class="pnf-col__funds">Venue renovations, equipment and technology upgrades, surface and lighting improvements, and ongoing facility enhancements.</p>
+          </article>
+          <article class="pnf-col">
+            <h3 class="pnf-col__title">Gameday &amp; Fan Experience</h3>
+            <p class="pnf-col__lead">Bringing Rocket Nation together.</p>
+            <p>Elevating the atmosphere at the Glass Bowl, Savage Arena, and across campus to create unforgettable gameday environments for fans, families, and recruits.</p>
+            <p class="pnf-col__label">What your gift supports</p>
+            <p class="pnf-col__funds">Gameday atmosphere enhancements, fan amenities, hospitality areas, and campus venue upgrades.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="pnf-wrap">
+      <div class="pnf-statement pnf-statement--light">
+        <p class="pnf-statement__text">Championship facilities help recruit top talent, elevate daily development, and unite Rocket Nation. Every gift to Toledo Athletics Capital Projects builds and sustains the spaces where Rocket student-athletes train, compete, and pursue championships.</p>
+        <!-- TODO: link — Capital Projects / Champions Complex giving form -->
+        <a class="pnf-btn pnf-btn--navy" href="#give-contact">Invest in Capital Projects</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ COMPARE ============ -->
-  <!-- COPY: review -->
   <section class="pnf-compare pnf-section" aria-labelledby="pnf-compare-title">
-    <div class="pnf-wrap pnf-wrap--mid">
-      <h2 id="pnf-compare-title" class="pnf-display">Which fund fits you?</h2>
+    <div class="pnf-wrap">
+      <h2 id="pnf-compare-title" class="pnf-display">Where do you want to make an impact?</h2>
       <table class="pnf-table">
         <thead>
           <tr>
             <td></td>
             <th scope="col">Rocket Championship Investment Fund</th>
             <th scope="col">Rocket Student-Athlete Excellence Fund</th>
+            <th scope="col">Capital Projects</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <th scope="row">Who it serves</th>
-            <td data-label="Championship Fund">Football, Men's Basketball, Women's Basketball and Volleyball</td>
-            <td data-label="Excellence Fund">Rocket student-athletes across Toledo Athletics</td>
+            <td data-label="Championship Investment Fund">Football, Men's Basketball, Women's Basketball, and Volleyball</td>
+            <td data-label="Student-Athlete Excellence Fund">Rocket student-athletes across Toledo Athletics</td>
+            <td data-label="Capital Projects">Student-athletes, coaches, and Rocket Nation across Toledo venues</td>
           </tr>
           <tr>
             <th scope="row">Focus</th>
-            <td data-label="Championship Fund">Recruiting, retaining and winning at the highest level</td>
-            <td data-label="Excellence Fund">Scholarships, academics, wellness, nutrition and competitive excellence</td>
+            <td data-label="Championship Investment Fund">Recruiting, retaining, and winning at the highest level</td>
+            <td data-label="Student-Athlete Excellence Fund">Scholarships, academics, wellness, nutrition, and competitive excellence</td>
+            <td data-label="Capital Projects">New training facilities, venue upgrades, and gameday experience</td>
           </tr>
           <tr>
             <th scope="row">Choose it if</th>
-            <td data-label="Championship Fund">You want to directly power Toledo's flagship programs in the pursuit of championships.</td>
-            <td data-label="Excellence Fund">You want to shape the complete student-athlete experience&nbsp;&mdash; in competition, in the classroom and in life.</td>
+            <td data-label="Championship Investment Fund">You want to directly power Toledo's flagship programs in the pursuit of championships.</td>
+            <td data-label="Student-Athlete Excellence Fund">You want to strengthen the complete student-athlete experience in competition, the classroom, and life.</td>
+            <td data-label="Capital Projects">You want to build and upgrade the facilities where Rockets train, compete, and gather.</td>
           </tr>
           <tr class="pnf-table__actions">
             <th scope="row"><span class="pnf-sr">Give</span></th>
-            <!-- TODO: link (both) -->
+            <!-- TODO: link (all three) -->
             <td><a class="pnf-btn pnf-btn--navy" href="#give-contact">Give to the RCIF</a></td>
             <td><a class="pnf-btn pnf-btn--navy" href="#give-contact">Give to every Rocket</a></td>
+            <td><a class="pnf-btn pnf-btn--navy" href="#give-contact">Support Capital Projects</a></td>
           </tr>
         </tbody>
       </table>
@@ -1572,9 +1627,9 @@ html, body { overflow-x: clip; }
   <!-- ============ GUARANTEES ============ -->
   <section class="pnf-promise" aria-label="How your gift is used">
     <div class="pnf-wrap pnf-promise__grid">
-      <p><strong>Restricted.</strong> Your gift goes only to the fund and priorities you choose.</p>
+      <p><strong>Restricted.</strong> Your gift goes only to the priority and purpose you choose.</p>
       <p><strong>Above and beyond.</strong> Resources beyond Toledo Athletics' annual operating budget.</p>
-      <p><strong>Supplement, not replace.</strong> Philanthropy that adds to institutional support&nbsp;&mdash; never substitutes for it.</p>
+      <p><strong>Supplement, not replace.</strong> Philanthropy that adds to institutional support rather than substituting for it.</p>
     </div>
   </section>
 
@@ -1583,8 +1638,8 @@ html, body { overflow-x: clip; }
   <section id="pnf-society" class="pnf-society pnf-section" aria-labelledby="pnf-society-title">
     <div class="pnf-wrap pnf-society__grid">
       <div class="pnf-society__copy">
-        <h2 id="pnf-society-title" class="pnf-display">Join the 1923 Society.</h2>
-        <p>Gifts of <strong>$25,000 or more</strong> to Pursuing the Next Frontier&nbsp;&mdash; including the Rocket Championship Investment Fund and the Rocket Student-Athlete Excellence Fund&nbsp;&mdash; qualify you for membership in the 1923 Society, Toledo Athletics' leadership giving society, named for the year the Rockets name was born.</p>
+        <h2 id="pnf-society-title" class="pnf-display">Be a part of the 1923 Society.</h2>
+        <p>Gifts of <strong>$25,000 or more</strong> to Pursuing the Next Frontier, including the Rocket Championship Investment Fund, the Rocket Student-Athlete Excellence Fund, and Capital Projects, qualify you for the 1923 Society, Toledo Athletics' leadership giving society named for the year the Rockets name was born.</p>
         <p>Members enjoy exclusive engagement and stewardship opportunities throughout the year alongside fellow Rockets who are shaping the future of Toledo Athletics.</p>
         <dl class="pnf-society__stats">
           <div><dt>Members</dt><dd>200+</dd></div>
@@ -1592,18 +1647,19 @@ html, body { overflow-x: clip; }
         </dl>
       </div>
       <div class="pnf-society__pledge">
-        <p class="pnf-society__amount">$25,000</p>
-        <p class="pnf-society__eq">is $5,000 a year over five years.</p>
-        <ol class="pnf-pledge" aria-label="Five yearly payments of $5,000">
-          <li><span>Year 1</span>$5K</li>
-          <li><span>Year 2</span>$5K</li>
-          <li><span>Year 3</span>$5K</li>
-          <li><span>Year 4</span>$5K</li>
-          <li><span>Year 5</span>$5K</li>
+        <p class="pnf-society__kicker">Example 5-year commitment</p>
+        <p class="pnf-society__amount">$50,000</p>
+        <p class="pnf-society__eq">is $10,000 a year over five years.</p>
+        <ol class="pnf-pledge" aria-label="Five yearly payments of $10,000">
+          <li><span>Year 1</span>$10K</li>
+          <li><span>Year 2</span>$10K</li>
+          <li><span>Year 3</span>$10K</li>
+          <li><span>Year 4</span>$10K</li>
+          <li><span>Year 5</span>$10K</li>
         </ol>
-        <p class="pnf-society__note">A multi-year pledge makes leadership giving achievable.</p>
+        <p class="pnf-society__note">1923 Society commitments start at $25,000 ($5,000 a year over five years).</p>
         <!-- 1923 Society page on the UT Foundation site (verified Nov 30, 2026) -->
-        <a class="pnf-btn pnf-btn--gold" href="https://www.utfoundation.org/give/1923society/" target="_blank" rel="noopener">Become a member</a>
+        <a class="pnf-btn pnf-btn--gold" href="https://www.utfoundation.org/give/1923society/" target="_blank" rel="noopener">Be a part of the 1923 Society</a>
       </div>
     </div>
   </section>
@@ -1616,7 +1672,7 @@ html, body { overflow-x: clip; }
         <!-- TODO: link (all four) -->
         <li>
           <h3>Give online</h3>
-          <p>Make a one-time gift to the RCIF or the Student-Athlete Excellence Fund in minutes.</p>
+          <p>Make a one-time gift to the RCIF, the Student-Athlete Excellence Fund, or Capital Projects in minutes.</p>
           <a href="#give-contact">Give now</a>
         </li>
         <li>
@@ -1631,7 +1687,7 @@ html, body { overflow-x: clip; }
         </li>
         <li>
           <h3>Stock &amp; planned gifts</h3>
-          <p>Gifts of securities, IRA distributions and estate gifts. Our team will help.</p>
+          <p>Gifts of securities, IRA distributions, and estate gifts. Our team will help.</p>
           <a href="#give-contact">Talk with our team</a>
         </li>
       </ul>
@@ -1645,19 +1701,19 @@ html, body { overflow-x: clip; }
       <h2 id="pnf-faq-title" class="pnf-display">Questions donors ask</h2>
       <details class="pnf-q">
         <summary>What is Pursuing the Next Frontier?</summary>
-        <div class="pnf-q__a"><p>Pursuing the Next Frontier is Toledo Athletics' campaign to invest in the people at the heart of Rocket Athletics. Gifts are directed to two restricted funds: the Rocket Championship Investment Fund and the Rocket Student-Athlete Excellence Fund.</p></div>
+        <div class="pnf-q__a"><p>Pursuing the Next Frontier is Toledo Athletics' campaign to invest in the people and places that power Rocket Athletics. Gifts support three core priorities: the Rocket Championship Investment Fund, the Rocket Student-Athlete Excellence Fund, and Capital Projects.</p></div>
       </details>
       <details class="pnf-q">
-        <summary>What is the difference between the two funds?</summary>
-        <div class="pnf-q__a"><p>The Rocket Championship Investment Fund (RCIF) focuses on recruitment, retention and program excellence in Football, Men's Basketball, Women's Basketball and Volleyball. The Rocket Student-Athlete Excellence Fund supports scholarships, academic success, mental health and wellness, nutrition and performance, and competitive excellence for Rocket student-athletes.</p></div>
+        <summary>What is the difference between the three priorities?</summary>
+        <div class="pnf-q__a"><p>The Rocket Championship Investment Fund (RCIF) focuses on recruitment, retention, and program excellence in Football, Men's Basketball, Women's Basketball, and Volleyball. The Rocket Student-Athlete Excellence Fund supports scholarships, academic success, mental health and wellness, nutrition and performance, and competitive excellence for Rocket student-athletes. Capital Projects builds and upgrades Toledo's training, competition, and gameday facilities.</p></div>
       </details>
       <details class="pnf-q">
         <summary>Will my gift replace money the university already provides?</summary>
-        <div class="pnf-q__a"><p>No. Both funds are restricted and provide resources above and beyond Toledo Athletics' annual operating budget. They are intended to supplement&mdash;not replace&mdash;existing institutional support.</p></div>
+        <div class="pnf-q__a"><p>No. Gifts are restricted and provide resources above and beyond Toledo Athletics' annual operating budget. They are intended to supplement&mdash;not replace&mdash;existing institutional support.</p></div>
       </details>
       <details class="pnf-q">
         <summary>Does my gift count toward the 1923 Society?</summary>
-        <div class="pnf-q__a"><p>Yes. Gifts of $25,000 or more to this campaign and its funds qualify donors for membership in the 1923 Society.</p></div>
+        <div class="pnf-q__a"><p>Yes. Gifts of $25,000 or more to Pursuing the Next Frontier and its priorities qualify donors to be a part of the 1923 Society.</p></div>
       </details>
       <details class="pnf-q">
         <summary>Is this the same as giving to an NIL collective?</summary>
@@ -1668,23 +1724,22 @@ html, body { overflow-x: clip; }
         <div class="pnf-q__a"><p>Gifts made through the University of Toledo Foundation are generally tax-deductible to the extent allowed by law. Please consult your tax advisor regarding your specific situation.</p></div>
       </details>
       <details class="pnf-q">
-        <summary>How is this different from the Champions Complex campaign?</summary>
-        <div class="pnf-q__a"><p>The Champions Complex campaign builds the places where Rockets train and compete. Pursuing the Next Frontier invests in the people&nbsp;&mdash; the student-athletes who compete in them.</p></div>
+        <summary>How does the Champions Complex fit into Pursuing the Next Frontier?</summary>
+        <div class="pnf-q__a"><p>Capital Projects, including the Champions Complex, is one of the three core priorities of Pursuing the Next Frontier. Together with the RCIF and the Student-Athlete Excellence Fund, the campaign invests in both the people and the places that power Toledo Athletics.</p></div>
       </details>
     </div>
   </section>
 
   <!-- ============ FINAL CTA + CONTACT ============ -->
-  <!-- COPY: review -->
   <section id="give-contact" class="pnf-final pnf-section" aria-labelledby="pnf-final-title">
     <div class="pnf-wrap pnf-final__grid">
       <div class="pnf-final__copy">
         <h2 id="pnf-final-title" class="pnf-display">The next frontier starts with you.</h2>
-        <p class="pnf-lede">Every great Rocket moment began with someone who believed. Be part of what comes next.</p>
+        <p class="pnf-lede">Your support powers the student-athletes, teams, and spaces driving Toledo forward.</p>
         <div class="pnf-btns">
           <!-- TODO: link -->
-          <a class="pnf-btn pnf-btn--gold" href="#give-contact">Make a gift</a>
-          <a class="pnf-btn pnf-btn--ghost" href="#pnf-funds">Compare the funds</a>
+          <a class="pnf-btn pnf-btn--gold" href="#pnf-give">Make a gift</a>
+          <a class="pnf-btn pnf-btn--ghost" href="#pnf-funds">Explore priorities</a>
         </div>
       </div>
       <div class="pnf-contact">
@@ -1720,9 +1775,10 @@ html, body { overflow-x: clip; }
           <p class="pnf-foot__head">The campaign</p>
           <ul>
             <li><a href="#pnf-season">This season</a></li>
-            <li><a href="#pnf-why">Why now</a></li>
-            <li><a href="#pnf-rcif">Championship Fund</a></li>
-            <li><a href="#pnf-saef">Excellence Fund</a></li>
+            <li><a href="#pnf-why">The moment</a></li>
+            <li><a href="#pnf-rcif">Championship Investment Fund</a></li>
+            <li><a href="#pnf-saef">Student-Athlete Excellence Fund</a></li>
+            <li><a href="#pnf-capital">Capital Projects</a></li>
             <li><a href="#pnf-society">1923 Society</a></li>
             <li><a href="#pnf-faq">FAQ</a></li>
           </ul>

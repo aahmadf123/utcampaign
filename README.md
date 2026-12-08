@@ -37,7 +37,7 @@ The URL will be `https://<user>.github.io/utcampaign/`. The page carries `noinde
 - The nav bar is `position: sticky` inside the page. If the SIDEARM site header is also sticky, set `--pnf-nav-top` on `#pnf.pnf` to that header's height so the two stack.
 - Favicon: SIDEARM sets the favicon site-wide, so the icons in `images/icons/` are only used by the GitHub Pages build.
 - Fonts (Big Shoulders Display / Public Sans) load via the `@import` at the top of the CSS. If SIDEARM strips `@import`, add this to the page head instead:
-  `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">`
+  `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">`
 - Images must be absolute URLs on SIDEARM. See `images/README.md` and `build.py --img-base`.
 
 ## Open items before launch (search the HTML for these markers)

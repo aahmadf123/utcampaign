@@ -19,6 +19,7 @@ Files here are WebP re-encodes of the pack's `web-ready/` copies: 2000px for the
 | `womens-basketball-cole.webp` | Women's basketball: Evalyse Cole vs Navy | 2026-11-23 | Will Turner | https://utrockets.com/news/2026/11/23/womens-basketball-rockets-start-strong-in-baha-mar-with-72-51-triumph-over-navy |
 | `volleyball-record-crowd.webp` | Volleyball home win before a record crowd (quote background) | 2026-11-14 | Bree Bee | https://utrockets.com/news/2026/11/15/womens-volleyball-toledo-closes-out-regular-season-with-3-1-win-over-bowling-green-in-front-of-record-crowd-of-4-294 |
 | `rockets-ascend-mentoring.webp` | Rockets Ascend mentoring event | 2026-10-20 | Ellen Holton | https://utrockets.com/news/2026/10/22/athletics-rockets-ascend-program-connects-toledo-student-athletes-with-professional-mentors |
+| `football-glass-bowl-td.webp` | Football: touchdown run under the lights at the Glass Bowl (RCIF door + Football tile) | TODO: confirm | Toledo Athletics (TODO: confirm photographer) | TODO: add source story URL |
 
 ## Pack photos not used, and why
 - **07 Football vs UMass:** the official credit line reads "©2025", which conflicts with the 2026 date. It was left out to avoid confusion.

@@ -37,7 +37,7 @@ The URL will be `https://<user>.github.io/utcampaign/`. The page carries `noinde
 - The nav bar is `position: sticky` inside the page. If the SIDEARM site header is also sticky, set `--pnf-nav-top` on `#pnf.pnf` to that header's height so the two stack.
 - Favicon: SIDEARM sets the favicon site-wide, so the icons in `images/icons/` are only used by the GitHub Pages build.
 - Fonts (Big Shoulders Display / Public Sans) load via the `@import` at the top of the CSS. If SIDEARM strips `@import`, add this to the page head instead:
-  `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">`
+  `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">`
 - Images must be absolute URLs on SIDEARM. See `images/README.md` and `build.py --img-base`.
 
 ## Open items before launch (search the HTML for these markers)
@@ -45,7 +45,7 @@ The URL will be `https://<user>.github.io/utcampaign/`. The page carries `noinde
 - [x] Contact details: Athletic Development Office, 419.530.2510 / 419.530.4183, rocketsathleticdevelopment@utoledo.edu, 2801 W. Bancroft St. MS 302 (optional: add a named staff contact)
 - [x] Social links verified Nov 30, 2026: X @ToledoRockets, Facebook /UTRockets, Instagram/TikTok/YouTube @utrockets
 - [ ] **RCIF logo**: replace the dashed "RCIF logo coming soon" slot
-- [ ] **Photo permission:** Toledo Athletics to confirm campaign use of the 9 photos (`images/photos/CREDITS.md`)
+- [ ] **Photo permission:** Toledo Athletics to confirm campaign use of the 12 photos, including the two new MAC Championship photos (`images/photos/CREDITS.md`)
 - [ ] Optional: academic, nutrition and performance photos for the Excellence Fund section (`images/README.md`)
 - [ ] `COPY: review`: "This season" facts (taken from official Nov. 2026 story headlines)
 - [ ] Make `og:image` absolute once the final URL is known (`scripts/build.py`)

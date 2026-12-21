@@ -23,14 +23,14 @@
 /* =====================================================================
    PURSUING THE NEXT FRONTIER: Toledo Athletics
    Photo-led editorial layout. Navy + gold brand, real 2026 Rocket photos,
-   Big Shoulders Display (headlines) + Barlow Condensed Italic (priority
+   Big Shoulders Display (headlines) + Barlow Condensed (hero title; italic for priority
    headers) + Public Sans (text).
    SIDEARM feature page CSS. Every rule is scoped to #pnf so the page
    cannot leak into, or be broken by, the SIDEARM site styles.
    CSS only: no JavaScript.
    Do NOT edit index.html directly; run `python3 scripts/build.py`.
    ===================================================================== */
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
 
 /* ---------- Tokens + local reset ---------- */
 #pnf.pnf {
@@ -135,14 +135,6 @@
   max-width: 62ch;
   font-size: 19px;
   line-height: 1.6;
-}
-#pnf .pnf-credit {
-  display: block;
-  margin-top: 4px;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--pnf-muted);
 }
 
 /* ---------- Buttons ---------- */
@@ -279,29 +271,20 @@
   height: clamp(340px, 44vw, 580px);
   max-width: none;
   object-fit: cover;
-  object-position: 55% 22%;
+  object-position: 50% 30%;
   animation: pnf-settle 1.8s cubic-bezier(.2,.7,.2,1) both;
 }
 @keyframes pnf-settle {
   from { transform: scale(1.06); opacity: .5; }
   to { transform: scale(1); opacity: 1; }
 }
-#pnf .pnf-cover__photo figcaption {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  margin: 0;
-  padding: 3px 8px;
-  border-radius: 4px;
-  background: rgba(7,24,48,.7);
-  color: rgba(255,255,255,.85);
-}
 #pnf .pnf-cover__title {
-  font-family: var(--pnf-display-font);
-  font-weight: 900;
-  font-size: clamp(46px, 5.2vw, 84px);
-  line-height: .88;
-  letter-spacing: -.01em;
+  font-family: var(--pnf-italic-font);
+  font-style: normal;
+  font-weight: 800;
+  font-size: clamp(44px, 4.8vw, 76px);
+  line-height: 1;
+  letter-spacing: .03em;
   text-transform: uppercase;
   text-wrap: balance;
 }
@@ -471,7 +454,7 @@
   height: 100%;
   max-width: none;
   object-fit: cover;
-  object-position: center 35%;
+  object-position: center 68%;
 }
 #pnf .pnf-quote::before {
   content: "";
@@ -490,7 +473,6 @@
 }
 #pnf .pnf-quote figcaption { margin-top: 24px; font-size: 17px; color: var(--pnf-on-dark); }
 #pnf .pnf-quote figcaption strong { color: var(--pnf-gold); }
-#pnf .pnf-quote__credit { position: absolute; right: var(--pnf-gutter); bottom: 12px; color: rgba(255,255,255,.65); }
 
 /* =====================================================================
    THREE PRIORITIES (centered intro + 3-column split photo doors)
@@ -655,7 +637,6 @@
 #pnf .pnf-play__funds { padding-top: 12px; margin-top: 16px !important; border-top: 1px solid var(--pnf-line); font-size: 15.5px; }
 #pnf .pnf-play__funds strong { color: var(--pnf-navy); }
 #pnf .pnf-play__media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-#pnf .pnf-play__media figcaption { margin-top: 8px; }
 
 #pnf .pnf-play--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 #pnf .pnf-play--flip .pnf-play__media { grid-column: 1; grid-row: 1; }
@@ -1205,7 +1186,7 @@ html, body { overflow-x: clip; }
   Search this file for:
     TODO: link   -> priority-specific giving URLs still needed (buttons point to the contact card until the forms exist)
     COPY: review -> copy written for review by Athletic Development
-    PHOTO:       -> photo notes (credits + permission; see images/photos/CREDITS.md)
+    PHOTO:       -> photo notes (credits are not shown on the page; see images/photos/CREDITS.md)
 -->
 <div id="pnf" class="pnf">
 
@@ -1247,8 +1228,7 @@ html, body { overflow-x: clip; }
   <!-- ============ HERO: sports poster (vertical title, gold-framed photo, shield tab) ============ -->
   <header id="pnf-top" class="pnf-cover pnf-cover--poster" aria-labelledby="pnf-hero-title">
     <figure class="pnf-cover__photo">
-      <img src="images/photos/hero-football-ohio.webp" width="2000" height="1125" alt="Toledo football players celebrate together on the field after a play at Ohio" fetchpriority="high">
-      <figcaption class="pnf-credit">Photo: Bree Bee</figcaption>
+      <img src="images/photos/hero-football-mac-trophy.webp" width="2000" height="1333" alt="Toledo football players hoist the 2026 MAC Championship trophy at Ford Field" fetchpriority="high">
     </figure>
     <div class="pnf-cover__band">
       <div class="pnf-wrap pnf-cover__grid">
@@ -1273,23 +1253,23 @@ html, body { overflow-x: clip; }
     <div class="pnf-wrap pnf-season__grid">
       <figure class="pnf-season__main">
         <img src="images/photos/volleyball-mac-champions.webp" width="1600" height="900" alt="Toledo volleyball team and staff pose with the MAC regular-season championship trophy" loading="lazy">
-        <figcaption>Volleyball clinches its first-ever MAC regular-season title at Central Michigan, Nov. 13. <span class="pnf-credit">Photo: Addison Glasscock/Central Michigan Athletics</span></figcaption>
+        <figcaption>Volleyball clinches its first-ever MAC regular-season title at Central Michigan, Nov. 13.</figcaption>
       </figure>
       <div class="pnf-season__head">
         <h2 id="pnf-season-title" class="pnf-display">Momentum you can see this season.</h2>
         <ul class="pnf-season__facts">
           <li><strong>First</strong> MAC regular-season championship in program history for Rocket volleyball</li>
           <li><strong>4,294</strong> fans, a record crowd, for the regular-season finale against Bowling Green</li>
-          <li><strong>34&ndash;31</strong> comeback at Ohio sends Rocket football to the MAC Championship Game</li>
+          <li><strong>17&ndash;16</strong> win at Ford Field clinches the 2026 MAC Football Championship</li>
         </ul>
       </div>
       <figure class="pnf-season__side pnf-season__side--a">
         <img src="images/photos/volleyball-ncaa-selection.webp" width="1400" height="788" alt="Toledo volleyball players and fans cheer as the team is selected for the NCAA tournament" loading="lazy">
-        <figcaption>NCAA selection night, Nov. 29. <span class="pnf-credit">Photo: Haley Boehm</span></figcaption>
+        <figcaption>NCAA selection night, Nov. 29.</figcaption>
       </figure>
       <figure class="pnf-season__side pnf-season__side--b">
         <img src="images/photos/football-battle-of-i75.webp" width="1600" height="900" alt="Toledo defenders bring down a Bowling Green ball carrier in the Battle of I-75" loading="lazy">
-        <figcaption>A 19&ndash;0 shutout in the Battle of I-75, Nov. 20. <span class="pnf-credit">Photo: Daniel Miller/University of Toledo</span></figcaption>
+        <figcaption>A 19&ndash;0 shutout in the Battle of I-75, Nov. 20.</figcaption>
       </figure>
     </div>
   </section>
@@ -1317,14 +1297,13 @@ html, body { overflow-x: clip; }
 
   <!-- AD quote, centered over a photo (approved by Tom Moreland) -->
   <figure class="pnf-quote">
-    <img class="pnf-quote__img" src="images/photos/volleyball-record-crowd.webp" width="1319" height="742" alt="" loading="lazy">
+    <img class="pnf-quote__img" src="images/photos/football-mac-champions-team.webp" width="1600" height="1067" alt="" loading="lazy">
     <div class="pnf-quote__inner">
       <blockquote>
         <p>&ldquo;Championship programs are built by investing in people. This is our moment to make sure every Rocket has what they need to compete at the highest level.&rdquo;</p>
       </blockquote>
       <figcaption><strong>Tom Moreland</strong>, Vice President &amp; Director of Athletics</figcaption>
     </div>
-    <p class="pnf-credit pnf-quote__credit">Photo: Bree Bee</p>
   </figure>
 
   <!-- ============ THREE PRIORITIES OVERVIEW ============ -->
@@ -1395,7 +1374,6 @@ html, body { overflow-x: clip; }
           </div>
           <figure class="pnf-play__media">
             <img src="images/photos/womens-basketball-carruthers.webp" width="1200" height="675" alt="Kendall Carruthers of Toledo women's basketball drives the ball up the court at Milwaukee" loading="lazy">
-            <figcaption class="pnf-credit">Photo: Will Turner</figcaption>
           </figure>
         </li>
         <li class="pnf-play pnf-play--flip">
@@ -1408,7 +1386,6 @@ html, body { overflow-x: clip; }
           </div>
           <figure class="pnf-play__media">
             <img src="images/photos/volleyball-huddle.webp" width="1200" height="675" alt="Toledo volleyball players celebrate a point together" loading="lazy">
-            <figcaption class="pnf-credit">Photo: Will Turner</figcaption>
           </figure>
         </li>
         <li class="pnf-play pnf-play--win">
@@ -1423,25 +1400,25 @@ html, body { overflow-x: clip; }
             <li>
               <figure>
                 <img src="images/photos/football-glass-bowl-td.webp" width="1920" height="1080" alt="Toledo football player sprints toward the end zone under the lights at the Glass Bowl" loading="lazy">
-                <figcaption><strong>Football</strong> <span class="pnf-credit">Photo: Toledo Athletics</span></figcaption>
+                <figcaption><strong>Football</strong></figcaption>
               </figure>
             </li>
             <li>
               <figure>
                 <img src="images/photos/mens-basketball-strong.webp" width="1200" height="675" alt="Mynor Strong of Toledo men's basketball goes up for a layup at Valparaiso" loading="lazy">
-                <figcaption><strong>Men's Basketball</strong> <span class="pnf-credit">Photo: Mark Ridley</span></figcaption>
+                <figcaption><strong>Men's Basketball</strong></figcaption>
               </figure>
             </li>
             <li>
               <figure>
                 <img src="images/photos/womens-basketball-cole.webp" width="1200" height="674" alt="Evalyse Cole of Toledo women's basketball rises for a shot against Navy" loading="lazy">
-                <figcaption><strong>Women's Basketball</strong> <span class="pnf-credit">Photo: Will Turner</span></figcaption>
+                <figcaption><strong>Women's Basketball</strong></figcaption>
               </figure>
             </li>
             <li>
               <figure>
                 <img src="images/photos/volleyball-record-crowd.webp" width="1319" height="742" alt="Toledo volleyball celebrates a point before a record home crowd at Savage Arena" loading="lazy">
-                <figcaption><strong>Volleyball</strong> <span class="pnf-credit">Photo: Bree Bee</span></figcaption>
+                <figcaption><strong>Volleyball</strong></figcaption>
               </figure>
             </li>
           </ul>
@@ -1468,7 +1445,7 @@ html, body { overflow-x: clip; }
     <div class="pnf-wrap pnf-saef__grid">
       <figure class="pnf-saef__photo">
         <img src="images/photos/rockets-ascend-mentoring.webp" width="1600" height="1066" alt="Toledo student-athletes and professional mentors gather outdoors at the Rockets Ascend event along the Maumee River" loading="lazy">
-        <figcaption>Rockets Ascend pairs student-athletes with professional mentors, Oct. 20. <span class="pnf-credit">Photo: Ellen Holton</span></figcaption>
+        <figcaption>Rockets Ascend pairs student-athletes with professional mentors, Oct. 20.</figcaption>
       </figure>
       <div class="pnf-saef__head">
         <p class="pnf-saef__title">Every Rocket, in competition, in the classroom, and in life.</p>

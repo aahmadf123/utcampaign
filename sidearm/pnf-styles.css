@@ -1,14 +1,14 @@
 /* =====================================================================
    PURSUING THE NEXT FRONTIER: Toledo Athletics
    Photo-led editorial layout. Navy + gold brand, real 2026 Rocket photos,
-   Big Shoulders Display (headlines) + Barlow Condensed Italic (priority
+   Big Shoulders Display (headlines) + Barlow Condensed (hero title; italic for priority
    headers) + Public Sans (text).
    SIDEARM feature page CSS. Every rule is scoped to #pnf so the page
    cannot leak into, or be broken by, the SIDEARM site styles.
    CSS only: no JavaScript.
    Do NOT edit index.html directly; run `python3 scripts/build.py`.
    ===================================================================== */
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
 
 /* ---------- Tokens + local reset ---------- */
 #pnf.pnf {
@@ -113,14 +113,6 @@
   max-width: 62ch;
   font-size: 19px;
   line-height: 1.6;
-}
-#pnf .pnf-credit {
-  display: block;
-  margin-top: 4px;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--pnf-muted);
 }
 
 /* ---------- Buttons ---------- */
@@ -257,29 +249,20 @@
   height: clamp(340px, 44vw, 580px);
   max-width: none;
   object-fit: cover;
-  object-position: 55% 22%;
+  object-position: 50% 30%;
   animation: pnf-settle 1.8s cubic-bezier(.2,.7,.2,1) both;
 }
 @keyframes pnf-settle {
   from { transform: scale(1.06); opacity: .5; }
   to { transform: scale(1); opacity: 1; }
 }
-#pnf .pnf-cover__photo figcaption {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  margin: 0;
-  padding: 3px 8px;
-  border-radius: 4px;
-  background: rgba(7,24,48,.7);
-  color: rgba(255,255,255,.85);
-}
 #pnf .pnf-cover__title {
-  font-family: var(--pnf-display-font);
-  font-weight: 900;
-  font-size: clamp(46px, 5.2vw, 84px);
-  line-height: .88;
-  letter-spacing: -.01em;
+  font-family: var(--pnf-italic-font);
+  font-style: normal;
+  font-weight: 800;
+  font-size: clamp(44px, 4.8vw, 76px);
+  line-height: 1;
+  letter-spacing: .03em;
   text-transform: uppercase;
   text-wrap: balance;
 }
@@ -449,7 +432,7 @@
   height: 100%;
   max-width: none;
   object-fit: cover;
-  object-position: center 35%;
+  object-position: center 68%;
 }
 #pnf .pnf-quote::before {
   content: "";
@@ -468,7 +451,6 @@
 }
 #pnf .pnf-quote figcaption { margin-top: 24px; font-size: 17px; color: var(--pnf-on-dark); }
 #pnf .pnf-quote figcaption strong { color: var(--pnf-gold); }
-#pnf .pnf-quote__credit { position: absolute; right: var(--pnf-gutter); bottom: 12px; color: rgba(255,255,255,.65); }
 
 /* =====================================================================
    THREE PRIORITIES (centered intro + 3-column split photo doors)
@@ -633,7 +615,6 @@
 #pnf .pnf-play__funds { padding-top: 12px; margin-top: 16px !important; border-top: 1px solid var(--pnf-line); font-size: 15.5px; }
 #pnf .pnf-play__funds strong { color: var(--pnf-navy); }
 #pnf .pnf-play__media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-#pnf .pnf-play__media figcaption { margin-top: 8px; }
 
 #pnf .pnf-play--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 #pnf .pnf-play--flip .pnf-play__media { grid-column: 1; grid-row: 1; }

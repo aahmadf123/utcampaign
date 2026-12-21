@@ -13,8 +13,8 @@ These are generated from the For Toledo shield, centered on a navy tile so the g
 `scripts/build.py` wires them into the GitHub Pages `<head>`. **On SIDEARM, the favicon is a site-wide setting**, not part of the feature page.
 
 ## Photos (`images/photos/`)
-10 of the 13 photos from the Toledo 2026 Photo Pack are used, plus `football-glass-bowl-td.webp` (added later; its credit and source still need confirming in CREDITS.md). See `images/photos/CREDITS.md` for credits, sources, why 4 were left out, and the permission note.
-Every photo shows its photographer credit on the page. Keep those captions.
+9 of the 13 photos from the Toledo 2026 Photo Pack are used, plus three added later: `football-glass-bowl-td.webp` and the two 2026 MAC Championship photos (`hero-football-mac-trophy.webp`, `football-mac-champions-team.webp`). Their credits and sources still need confirming in CREDITS.md. `hero-football-ohio.webp` is kept in the folder but no longer used. See `images/photos/CREDITS.md` for credits, sources, why 4 were left out, and the permission note.
+Photographer credits are not shown on the page; the footer carries a general "Photos courtesy of" line and CREDITS.md lists every credit.
 
 ### Still wanted (no verified 2026 photo yet, so no placeholder is shown)
 The Excellence Fund section currently uses the Rockets Ascend mentoring photo. If Athletics can supply these, add them to that section:
@@ -25,7 +25,7 @@ The Excellence Fund section currently uses the Rockets Ascend mentoring photo. I
 Do not relabel an older or unrelated photo as one of these.
 
 ## Replacing a photo
-Photos are normal `<img>` tags. Swap the `src`, update the `alt` text and the credit in the `figcaption`, then run `python3 scripts/build.py`.
+Photos are normal `<img>` tags. Swap the `src`, update the `alt` text (and caption, if any), add the credit to CREDITS.md, then run `python3 scripts/build.py`.
 Keep files under about 400 KB (the hero can be up to 600 KB). WebP at quality 75–80 is ideal.
 
 **On SIDEARM**, image paths must be absolute URLs. Upload the `logos/` and `photos/` folders to the SIDEARM media library, then run:
